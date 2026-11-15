@@ -8,7 +8,7 @@ from fastapi.responses import HTMLResponse
 
 from app.config import get_settings
 from app.database import connect, disconnect, ping
-from app.legal import CONFIDENTIALITE_FR, SUPPRESSION_FR
+from app.legal import CONFIDENTIALITE_FR, SUPPRESSION_FR, aviso_legal
 from app.i18n import choisir_langue, definir_langue
 from app.routers import (
     admin,
@@ -104,6 +104,16 @@ def create_app() -> FastAPI:
     @app.get("/suppression", response_class=HTMLResponse, tags=["légal"])
     async def suppression() -> str:
         return SUPPRESSION_FR
+
+    # Exigée en Espagne par la LSSI (art. 10) : qui répond du service. Rendue
+    # une fois au démarrage, depuis l'environnement.
+    page_aviso_legal = aviso_legal(
+        settings.legal_titular, settings.legal_nif, settings.legal_domicilio
+    )
+
+    @app.get("/aviso-legal", response_class=HTMLResponse, tags=["légal"])
+    async def aviso_legal_page() -> str:
+        return page_aviso_legal
 
     @app.get("/health", tags=["système"])
     async def health() -> dict[str, object]:

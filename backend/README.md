@@ -231,3 +231,9 @@ Variables à définir : `ENVIRONMENT=production`, `MONGODB_URI` (inutile si
 `MONGO_URL` est fourni par l'hébergeur), `MONGODB_DB`,
 `JWT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`,
 `STRIPE_WEBHOOK_SECRET`, et `OPENAI_API_KEY` si vous voulez la modération IA.
+
+**Aviso legal.** La loi espagnole (LSSI, art. 10) impose d'afficher qui répond
+du service. Renseignez `LEGAL_TITULAR` (nom), `LEGAL_NIF` (NIF ou NIE) et
+`LEGAL_DOMICILIO` (adresse) dans l'environnement de l'hébergeur, jamais dans le
+dépôt : la page `/aviso-legal` les affiche, et en production l'API refuse de
+démarrer tant qu'il en manque une.

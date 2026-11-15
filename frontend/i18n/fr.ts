@@ -29,7 +29,7 @@ export const fr = {
   'inscription.email': 'Email',
   'inscription.motDePasse': 'Mot de passe',
   'inscription.dejaUnCompte': 'Déjà un compte ?',
-  'inscription.jAccepteLa': 'J’accepte la ',
+  'inscription.jAccepteLa': 'J’ai 18 ans ou plus et j’accepte la ',
   'inscription.decharge': 'décharge de responsabilité',
 
   'decharge.titre': 'Décharge de responsabilité',
@@ -45,6 +45,8 @@ export const fr = {
   'decharge.c5.corps': 'Il vous appartient de disposer d’une assurance individuelle accident et d’une responsabilité civile couvrant la pratique des sports de combat.',
   'decharge.c6.titre': 'Comportement',
   'decharge.c6.corps': 'Tout comportement dangereux, sous emprise de substances, ou contraire aux règles de la discipline entraîne la suspension du compte.',
+  'decharge.c7.titre': 'Âge minimum',
+  'decharge.c7.corps': 'Vous déclarez avoir 18 ans ou plus. FightConnect est réservé aux personnes majeures.',
   'decharge.intro':
     'Lisez attentivement ces conditions. Elles doivent être acceptées pour créer un compte et participer à un sparring.',
   'decharge.legal':
@@ -333,6 +335,7 @@ export const fr = {
   'motif.hors_plateforme': 'Veut payer hors de l’application',
   'motif.autre': 'Autre',
   'profil.confidentialite': 'Politique de confidentialité',
+  'profil.avisoLegal': 'Mentions légales (Aviso legal)',
   'visibilite.titreIncomplet': 'Vous n’apparaissez pas encore dans la recherche',
   'visibilite.titrePret': 'Il ne reste qu’à vous rendre visible',
   'visibilite.titreVisible': 'Vous êtes visible',

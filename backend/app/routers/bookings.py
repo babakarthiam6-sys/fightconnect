@@ -29,7 +29,7 @@ def parse_scheduled_at(value: str) -> datetime:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError as error:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("demande.date_invalide"),
         ) from error
 
@@ -37,7 +37,7 @@ def parse_scheduled_at(value: str) -> datetime:
         parsed = parsed.replace(tzinfo=timezone.utc)
     if parsed <= datetime.now(timezone.utc):
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("demande.date_passee"),
         )
     return parsed

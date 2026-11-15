@@ -7,8 +7,13 @@ import { COLORS, RADIUS, SPACING, TYPOGRAPHY } from '@/constants/theme';
 import { useT, type Cle } from '@/i18n';
 import { useDischargeStore } from '@/store/discharge';
 
-/** Six clauses, numérotées : le texte de chacune vit dans le catalogue. */
-const CLAUSES = [1, 2, 3, 4, 5, 6] as const;
+/**
+ * Sept clauses, numérotées : le texte de chacune vit dans le catalogue.
+ *
+ * La septième fait déclarer l'âge. La politique de confidentialité annonce un
+ * service réservé aux majeurs : sans cette déclaration, rien ne le vérifiait.
+ */
+const CLAUSES = [1, 2, 3, 4, 5, 6, 7] as const;
 
 /**
  * Décharge de responsabilité, obligatoire avant toute inscription.

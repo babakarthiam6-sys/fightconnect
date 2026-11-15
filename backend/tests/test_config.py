@@ -15,9 +15,48 @@ def test_le_secret_par_defaut_est_refuse_en_production():
         settings.check_production_safety()
 
 
+AVISO_LEGAL_COMPLET = {
+    "legal_titular": "Jean Dupont",
+    "legal_nif": "X0000000T",
+    "legal_domicilio": "Calle Mayor 1, 03520 Polop",
+}
+
+
+SECRET_SOLIDE = "un-secret-vraiment-aleatoire-et-assez-long"
+
+
 def test_un_vrai_secret_passe_en_production():
-    settings = make_settings(environment="production", jwt_secret="un-secret-vraiment-aleatoire")
+    settings = make_settings(environment="production", jwt_secret=SECRET_SOLIDE, **AVISO_LEGAL_COMPLET)
     settings.check_production_safety()  # ne lève pas
+
+
+def test_un_secret_trop_court_est_refuse_en_production():
+    """HS256 attend une clé de 32 octets : plus courte, elle se devine plus vite."""
+    settings = make_settings(
+        environment="production", jwt_secret="court-mais-pas-defaut", **AVISO_LEGAL_COMPLET
+    )
+
+    with pytest.raises(RuntimeError, match="trop court"):
+        settings.check_production_safety()
+
+
+def test_la_production_refuse_un_aviso_legal_incomplet():
+    """La LSSI espagnole impose de dire qui répond du service. Une page à trous
+    aurait l'air conforme sans l'être : l'API ne démarre pas, et dit quoi
+    renseigner."""
+    settings = make_settings(
+        environment="production",
+        jwt_secret=SECRET_SOLIDE,
+        legal_titular="Jean Dupont",
+        legal_domicilio="   ",
+    )
+
+    with pytest.raises(RuntimeError, match="LEGAL_NIF, LEGAL_DOMICILIO"):
+        settings.check_production_safety()
+
+
+def test_l_aviso_legal_vide_reste_tolere_en_developpement():
+    make_settings(environment="development").check_production_safety()  # ne lève pas
 
 
 def test_le_secret_par_defaut_reste_tolere_en_developpement():

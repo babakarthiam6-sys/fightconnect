@@ -31,7 +31,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 async def signup(payload: SignupRequest, database: Database) -> dict:
     if not payload.discharge_accepted:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("compte.decharge_obligatoire"),
         )
 
@@ -165,7 +165,7 @@ async def update_me(
         value = changes.get(field)
         if value is not None and value not in allowed:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=t("compte.valeur_inconnue", champ=field, valeur=value),
             )
 
@@ -173,7 +173,7 @@ async def update_me(
         pays = normalise_pays(changes["country"])
         if pays is None:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=t("compte.pays_inconnu", valeur=changes["country"]),
             )
         changes["country"] = pays
@@ -187,7 +187,7 @@ async def update_me(
         devise = changes["currency"].strip().upper()
         if devise not in CURRENCIES:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=t("compte.devise_inconnue", valeur=changes["currency"]),
             )
         changes["currency"] = devise
@@ -198,7 +198,7 @@ async def update_me(
         plafond = tarif_max(devise)
         if tarif > plafond:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=t("compte.tarif_trop_eleve", plafond=f"{plafond:.0f}", devise=devise),
             )
 
@@ -211,7 +211,7 @@ async def update_me(
     merged = {**current_user, **changes}
     if merged.get("available") and (merged.get("style") is None or merged.get("price_per_round") is None):
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("compte.profil_incomplet"),
         )
 

@@ -69,12 +69,14 @@ async def test_les_pages_legales_repondent_sans_authentification(client):
     """Google exige que la page de suppression soit atteignable sans installer
     l'application : quelqu'un qui a désinstallé doit pouvoir effacer ses
     données. Une page derrière un jeton ne vaudrait rien."""
-    for chemin in ("/confidentialite", "/suppression"):
+    for chemin in ("/confidentialite", "/suppression", "/aviso-legal"):
         response = await client.get(chemin)
 
         assert response.status_code == 200, chemin
         assert "text/html" in response.headers["content-type"]
         assert "FightConnect" in response.text
+        # La LSSI veut l'aviso legal atteignable depuis chaque page.
+        assert 'href="/aviso-legal"' in response.text, chemin
 
 
 @pytest.mark.asyncio
@@ -86,3 +88,29 @@ async def test_la_page_de_confidentialite_dit_l_essentiel(client):
     assert "Stripe" in texte
     assert "Supprimer mon compte" in texte
     assert "ne vendons aucune donnée" in texte
+
+
+def test_l_aviso_legal_affiche_qui_repond_du_service():
+    """LSSI, art. 10 : nom, NIF, adresse et email, lisibles par tous."""
+    from app.legal import aviso_legal
+
+    page = aviso_legal("Jean Dupont", "X0000000T", "Calle Mayor 1, 03520 Polop")
+
+    assert "Jean Dupont" in page
+    assert "X0000000T" in page
+    assert "Calle Mayor 1, 03520 Polop" in page
+    assert "mailto:" in page
+    assert "pendiente" not in page
+
+
+def test_l_aviso_legal_signale_ce_qui_manque_et_echappe_le_reste():
+    """Une donnée absente se voit sur la page au lieu de laisser un blanc ; une
+    valeur venue de l'environnement ne peut pas injecter de HTML."""
+    from app.legal import aviso_legal
+
+    page = aviso_legal("<script>alert(1)</script>", "", "")
+
+    assert "<script>alert(1)</script>" not in page
+    assert "&lt;script&gt;" in page
+    assert "LEGAL_NIF" in page
+    assert "LEGAL_DOMICILIO" in page

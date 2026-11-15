@@ -101,6 +101,16 @@ ferait rejeter ou retirer l'application :
 Ce qui est effacé et ce qui est seulement anonymisé est décidé dans
 `backend/app/services/comptes.py`, avec les raisons de chaque cas.
 
+Deux autres viennent de la loi espagnole, pas des magasins :
+
+- L'**aviso legal** (LSSI, art. 10), servi à `/aviso-legal` et lié depuis le
+  pied de chaque page légale et depuis le profil. Nom, NIF et adresse arrivent
+  par `LEGAL_TITULAR`, `LEGAL_NIF` et `LEGAL_DOMICILIO`, jamais par le dépôt ;
+  en production, l'API refuse de démarrer sans eux.
+- La **déclaration d'âge** : la septième clause de la décharge et la case
+  d'inscription font déclarer 18 ans ou plus. La politique de confidentialité
+  annonce un service réservé aux majeurs ; rien ne le vérifiait avant.
+
 ## Surveillance
 
 `tools/fightconnect_mcp.py` est un serveur MCP sans dépendance qui expose trois

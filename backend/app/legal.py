@@ -19,6 +19,8 @@ juridique doit rester lisible même le jour où tout le reste est cassé.
 
 from __future__ import annotations
 
+from html import escape
+
 CONTACT = "babakarthiam6@gmail.com"
 
 _STYLE = """
@@ -50,7 +52,7 @@ def _page(titre: str, corps: str, langue: str = "fr") -> str:
 <title>{titre} · FightConnect</title>
 <style>{_STYLE}</style>
 </head><body><main>{corps}
-<footer>FightConnect · <a href="mailto:{CONTACT}">{CONTACT}</a></footer>
+<footer>FightConnect · <a href="mailto:{CONTACT}">{CONTACT}</a> · <a href="/aviso-legal">Aviso legal</a></footer>
 </main></body></html>"""
 
 
@@ -127,8 +129,8 @@ imposé par les obligations comptables, sous forme anonyme après suppression.</
 
 <h2>Âge minimum</h2>
 <p>FightConnect est réservé aux personnes majeures. Les sports de combat
-comportent un risque de blessure, et chaque membre accepte une décharge de
-responsabilité à l'inscription.</p>
+comportent un risque de blessure : à l'inscription, chaque membre déclare avoir
+18 ans ou plus et accepte une décharge de responsabilité.</p>
 """,
 )
 
@@ -175,3 +177,58 @@ retirés.</p>
 </div>
 """,
 )
+
+
+_A_COMPLETER = "<em>(pendiente: variable {} sin definir)</em>"
+
+
+def aviso_legal(titular: str, nif: str, domicilio: str) -> str:
+    """Aviso legal exigé par l'article 10 de la loi espagnole LSSI.
+
+    Les trois données d'identité sont personnelles : elles arrivent par
+    l'environnement de l'hébergeur et ne sont jamais écrites dans le dépôt. En
+    développement, une donnée absente est signalée en clair sur la page ; en
+    production, l'API refuse de démarrer sans elles (voir `config.py`).
+
+    La page est en espagnol : c'est la langue de la loi qui l'impose.
+    """
+
+    def champ(valeur: str, variable: str) -> str:
+        valeur = valeur.strip()
+        return escape(valeur) if valeur else _A_COMPLETER.format(variable)
+
+    return _page(
+        "Aviso legal",
+        f"""
+<h1>Aviso legal</h1>
+<p class="date">FightConnect</p>
+
+<h2>Titular</h2>
+<p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la
+sociedad de la información y de comercio electrónico (LSSI-CE):</p>
+<ul>
+  <li>Titular: {champ(titular, "LEGAL_TITULAR")}</li>
+  <li>NIF / NIE: {champ(nif, "LEGAL_NIF")}</li>
+  <li>Domicilio: {champ(domicilio, "LEGAL_DOMICILIO")}</li>
+  <li>Correo electrónico: <a href="mailto:{CONTACT}">{CONTACT}</a></li>
+</ul>
+
+<h2>Servicio</h2>
+<p>FightConnect pone en contacto a personas que practican deportes de combate
+para entrenar juntas (sparring). No organiza las sesiones ni supervisa a los
+participantes.</p>
+
+<h2>Precios</h2>
+<p>El precio que se muestra antes de enviar una solicitud es el total que paga
+quien reserva: no se añade ningún cargo después. La comisión de la plataforma
+se descuenta de la parte del compañero.</p>
+
+<h2>Edad mínima</h2>
+<p>El servicio está reservado a personas mayores de 18 años.</p>
+
+<h2>Datos personales</h2>
+<p>Consulte la <a href="/confidentialite">política de privacidad</a> y cómo
+<a href="/suppression">eliminar su cuenta</a>.</p>
+""",
+        langue="es",
+    )

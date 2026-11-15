@@ -6,6 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_JWT_SECRET = "changez-moi-en-production"
 DEFAULT_MONGODB_URI = "mongodb://localhost:27017"
+MIN_JWT_SECRET_BYTES = 32
 
 
 class Settings(BaseSettings):
@@ -64,6 +65,15 @@ class Settings(BaseSettings):
     # est présent : un seul déploiement suffit alors pour l'API et l'application.
     web_dir: str = "webapp"
 
+    # --- Aviso legal (loi espagnole LSSI, article 10) ---
+    # Tout site ou application qui propose un service en Espagne doit afficher
+    # qui en est responsable : nom, NIF ou NIE, adresse et email. Ces données
+    # sont personnelles : elles vivent dans l'environnement de l'hébergeur,
+    # jamais dans le dépôt. En production, l'API refuse de démarrer sans elles.
+    legal_titular: str = ""
+    legal_nif: str = ""
+    legal_domicilio: str = ""
+
     # --- Divers ---
     cors_origins: str = "*"
     # Part de la plateforme, prélevée sur le versement au partenaire. Elle ne
@@ -97,6 +107,16 @@ class Settings(BaseSettings):
         return bool(self.openai_api_key)
 
     @property
+    def legal_notice_missing(self) -> list[str]:
+        """Variables de l'aviso legal encore vides, dans l'ordre de la page."""
+        champs = {
+            "LEGAL_TITULAR": self.legal_titular,
+            "LEGAL_NIF": self.legal_nif,
+            "LEGAL_DOMICILIO": self.legal_domicilio,
+        }
+        return [nom for nom, valeur in champs.items() if not valeur.strip()]
+
+    @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
@@ -117,6 +137,21 @@ class Settings(BaseSettings):
             raise RuntimeError(
                 "JWT_SECRET est resté à sa valeur par défaut. "
                 "Générez-en un : python -c \"import secrets; print(secrets.token_urlsafe(48))\""
+            )
+        # HS256 signe avec une clé de 256 bits : une clé plus courte se devine
+        # plus vite que l'algorithme ne le laisse croire (RFC 7518, § 3.2).
+        if len(self.jwt_secret.encode()) < MIN_JWT_SECRET_BYTES:
+            raise RuntimeError(
+                f"JWT_SECRET est trop court : {MIN_JWT_SECRET_BYTES} octets minimum. "
+                "Générez-en un : python -c \"import secrets; print(secrets.token_urlsafe(48))\""
+            )
+        # Une page d'aviso legal à trous serait pire qu'une erreur : elle
+        # aurait l'air conforme sans l'être. Mieux vaut ne pas démarrer.
+        manquants = self.legal_notice_missing
+        if manquants:
+            raise RuntimeError(
+                "L'aviso legal exigé en Espagne (LSSI, art. 10) est incomplet : "
+                f"renseignez {', '.join(manquants)} dans l'environnement de l'hébergeur."
             )
 
 

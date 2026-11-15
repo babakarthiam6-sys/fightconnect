@@ -25,7 +25,7 @@ def _validated(value: str | None, allowed: tuple[str, ...], label: str) -> str |
         return None
     if value not in allowed:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("recherche.filtre_inconnu", label=label, valeur=value),
         )
     return value
@@ -69,7 +69,7 @@ async def list_partners(
         code = normalise_pays(country)
         if code is None:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=t("compte.pays_inconnu", valeur=country),
             )
         query["country"] = code

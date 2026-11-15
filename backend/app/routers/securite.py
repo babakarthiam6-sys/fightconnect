@@ -97,19 +97,19 @@ async def signaler(
     """
     if payload.target_type not in CIBLES:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("securite.cible_inconnue", valeur=payload.target_type),
         )
     if payload.reason not in MOTIFS:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("securite.motif_inconnu", valeur=payload.reason),
         )
 
     cible = to_object_id(payload.target_id)
     if payload.target_type == "user" and cible == current_user["_id"]:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("securite.pas_soi_meme"),
         )
 
@@ -153,7 +153,7 @@ async def bloquer(
     cible = to_object_id(user_id)
     if cible == current_user["_id"]:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=t("securite.pas_soi_meme"),
         )
 

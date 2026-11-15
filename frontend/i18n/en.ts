@@ -31,7 +31,7 @@ export const en: Record<keyof typeof fr, string> = {
   'inscription.email': 'Email',
   'inscription.motDePasse': 'Password',
   'inscription.dejaUnCompte': 'Already have an account?',
-  'inscription.jAccepteLa': 'I accept the ',
+  'inscription.jAccepteLa': 'I am 18 or older and I accept the ',
   'inscription.decharge': 'liability waiver',
 
   'decharge.titre': 'Liability waiver',
@@ -47,6 +47,8 @@ export const en: Record<keyof typeof fr, string> = {
   'decharge.c5.corps': 'It is up to you to hold personal accident insurance and public liability cover for combat sports.',
   'decharge.c6.titre': 'Conduct',
   'decharge.c6.corps': 'Any dangerous conduct, conduct under the influence of substances, or conduct contrary to the rules of the discipline results in account suspension.',
+  'decharge.c7.titre': 'Minimum age',
+  'decharge.c7.corps': 'You declare that you are 18 or older. FightConnect is for adults only.',
   'decharge.intro':
     'Read these terms carefully. They must be accepted to create an account and take part in a sparring session.',
   'decharge.legal':
@@ -318,6 +320,7 @@ export const en: Record<keyof typeof fr, string> = {
   'motif.hors_plateforme': 'Wants to pay outside the app',
   'motif.autre': 'Other',
   'profil.confidentialite': 'Privacy policy',
+  'profil.avisoLegal': 'Legal notice (Aviso legal)',
   'visibilite.titreIncomplet': 'You do not appear in search yet',
   'visibilite.titrePret': 'One step left: make yourself visible',
   'visibilite.titreVisible': 'You are visible',
