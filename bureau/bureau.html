@@ -1424,6 +1424,150 @@ const _act24=actBtn.onclick;actBtn.onclick=()=>{const m=actBtn.dataset.m;if(m===
 function wcStep(dt){const d=WC.door,near=Object.values(CH).some(c=>c.root.visible&&Math.hypot(c.root.position.x+10.8,c.root.position.z-4.6)<1.4)||(pov&&Math.hypot(ME.root.position.x+10.8,ME.root.position.z-4.6)<1.4);const tg=near?-1.45:0;d.a+=(tg-d.a)*Math.min(1,dt*5);d.hinge.rotation.y=d.a;
  if(WC.busy&&WC.busy!=='me'&&!WC.busy.path.length&&Math.hypot(WC.busy.root.position.x+11.42,WC.busy.root.position.z-6.5)>1.5)WC.busy=null;if(WC.busy==='me'&&!(pmode===3?CH.chef.seated||CH.chef.goSeat:seat1>0))WC.busy=null;const occ=!!WC.busy;WC.light.material.color.set(occ?'#ff3b3b':'#3ddc84');WC.light.material.emissive.set(occ?'#ff3b3b':'#3ddc84');if(WC.dryer>0){WC.dryer-=dt;if(Math.random()<dt*8)beep(900+Math.random()*80,.03,'sawtooth',.006)}}
 const _pa24=postAnim;postAnim=function(t,dt){_pa24(t,dt);wcStep(dt)};
+// ===== v25 : ville tropicale au bord de la mer (Palmera Bay, ville inventée) =====
+const COTE={neon:[],walk:[],swim:[],boats:[],gulls:[],clouds:[],glow:[],last:-9};
+{const V=THREE.Vector3,OUT=new THREE.Group();S.add(OUT);
+ const BX=(w,h,d,x,y,z,m,par)=>B(par||OUT,w,h,d,x,y,z,m,false);
+ // --- le sol : la ville s'arrête au bord de la plage
+ S.children.forEach(o=>{if(o.isMesh&&o.geometry.parameters&&o.geometry.parameters.width===260){o.scale.x=146/260;o.position.x=-57}});
+ const OLDT=[[-15.5,-6],[-15.5,0],[-15.5,7],[-19,-3],[-19,5],[-6,-11],[6,-11],[14,-11]];
+ S.children.forEach(o=>{if(o.isMesh&&OLDT.some(([x,z])=>Math.abs(o.position.x-x)<.01&&Math.abs(o.position.z-z)<.01))o.visible=false});
+ const PAST=['#ffb3c7','#9fe3d8','#ffe1a8','#c9b8ff','#ffcfb0','#b8e6ff','#fff4e0'];
+ SKY.forEach((m,i)=>m.color.set(PAST[i%PAST.length]).multiplyScalar(1.45));
+ S.children.forEach(o=>{if(o.isMesh&&SKY.includes(o.material)&&o.position.x+o.scale.x/2>15)o.visible=false});
+ seed=2525;
+ const sandT=tex(32,32,g=>{for(let y=0;y<32;y++)for(let x=0;x<32;x++){const v=rnd()*14-7;g.fillStyle=`rgb(${238+v|0},${216+v|0},${170+v|0})`;g.fillRect(x,y,1,1)}},[12,140]);
+ plane(22,280,27,-.01,0,new THREE.MeshLambertMaterial({map:sandT}));
+ plane(36,60,-2,-.015,43,mat('#eadfce'));
+ const promT=tex(16,16,g=>{g.fillStyle='#ffd6df';g.fillRect(0,0,16,16);g.fillStyle='#fff8ef';g.fillRect(0,0,8,8);g.fillRect(8,8,8,8)},[2,60]);
+ const promM=new THREE.MeshLambertMaterial({map:promT});plane(2.6,110,17.3,.004,42.2,promM);{const t2=promT.clone();t2.needsUpdate=true;t2.repeat.set(2,48);plane(2.6,82,17.3,.004,-58.2,new THREE.MeshLambertMaterial({map:t2}))}
+ plane(234,3.9,133,-.004,-15,mat('#4b4c52'));
+ // --- la mer
+ const waveT=tex(64,64,g=>{g.fillStyle='#ffffff';g.fillRect(0,0,64,64);for(let i=0;i<46;i++){g.fillStyle=`rgba(150,205,235,${.35+rnd()*.5})`;g.fillRect(rnd()*64|0,rnd()*64|0,5+rnd()*12|0,1)}},[70,70],true);
+ const seaM=new THREE.MeshPhongMaterial({color:'#1597c4',map:waveT,shininess:90,specular:'#ffffff'});COTE.sea=plane(420,420,248,-.28,0,seaM);
+ const shalM=new THREE.MeshPhongMaterial({color:'#47e3d1',transparent:true,opacity:.6,shininess:60,specular:'#ffffff',depthWrite:false});plane(10,420,42,-.2,0,shalM);
+ const foamM=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.7,depthWrite:false});COTE.foam=plane(1.1,420,38.4,-.17,0,foamM);COTE.seaM=seaM;COTE.shalM=shalM;
+ // --- le pont sur la mer (la route continue)
+ BX(214,.4,4.8,145,-.42,-15,'#ddd6ca');BX(214,.5,.14,145,0,-12.55,'#f6f2ea');BX(214,.5,.14,145,0,-17.45,'#f6f2ea');
+ for(let x=42;x<250;x+=10)BX(.9,2.2,.9,x,-2.6,-15,'#cfc7ba');
+ // --- palmiers (en instances : légers pour le téléphone)
+ const PALMS=[];for(let z=-6;z<=80;z+=5.5)PALMS.push([16,z]);for(let z=-21;z>=-80;z-=6)PALMS.push([16,z]);
+ for(let x=-40;x<=12;x+=7.5){PALMS.push([x,-12.3]);PALMS.push([x+3.5,-18.2])}
+ OLDT.forEach(p=>{if(p[0]<14&&p[1]>-10)PALMS.push(p)});
+ [[22,4],[27,-5],[24,13],[31,24],[21,-9],[34,6],[23,48],[29,58],[-8,16],[4,16],[-14,20]].forEach(p=>PALMS.push(p));
+ const NS=7,NF=9,whiteM=new THREE.MeshLambertMaterial({color:'#ffffff',side:THREE.DoubleSide});
+ const iT=new THREE.InstancedMesh(new THREE.CylinderGeometry(.15,.21,1,7),mat('#8a6a48'),PALMS.length*NS),iF=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),whiteM,PALMS.length*NF*2),iN=new THREE.InstancedMesh(new THREE.SphereGeometry(.17,6,5),mat('#6b4a2a'),PALMS.length*3);
+ const d=new THREE.Object3D(),fr=new THREE.Object3D(),sg=new THREE.Object3D();fr.add(sg);fr.rotation.order='YZX';const GR=['#2f9e57','#3fb86a','#258a48','#4cc479'].map(c=>new THREE.Color(c));
+ let a=0,b=0,c=0;
+ PALMS.forEach(([x,z])=>{const H=5.2+rnd()*3.4,lx=(rnd()-.5)*1.8,lz=(rnd()-.5)*1.8,P=t=>new V(x+lx*t*t,H*t,z+lz*t*t);let top=P(1);
+  for(let s=0;s<NS;s++){const p0=P(s/NS),p1=P((s+1)/NS);d.position.copy(p0).add(p1).multiplyScalar(.5);d.scale.set(1-s/NS*.3,p0.distanceTo(p1)*1.06,1-s/NS*.3);d.quaternion.setFromUnitVectors(new V(0,1,0),p1.clone().sub(p0).normalize());d.updateMatrix();iT.setMatrixAt(a++,d.matrix)}
+  for(let k=0;k<NF;k++){const yaw=k/NF*Math.PI*2+rnd()*.35,col=GR[(rnd()*4)|0];
+   fr.position.copy(top);fr.rotation.set(0,yaw,.28+rnd()*.15);sg.position.set(.8,0,0);sg.scale.set(1.7,.05,.6);fr.updateMatrixWorld(true);iF.setMatrixAt(b,sg.matrixWorld);iF.setColorAt(b++,col);
+   const tip=fr.localToWorld(new V(1.6,0,0));fr.position.copy(tip);fr.rotation.set(0,yaw,-.55-rnd()*.3);sg.scale.set(1.8,.05,.42);sg.position.set(.85,0,0);fr.updateMatrixWorld(true);iF.setMatrixAt(b,sg.matrixWorld);iF.setColorAt(b++,col)}
+  for(let k=0;k<3;k++){d.position.set(top.x+Math.cos(k*2.1)*.22,top.y-.25,top.z+Math.sin(k*2.1)*.22);d.scale.set(1,1,1);d.quaternion.identity();d.updateMatrix();iN.setMatrixAt(c++,d.matrix)}});
+ [iT,iF,iN].forEach(m=>{m.instanceMatrix.needsUpdate=true;m.castShadow=true;m.frustumCulled=false;S.add(m)});if(iF.instanceColor)iF.instanceColor.needsUpdate=true;
+ // --- hôtels pastel au néon (noms inventés)
+ const neonMat=c=>{const m=new THREE.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:.3});COTE.neon.push(m);return m};
+ function hotelMat(base){const day=tex(64,128,g=>{g.fillStyle=base;g.fillRect(0,0,64,128);for(let y=10;y<124;y+=10){g.fillStyle='rgba(255,255,255,.6)';g.fillRect(0,y-2,64,2);for(let x=4;x<60;x+=8){g.fillStyle='#2f7d9c';g.fillRect(x,y,5,6)}}g.fillStyle='rgba(255,255,255,.4)';g.fillRect(28,0,8,128)});
+  const nt=tex(64,128,g=>{g.fillStyle='#000';g.fillRect(0,0,64,128);for(let y=10;y<124;y+=10)for(let x=4;x<60;x+=8)if(rnd()<.5){g.fillStyle=rnd()<.5?'#ffd98a':'#ffeccc';g.fillRect(x,y,5,6)}});
+  const m=new THREE.MeshLambertMaterial({map:day,emissive:'#ffffff',emissiveMap:nt,emissiveIntensity:0});SKY.push(m);return m}
+ function sign(txt,col,w){const t=tex(256,64,(g)=>{g.clearRect(0,0,256,64);g.font='bold 34px Arial';g.textAlign='center';g.textBaseline='middle';g.shadowColor=col;g.shadowBlur=14;g.fillStyle='#ffffff';g.fillText(txt,128,34);g.shadowBlur=0;g.strokeStyle=col;g.lineWidth=2;g.strokeText(txt,128,34)},null,true);
+  return new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}))}
+ function hotel(x,z,ry,w,d,h,base,ne,name){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;OUT.add(g);const nm=neonMat(ne);
+  BX(w,h,d,0,0,0,hotelMat(base),g);BX(w*.72,h*.1,d*.72,0,h,0,'#fff8ef',g);BX(w*.4,h*.08,d*.4,0,h*1.1,0,base,g);
+  BX(.6,h*1.12,.7,0,0,d/2+.3,'#fff8ef',g);BX(.12,h*1.06,.08,0,.3,d/2+.7,nm,g);[.34,.67].forEach(k=>BX(w+.12,.12,.08,0,h*k,d/2+.05,nm,g));
+  BX(w*.9,.12,1.6,0,3,d/2+.8,'#fff8ef',g);BX(w*.9,.08,.08,0,3.1,d/2+1.6,nm,g);
+  const s=sign(name,ne,Math.min(w*1.1,7));s.position.set(0,h*1.18+.9,d/2*.4);g.add(s);s.userData.keep=true}
+ hotel(20,-25.5,0,6,6,14,'#ffb3c7','#ff4fa3','FLAMANT');hotel(28,-24.5,0,7,5,10,'#9fe3d8','#20d8ff','LE CORAIL');hotel(35.5,-26,0,5,5,18,'#ffe1a8','#ffaa20','MARÉE HAUTE');
+ hotel(9,22,Math.PI/2,7,6,12,'#c9b8ff','#b14bff','COCO PALACE');hotel(9,32,Math.PI/2,6,6,16,'#ffcfb0','#ff6a3d','SOLEIL');hotel(9,42,Math.PI/2,7,6,10,'#b8e6ff','#3dd9ff','PALMERA');hotel(-2,30,Math.PI/2,6,8,22,'#fff4e0','#ff4f8b','LA BRISE');
+ // --- réverbères de la promenade et du pont
+ const lampM=new THREE.MeshLambertMaterial({color:'#fff3c4',emissive:'#ffd36b',emissiveIntensity:0});COTE.lampM=lampM;
+ const lamp=(x,z,h)=>{BX(.13,h,.13,x,0,z,'#2b2b33');BX(.9,.08,.08,x-.35,h,z,'#2b2b33');BX(.45,.16,.45,x-.7,h-.16,z,lampM);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));sp.scale.set(2.6,2.6,1);sp.position.set(x-.7,h-.15,z);S.add(sp);COTE.glow.push(sp)};
+ for(let z=-4;z<=76;z+=9)lamp(18.9,z,4.2);for(let z=-22;z>=-76;z-=9)lamp(18.9,z,4.2);for(let x=44;x<200;x+=16){lamp(x,-12.6,4.6)}
+ // --- plage : parasols, transats, serviettes, poste de secours, volley
+ const stripes=(c1,c2)=>tex(32,4,g=>{for(let i=0;i<8;i++){g.fillStyle=i%2?c1:c2;g.fillRect(i*4,0,4,4)}},null);
+ const UMB=[['#ff4f8b','#ffffff'],['#20b8d8','#ffffff'],['#ffb020','#ffffff'],['#3ddc84','#fff4c0']].map(([a,b])=>new THREE.MeshLambertMaterial({map:stripes(a,b),side:THREE.DoubleSide}));
+ const coneG=new THREE.ConeGeometry(1.35,.55,8,1,true);
+ [[25,-2],[29,1],[33,-4],[26,9],[31,12],[24,20],[29,28],[33,35],[25,40],[30,46]].forEach(([x,z],i)=>{BX(.07,2.3,.07,x,0,z,'#f4f1ea');const cn=new THREE.Mesh(coneG,UMB[i%4]);cn.position.set(x,2.45,z);OUT.add(cn);
+  [-.55,.55].forEach(o=>{BX(.62,.22,1.5,x+o,0,z+.9,'#ffffff');const bk=BX(.62,.08,.7,x+o,.5,z+.2,'#ffffff');bk.rotation.x=-.9});if(i%2)BX(.9,.02,1.8,x+1.4,0,z-.6,['#ff4f8b','#20b8d8','#ffd23f','#8338ec'][i%4])});
+ {const x=33,z=18,m='#ff8fb1';[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>BX(.14,2.2,.14,x+a*.9,0,z+b*.9,'#f4f1ea'));BX(2.4,.14,2.4,x,2.2,z,'#f4f1ea');BX(2,1.5,2,x,2.34,z,m);BX(2.6,.16,2.6,x,3.84,z,'#20b8d8');BX(.08,.6,1.2,x+1.01,2.9,z,'#2a6f8f');
+  const r=BX(.8,.06,3,x+1.6,1.1,z,'#f4f1ea');r.rotation.z=.75;BX(.06,2.4,.06,x-.9,4,z,'#f4f1ea');BX(.6,.4,.02,x-.6,5.9,z,'#d62828')}
+ BX(.1,2.4,.1,24,0,32,'#f4f1ea');BX(.1,2.4,.1,24,0,37,'#f4f1ea');{const n=BX(.03,.9,5,24,1.5,34.5,new THREE.MeshLambertMaterial({color:'#ffffff',transparent:true,opacity:.55}));}
+ // --- ponton et grande roue
+ BX(30,.25,3.2,52,.2,58,'#b08a5e');for(let x=39;x<=66;x+=4){BX(.22,1,.22,x,-.8,56.6,'#7a5a3a');BX(.22,1,.22,x,-.8,59.4,'#7a5a3a')}BX(30,.5,.08,52,.45,56.45,'#f4f1ea');BX(30,.5,.08,52,.45,59.55,'#f4f1ea');
+ {const W=new THREE.Group();W.position.set(64,10.5,62);W.rotation.y=Math.PI/2;S.add(W);const rim=neonMat('#ff4fa3');COTE.wheelM=rim;
+  [-1,1].forEach(s=>{const t=new THREE.Mesh(new THREE.TorusGeometry(8,.16,6,40),rim);t.position.z=s*.5;W.add(t)});
+  const hub=new THREE.Group();W.add(hub);for(let k=0;k<12;k++){const sp=B(hub,.1,8,.1,0,0,0,'#f4f1ea',false);const p=new THREE.Group();p.rotation.z=k/12*Math.PI*2;hub.add(p);p.add(sp)}
+  const cabs=[];for(let k=0;k<12;k++){const cb=new THREE.Group();W.add(cb);B(cb,1,1,.9,0,-1.1,0,['#ff4f8b','#20b8d8','#ffd23f','#3ddc84'][k%4],false);B(cb,1.1,.1,1,0,-.1,0,'#ffffff',false);cabs.push(cb)}
+  [-1,1].forEach(s=>[-1,1].forEach(q=>{const l=B(S,.3,11.5,.3,64+q*1.1,0,62+s*3.2,'#f4f1ea',false);l.rotation.x=s*-.28}));COTE.wheel={hub,cabs,a:0}}
+ // --- gens : promeneurs, joggeurs, baigneurs, bronzette
+ const SK=['#f1c27d','#c68642','#8d5524','#e0ac69','#5c3a21','#ffdbac'],TOP=['#ff4f8b','#20b8d8','#ffd23f','#ffffff','#3ddc84','#8338ec','#ff7a3d'],HAIR=['#1b1b1b','#5a3b28','#d9a441','#2b1a10'];
+ function person(i,par){const g=new THREE.Group();(par||S).add(g);const sk=SK[i%6],tp=TOP[(i*3)%7],bt=TOP[(i*5+2)%7];const lL=B(g,.15,.78,.17,-.1,0,0,sk,false),lR=B(g,.15,.78,.17,.1,0,0,sk,false);B(g,.4,.24,.22,0,.74,0,bt,false);B(g,.4,.48,.22,0,.98,0,tp,false);B(g,.11,.56,.13,-.27,.88,0,sk,false);B(g,.11,.56,.13,.27,.88,0,sk,false);B(g,.27,.29,.27,0,1.46,0,sk,false);B(g,.29,.09,.29,0,1.75,0,HAIR[i%4],false);g.userData.legs=[lL,lR];return g}
+ for(let i=0;i<9;i++){const jog=i<3,g=person(i);const x=jog?17+((i%2)*.7):36.2+(i%3)*.5,z0=-8+(i*13)%50;g.position.set(x,0,z0);COTE.walk.push({g,x,z:z0,dir:i%2?1:-1,sp:jog?2.6:.9+i*.05,ph:i,min:jog?-60:-10,max:jog?75:60})}
+ [[27,4.6],[31.4,13],[24.4,21],[30.6,47]].forEach(([x,z],i)=>{const g=person(10+i);g.rotation.x=-Math.PI/2;g.position.set(x,.14,z-.9)});
+ for(let i=0;i<6;i++){const g=new THREE.Group();S.add(g);B(g,.27,.29,.27,0,0,0,SK[(i+2)%6],false);B(g,.29,.09,.29,0,.29,0,HAIR[i%4],false);const x=40.5+(i%3)*2.2,z=2+i*7.5;g.position.set(x,-.15,z);COTE.swim.push({g,x,z,ph:i*1.3})}
+ // --- bateaux : yacht, voilier, jet-ski
+ {const y=new THREE.Group();S.add(y);B(y,7,1,2.3,0,0,0,'#ffffff',false);const bow=B(y,1.8,1,1.62,3.8,0,0,'#ffffff',false);bow.rotation.y=Math.PI/4;B(y,7.1,.18,2.32,0,.55,0,'#1d3557',false);B(y,3.4,.8,1.9,-.6,1,0,'#f4f4f4',false);B(y,3.45,.3,1.95,-.6,1.3,0,'#20303f',false);B(y,1.9,.6,1.5,-.9,1.8,0,'#f4f4f4',false);B(y,.06,1.2,.06,-1.2,2.4,0,'#d9d9de',false);COTE.boats.push({g:y,cx:95,cz:20,rx:40,rz:28,sp:.035,a:0,bob:.18})}
+ {const s=new THREE.Group();S.add(s);B(s,3.2,.5,1.1,0,0,0,'#f4f1ea',false);B(s,3.25,.1,1.12,0,.38,0,'#d62828',false);B(s,.08,4.6,.08,.2,.5,0,'#d9d9de',false);
+  const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array([.25,.9,0,.25,4.9,0,-1.5,.9,0]),3));tg.computeVertexNormals();s.add(new THREE.Mesh(tg,new THREE.MeshLambertMaterial({color:'#ffffff',side:THREE.DoubleSide})));
+  COTE.boats.push({g:s,cx:75,cz:-40,rx:16,rz:10,sp:.05,a:2,bob:.12})}
+ {const j=new THREE.Group();S.add(j);B(j,1.3,.35,.55,0,0,0,'#ff4f8b',false);B(j,.5,.2,.4,-.1,.35,0,'#111',false);const r=person(20,j);r.scale.setScalar(.8);r.position.set(-.1,.3,0);r.rotation.y=Math.PI/2;
+  const wk=new THREE.Mesh(new THREE.PlaneGeometry(5,.9),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.55,depthWrite:false}));wk.rotation.x=-Math.PI/2;wk.position.set(-3,.05,0);j.add(wk);COTE.boats.push({g:j,cx:54,cz:28,rx:10,rz:7,sp:.42,a:1,bob:.08})}
+ // --- mouettes, nuages, avion avec banderole
+ for(let i=0;i<6;i++){const g=new THREE.Group();S.add(g);B(g,.18,.15,.5,0,0,0,'#ffffff',false);const w=[-1,1].map(s=>{const p=new THREE.Group();p.position.x=s*.08;g.add(p);B(p,.8,.04,.3,s*.4,0,0,'#f4f4f4',false);return p});COTE.gulls.push({g,w,cx:30+i*6,cz:10+i*5,r:6+i,h:11+i*1.4,sp:.35+i*.04,a:i})}
+ const cloudM=new THREE.MeshLambertMaterial({color:'#ffffff',emissive:'#ffffff',emissiveIntensity:.25});const sph=new THREE.SphereGeometry(1,10,8);
+ for(let i=0;i<9;i++){const g=new THREE.Group();S.add(g);for(let k=0;k<4;k++){const m=new THREE.Mesh(sph,cloudM);m.scale.set(5+rnd()*4,2+rnd()*1.5,4+rnd()*3);m.position.set(k*4-6,rnd()*1.5,rnd()*3);g.add(m)}g.position.set(-150+i*40,42+rnd()*14,-90+rnd()*200);COTE.clouds.push(g)}
+ COTE.cloudM=cloudM;
+ {const p=new THREE.Group();S.add(p);B(p,.5,.5,2.4,0,0,0,'#ffffff',false);B(p,3.2,.08,.6,0,.2,.2,'#d62828',false);B(p,.06,.6,.4,0,.3,-1.1,'#d62828',false);
+  const bt=tex(512,64,g=>{g.fillStyle='#fff8ef';g.fillRect(0,0,512,64);g.fillStyle='#ff4f8b';g.font='bold 40px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('☀ BIENVENUE À PALMERA BAY ☀',256,34)},null,true);
+  const ban=new THREE.Mesh(new THREE.PlaneGeometry(14,1.8),new THREE.MeshLambertMaterial({map:bt,side:THREE.DoubleSide}));ban.rotation.y=Math.PI/2;ban.position.set(0,0,-10);p.add(ban);B(p,.03,.03,3,0,0,-2.5,'#333',false);COTE.plane=p}
+ // --- ciel en dégradé, soleil, étoiles
+ const skC=document.createElement('canvas');skC.width=2;skC.height=256;const skT=new THREE.CanvasTexture(skC);skT.encoding=THREE.sRGBEncoding;
+ COTE.dome=new THREE.Mesh(new THREE.SphereGeometry(320,24,16),new THREE.MeshBasicMaterial({map:skT,side:THREE.BackSide,fog:false,depthWrite:false}));COTE.dome.renderOrder=-2;S.add(COTE.dome);COTE.skC=skC;COTE.skT=skT;
+ const sunT=tex(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,240,1)');r.addColorStop(.22,'rgba(255,240,200,1)');r.addColorStop(.3,'rgba(255,200,140,.55)');r.addColorStop(1,'rgba(255,160,100,0)');g.fillStyle=r;g.fillRect(0,0,128,128)},null,true);
+ COTE.sun=new THREE.Sprite(new THREE.SpriteMaterial({map:sunT,transparent:true,depthWrite:false,fog:false,color:'#ffffff'}));COTE.sun.renderOrder=-1;S.add(COTE.sun);
+ {const n=420,P=new Float32Array(n*3);for(let i=0;i<n;i++){const u=rnd()*Math.PI*2,v=.08+rnd()*.9;P[i*3]=Math.cos(u)*Math.cos(v)*300;P[i*3+1]=Math.sin(v)*300;P[i*3+2]=Math.sin(u)*Math.cos(v)*300}const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(P,3));
+  COTE.stars=new THREE.Points(gg,new THREE.PointsMaterial({color:'#ffffff',size:1.6,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));COTE.stars.renderOrder=-1;S.add(COTE.stars)}
+ skyDay.set('#86cdf2');skyDusk.set('#ff8f6a');
+ // --- fusion des objets fixes : beaucoup moins d'appels de dessin
+ (function bake(par){par.updateMatrixWorld(true);const by=new Map(),keep=[];par.traverse(o=>{if(!o.isMesh)return;if(o.userData.keep){keep.push(o);return}const k=o.material.uuid;if(!by.has(k))by.set(k,{m:o.material,l:[]});by.get(k).l.push(o)});
+  const v=new V(),nm=new THREE.Matrix3();
+  by.forEach(({m,l})=>{let nv=0,ni=0;l.forEach(o=>{const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count});
+   const P=new Float32Array(nv*3),N=new Float32Array(nv*3),U=new Float32Array(nv*2),I=new Uint32Array(ni);let vo=0,io=0;
+   l.forEach(o=>{const g=o.geometry,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;nm.getNormalMatrix(o.matrixWorld);
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);P[(vo+i)*3]=v.x;P[(vo+i)*3+1]=v.y;P[(vo+i)*3+2]=v.z;v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N[(vo+i)*3]=v.x;N[(vo+i)*3+1]=v.y;N[(vo+i)*3+2]=v.z;if(u){U[(vo+i)*2]=u.getX(i);U[(vo+i)*2+1]=u.getY(i)}}
+    if(g.index)for(let i=0;i<g.index.count;i++)I[io++]=g.index.getX(i)+vo;else for(let i=0;i<p.count;i++)I[io++]=i+vo;vo+=p.count});
+   const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(P,3));bg.setAttribute('normal',new THREE.BufferAttribute(N,3));bg.setAttribute('uv',new THREE.BufferAttribute(U,2));bg.setIndex(new THREE.BufferAttribute(I,1));bg.computeBoundingSphere();
+   const mm=new THREE.Mesh(bg,m);mm.receiveShadow=true;S.add(mm)});
+  keep.forEach(o=>{o.updateMatrixWorld(true);const w=o.matrixWorld.clone();S.add(o);o.matrix.copy(w);o.matrix.decompose(o.position,o.quaternion,o.scale)});S.remove(par)})(OUT);
+}
+// --- l'heure : néons, réverbères, mer, ciel
+const _ah25=applyHour;applyHour=function(h){const _hs=_ah25(h);const day=Math.max(0,Math.sin((h-6)/12*Math.PI)),warm=Math.max(0,1-day*1.6),night=1-Math.min(1,day*3),dusk=day>0?Math.max(0,warm-.15):0;
+ COTE.neon.forEach(m=>m.emissiveIntensity=.25+night*1.5);COTE.lampM.emissiveIntensity=night*1.3;COTE.glow.forEach(s=>s.material.opacity=night*.8);
+ COTE.seaM.color.set('#1597c4').lerp(new THREE.Color('#e0705a'),dusk*.45).lerp(new THREE.Color('#0b2340'),night*.85);COTE.shalM.color.set('#47e3d1').lerp(new THREE.Color('#ff9a7a'),dusk*.4).lerp(new THREE.Color('#123a4a'),night*.85);
+ COTE.cloudM.color.set('#ffffff').lerp(new THREE.Color('#ffb08f'),dusk*.8).lerp(new THREE.Color('#3a4060'),night*.8);COTE.cloudM.emissiveIntensity=.25*(1-night);
+ COTE.stars.material.opacity=night*.9;
+ const sp=sun.position.clone().normalize();COTE.sunDir=sp;COTE.sun.visible=day>0;COTE.sun.material.color.set('#ffffff').lerp(new THREE.Color('#ff7a3a'),Math.min(1,warm*1.1));COTE.sun.scale.setScalar(34+warm*30);
+ if(Math.abs(h-COTE.last)>.03){COTE.last=h;const g=COTE.skC.getContext('2d'),gr=g.createLinearGradient(0,0,0,256),hz='#'+S.background.getHexString();
+  const top=new THREE.Color('#3d8ee6').lerp(new THREE.Color('#4b3f95'),dusk).lerp(new THREE.Color('#02040c'),night),mid=new THREE.Color('#9fd6f5').lerp(new THREE.Color('#ff5f8f'),dusk).lerp(new THREE.Color('#0d1430'),night);
+  gr.addColorStop(0,'#'+top.getHexString());gr.addColorStop(.36,'#'+mid.getHexString());gr.addColorStop(.5,hz);gr.addColorStop(1,hz);g.fillStyle=gr;g.fillRect(0,0,2,256);COTE.skT.needsUpdate=true}return _hs};
+// --- tout ce qui bouge dehors
+const _pa25=postAnim;postAnim=function(t,dt){_pa25(t,dt);const C=COTE;
+ C.dome.position.copy(cam.position);C.stars.position.copy(cam.position);if(C.sunDir)C.sun.position.copy(cam.position).addScaledVector(C.sunDir,250);
+ C.seaM.map.offset.set(t*.004,t*.006);C.foam.position.x=38.4+Math.sin(t*.7)*.5;C.foam.material.opacity=.45+Math.sin(t*.7+1)*.25;
+ C.walk.forEach(w=>{w.z+=w.dir*w.sp*dt;if(w.z>w.max||w.z<w.min)w.dir*=-1;w.g.position.z=w.z;w.g.rotation.y=w.dir>0?0:Math.PI;const s=Math.sin(t*w.sp*4+w.ph)*.16;w.g.userData.legs[0].position.z=s;w.g.userData.legs[1].position.z=-s;w.g.position.y=Math.abs(s)*.15});
+ C.swim.forEach(s=>{s.g.position.y=-.2+Math.sin(t*1.6+s.ph)*.07;s.g.position.x=s.x+Math.sin(t*.25+s.ph)*.8});
+ C.boats.forEach(b=>{b.a+=b.sp*dt;const x=b.cx+Math.cos(b.a)*b.rx,z=b.cz+Math.sin(b.a)*b.rz;b.g.position.set(x,-.05+Math.sin(t*1.3+b.cx)*b.bob*.5,z);b.g.rotation.y=Math.atan2(-Math.cos(b.a)*b.rz,-Math.sin(b.a)*b.rx);b.g.rotation.z=Math.sin(t*1.1+b.cz)*.03});
+ C.gulls.forEach(g=>{g.a+=g.sp*dt;g.g.position.set(g.cx+Math.cos(g.a)*g.r,g.h+Math.sin(t*.6+g.a)*.8,g.cz+Math.sin(g.a)*g.r);g.g.rotation.y=-g.a;const f=Math.sin(t*7+g.a*3)*.5;g.w[0].rotation.z=-f;g.w[1].rotation.z=f});
+ C.clouds.forEach(c=>{c.position.x+=dt*1.2;if(c.position.x>220)c.position.x=-200});
+ {const p=C.plane,u=(t%70)/70;p.position.set(52,21,-170+u*340);p.rotation.z=Math.sin(t*.8)*.05}
+ {const W=C.wheel;W.a+=dt*.08;W.hub.rotation.z=W.a;W.cabs.forEach((cb,k)=>{const a=W.a+k/12*Math.PI*2-Math.PI/2;cb.position.set(Math.cos(a)*8,Math.sin(a)*8,0)});if((curH>=19||curH<7)&&C.wheelM)C.wheelM.emissive.setHSL((t*.05)%1,.9,.55);else if(C.wheelM)C.wheelM.emissive.set('#ff4fa3')}};
+// --- bouton « Vue mer » : des points de vue tout faits
+{const VUES=[['🏖 Plage',[14.4,2.8,2.3],[40,1,14]],['🎡 Grande roue',[36,4,44],[64,10,62]],['🏨 Hôtels',[23,2.2,-9],[25,8,-26]],['🌉 Pont',[30,7,-4],[85,0,-15]],['🚁 Du ciel',[-8,42,62],[24,0,4]]];let vi=0;
+ const go=()=>{const[n,p,l]=VUES[vi];setFix({pos:new THREE.Vector3(...p),look:new THREE.Vector3(...l),kind:'vue',noTap:true});fixbar.textContent='';const q=document.createElement('p');q.textContent='🌴 Palmera Bay · '+n;fixbar.append(q);
+  btn('▶ Vue suivante',()=>{vi=(vi+1)%VUES.length;go()});btn('🌅 Coucher de soleil',()=>{hourMode='manual';hourSet=17.5});btn('🌃 Nuit',()=>{hourMode='manual';hourSet=22.3});btn('☀ Heure réelle',()=>{hourMode='live'});btn('✕ Quitter',()=>setFix(null),'x')};
+ const b=document.createElement('button');b.innerHTML='<b>🌴</b>Vue mer';b.onclick=()=>{vi=0;go()};const bar=$('bar');bar.insertBefore(b,bar.children[2])}
+
 addEventListener('resize',size);size();placeCam();$('load').remove();tick();
 }
 </script>
