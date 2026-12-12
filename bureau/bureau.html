@@ -576,7 +576,7 @@ function think(c,t){c.nextThink=t+14+Math.random()*18;
  if(c.taskQ&&c.taskQ.length){const tk=c.taskQ.shift();report(c,'📋 Tâche reçue : '+short(tk.texte,44),6);return}
  const N=c.need,mates=freeMates(c);
  if(parcels>=2&&Math.random()<.5){goSpot(c,'accueil',4,null,()=>setParcels(0));return}
- if(Math.random()<.06){const s=SPOT.wc;c.stayFor=8;c.onArrive=()=>{c.root.visible=false};goTo(c,s[0],s[1],'stand',s[2]);return}
+ if(Math.random()<.07&&!WC.busy){toiletUse(c);return}
  if(c.a.id==='glsn'&&Math.random()<.18){const pl=pick(PLANTS);const ox=pl[0]>0?-.8:.8;c.stayFor=5;c.onArrive=()=>say(c,'🪴 J’arrose les plantes',4);goTo(c,pl[0]+ox,pl[1],'stand',ox>0?-Math.PI/2:Math.PI/2);return}
  if(N){if(N.e<40){goSpot(c,'cafe',7,'☕ Je recharge mes batteries',()=>N.e=100);return}
   if(N.h<45&&!PP&&!ev&&mates.length&&Math.random()<.6){startPP(c,pick(mates));return}
@@ -1386,6 +1386,44 @@ function editView(){const st=deskSeats['d1-0'];const g=st.parent;g.updateMatrixW
  const p=document.createElement('p');p.textContent='🎬 Le Monteur prépare un clip MW4 : il cherche le moment, coupe ✂, met le titre et « PUBLICITÉ », puis exporte en vertical.';fixbar.append(p);btn('✕ Quitter',()=>setFix(null),'x');say(CH.mont,pick(['Regarde, je coupe le moment ✂','Là je cale le titre','Export en vertical, 1080x1920 🎬']),4)}
 const _use23=useThing;useThing=function(){const hits=ray.intersectObjects(ALLG,true).filter(h=>visChain(h.object));if(hits.length&&hits[0].object===editScr){editView();return}_use23()};
 const _pa23=postAnim;postAnim=function(t,dt){_pa23(t,dt);actStep();if(t-editLast>.1){editLast=t;drawEdit(t)}};
+// ================= v24 : de vraies toilettes (pièce, porte, WC, lavabo, miroir, sèche-mains, voyant occupé)
+const WC={busy:null,door:null,light:null,water:null,dryer:0};
+{const g=grp(0,0,0,'Toilettes',false),WM='#eef1f4';
+ const ft=tex(64,64,(q,w,h)=>{q.fillStyle='#e3eaee';q.fillRect(0,0,w,h);q.strokeStyle='#b7c3cb';q.lineWidth=2;for(let i=0;i<=4;i++){q.beginPath();q.moveTo(i*16,0);q.lineTo(i*16,h);q.stroke();q.beginPath();q.moveTo(0,i*16);q.lineTo(w,i*16);q.stroke()}},[3,4]);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.45,3.35),new THREE.MeshLambertMaterial({map:ft}));fl.rotation.x=-Math.PI/2;fl.position.set(-10.76,.015,6.32);fl.receiveShadow=true;g.add(fl);
+ const wt=tex(64,64,(q,w,h)=>{q.fillStyle='#f4f6f8';q.fillRect(0,0,w,h);q.strokeStyle='#d5dde2';q.lineWidth=1;for(let i=0;i<=8;i++){q.beginPath();q.moveTo(0,i*8);q.lineTo(w,i*8);q.stroke()}},[2,3]);const wm=new THREE.MeshLambertMaterial({map:wt});
+ B(g,.12,WH,3.45,-9.5,0,6.32,wm);B(g,.75,WH,.12,-11.62,0,4.6,wm);B(g,.86,WH,.12,-9.93,0,4.6,wm);B(g,.9,WH-2.1,.12,-10.8,2.1,4.6,wm);B(g,2.5,WH,.12,-10.75,0,8.02,wm);
+ const hinge=new THREE.Group();hinge.position.set(-11.25,0,4.6);g.add(hinge);B(hinge,.88,2.08,.05,.44,0,0,'#8d6e63');B(hinge,.06,.06,.1,.78,1.0,0,'#c0c0c0');WC.door={hinge,a:0};
+ const sT=tex(64,32,(q,w,h)=>{q.fillStyle='#1d3557';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.font='bold 20px sans-serif';q.textAlign='center';q.fillText('WC',w/2,24)},null,true);
+ const sg=new THREE.Mesh(new THREE.PlaneGeometry(.36,.18),new THREE.MeshLambertMaterial({map:sT,emissive:'#ffffff',emissiveMap:sT,emissiveIntensity:.4}));sg.position.set(-10.8,2.3,4.53);sg.rotation.y=Math.PI;g.add(sg);
+ WC.light=B(g,.1,.1,.04,-10.25,1.95,4.53,new THREE.MeshLambertMaterial({color:'#3ddc84',emissive:'#3ddc84',emissiveIntensity:1}),false);
+ const T=new THREE.Group();T.position.set(-11.62,0,6.5);T.rotation.y=Math.PI/2;g.add(T);
+ M(CYL,'#ffffff',T,.38,.38,.46,0,.19,.06);B(T,.46,.05,.54,0,.38,.07,'#f2f2f2');B(T,.5,.5,.2,0,.42,-.25,'#ffffff');B(T,.12,.03,.06,0,.92,-.25,'#c0c0c0',false);B(T,.46,.04,.08,0,.41,-.17,'#e8e8e8');
+ const roll=M(CYL,'#ffffff',g,.13,.11,.13,-11.92,.78,7.05);roll.rotation.x=Math.PI/2;B(g,.03,.03,.16,-11.97,.78,7.05,'#c0c0c0',false);
+ B(g,.18,.76,.18,-11.82,0,5.3,'#ffffff');B(g,.42,.14,.56,-11.75,.76,5.3,'#ffffff');B(g,.32,.02,.42,-11.73,.88,5.3,'#cfd8dc',false);B(g,.05,.16,.05,-11.93,.88,5.3,'#c0c0c0',false);B(g,.14,.04,.04,-11.88,1.02,5.3,'#c0c0c0',false);
+ WC.water=M(CYL,new THREE.MeshLambertMaterial({color:'#bfe6ff',emissive:'#5aa9ff',emissiveIntensity:.6,transparent:true,opacity:.85}),g,.03,.13,.03,-11.82,.93,5.3);WC.water.visible=false;
+ const mir=new THREE.Mesh(new THREE.PlaneGeometry(.55,.7),new THREE.MeshLambertMaterial({color:'#cfe6f5',emissive:'#9fbfd6',emissiveIntensity:.35}));mir.position.set(-11.93,1.55,5.3);mir.rotation.y=Math.PI/2;g.add(mir);B(g,.03,.74,.6,-11.95,1.18,5.3,'#9aa0a8',false);
+ B(g,.14,.3,.28,-11.9,1.15,5.95,'#d9d9de');B(g,.02,.05,.2,-11.82,1.12,5.95,'#555',false);
+ M(CYL,'#9aa0a8',g,.28,.4,.28,-9.8,.2,5.0);B(g,.6,.04,.6,-10.75,WH-.05,6.3,new THREE.MeshLambertMaterial({color:'#fffbe8',emissive:'#fff2c0',emissiveIntensity:.8}),false);
+ const blk=(x,z)=>{const[i,j]=cellOf(x,z);NAV[j*NX+i]=1},free=(x,z)=>{const[i,j]=cellOf(x,z);NAV[j*NX+i]=0};
+ for(let z=4.6;z<=8;z+=.25)blk(-9.5,z);for(let x=-12;x<=-9.5;x+=.25)blk(x,4.6);for(let x=-11.2;x<=-10.4;x+=.25)free(x,4.6);blk(-11.62,6.5);blk(-11.75,5.3)}
+function toiletUse(c){if(WC.busy){goSpot(c,'cafe',6);return}WC.busy=c;c.stayFor=0;c.busyUntil=T3()+60;c.nextThink=T3()+60;c.onArrive=()=>{c.busyUntil=T3()+60;say(c,'🚻 Occupé !',2.5);setTimeout(()=>{if(WC.busy!==c)return;WC.busy=null;flush();c.onArrive=()=>{c.busyUntil=T3()+30;WC.water.visible=true;say(c,'🧼 Je me lave les mains',3);setTimeout(()=>{WC.water.visible=false;WC.dryer=2;setTimeout(()=>{c.busyUntil=0;home(c)},2200)},2600)};goTo(c,-11.25,5.3,'stand',-Math.PI/2)},7000)};goTo(c,-11.42,6.5,'sit',Math.PI/2)}
+function flush(){[0,120,260,420].forEach((d,i)=>setTimeout(()=>beep(180-i*20,.18,'sine',.03),d))}
+// les agents vont aux vraies toilettes
+// ---------- toi aussi : WC et lavabo avec le bouton d'action
+const _seatAll24=seatAll;seatAll=function(){const L=_seatAll24();L.push({x:-11.42,z:6.5,ry:Math.PI/2,kind:'toilettes'});return L};
+const _sitAt24=sitAt;sitAt=function(s){if(s.kind==='toilettes'){if(WC.busy&&WC.busy!=='me'){toast('🚻 C’est occupé, attends un peu');return}WC.busy='me'}_sitAt24(s)};
+actStep=function(){const ch=CH.chef,seated=pmode===3?(ch.seated||ch.goSeat):seat1>0;if(!pov||fixCam||PPG){actBtn.hidden=true;return}
+ if(seated){actSeat=null;const m=WC.busy==='me'?'upwc':'up';if(actBtn.dataset.m!==m){actBtn.dataset.m=m;actBtn.textContent=m==='upwc'?'🚽 Tirer la chasse':'⬆️ Se lever'}actBtn.hidden=false;return}
+ const P=ME.root.position;let best=null,bd=2.1;seatAll().forEach(s=>{const d=Math.hypot(s.x-P.x,s.z-P.z)*(s.kind==='toilettes'?.8:1);if(d<bd){bd=d;best=s}});
+ const ds=Math.hypot(-11.5-P.x,5.3-P.z);if(ds<1.4&&ds<bd){actSeat=null;if(actBtn.dataset.m!=='wash'){actBtn.dataset.m='wash';actBtn.textContent='🧼 Se laver les mains'}actBtn.hidden=false;return}
+ actSeat=best;if(!best){actBtn.hidden=true;return}const lab=best.kind==='toilettes'?'🚽 Aller aux toilettes':best.kind==='lit'?'🛏️ Se coucher':best.kind==='canapé'?'🛋️ S’asseoir':'🪑 S’asseoir';if(actBtn.textContent!==lab){actBtn.textContent=lab;actBtn.dataset.m='sit'}actBtn.hidden=false};
+const _act24=actBtn.onclick;actBtn.onclick=()=>{const m=actBtn.dataset.m;if(m==='wash'){WC.water.visible=true;beep(300,.4,'sine',.015);toast('🧼 Tu te laves les mains…');setTimeout(()=>{WC.water.visible=false;WC.dryer=2;toast('✋ Mains propres et sèches !')},2500);return}
+ if(m==='upwc'){WC.busy=null;flush();toast('🚽 Chasse tirée · pense à te laver les mains 🧼');actBtn.dataset.m='up'}_act24()};
+// porte qui s'ouvre quand quelqu'un arrive, voyant rouge quand c'est occupé, sèche-mains
+function wcStep(dt){const d=WC.door,near=Object.values(CH).some(c=>c.root.visible&&Math.hypot(c.root.position.x+10.8,c.root.position.z-4.6)<1.4)||(pov&&Math.hypot(ME.root.position.x+10.8,ME.root.position.z-4.6)<1.4);const tg=near?-1.45:0;d.a+=(tg-d.a)*Math.min(1,dt*5);d.hinge.rotation.y=d.a;
+ if(WC.busy&&WC.busy!=='me'&&!WC.busy.path.length&&Math.hypot(WC.busy.root.position.x+11.42,WC.busy.root.position.z-6.5)>1.5)WC.busy=null;if(WC.busy==='me'&&!(pmode===3?CH.chef.seated||CH.chef.goSeat:seat1>0))WC.busy=null;const occ=!!WC.busy;WC.light.material.color.set(occ?'#ff3b3b':'#3ddc84');WC.light.material.emissive.set(occ?'#ff3b3b':'#3ddc84');if(WC.dryer>0){WC.dryer-=dt;if(Math.random()<dt*8)beep(900+Math.random()*80,.03,'sawtooth',.006)}}
+const _pa24=postAnim;postAnim=function(t,dt){_pa24(t,dt);wcStep(dt)};
 addEventListener('resize',size);size();placeCam();$('load').remove();tick();
 }
 </script>
