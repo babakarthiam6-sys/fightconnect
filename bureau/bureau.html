@@ -1252,6 +1252,18 @@ function postAnim17(t,dt){ME.root.position.copy(pov&&pmode===3?CH.chef.root.posi
  else if(ch.body.rotation.x<-1&&!(ch.act==='sleep')){ch.body.rotation.x=0;if(ch.duvet)ch.duvet.visible=false;const fz=ch.head.userData.face;if(fz){fz.open.forEach(m=>m.visible=true);fz.closed.forEach(m=>m.visible=false)}}}
 if(SITE){let on=null;try{on=localStorage.getItem('bureau-yt-on')}catch(e){}if(on&&/^[A-Za-z0-9_-]{11}$/.test(on))setTimeout(()=>{ytPlay(on);cv.style.pointerEvents='';toast('📺 Ta vidéo YouTube tourne toujours sur la télé')},1500)}
 const _pa17=postAnim;postAnim=function(t,dt){_pa17(t,dt);postAnim17(t,dt)};
+// ---------- recherche YouTube dans la télé (clé Google gratuite, gardée seulement sur le téléphone)
+function ytKey(){try{return localStorage.getItem('bureau-ytkey')||''}catch(e){return''}}
+async function ytSearch(q,box){box.textContent='Recherche…';const k=ytKey();try{const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(k));const d=await r.json();
+ if(d.error){box.textContent=d.error.code===400||d.error.code===403?'La clé ne marche pas. Vérifie-la (bouton 🔑).':'YouTube refuse pour l’instant, réessaie plus tard.';return}box.textContent='';
+ (d.items||[]).forEach(it=>{const id=it.id&&it.id.videoId;if(!id)return;const b=document.createElement('button');b.style.cssText='flex:1 1 100%;display:flex;gap:8px;align-items:center;text-align:left;justify-content:flex-start;padding:6px';const im=document.createElement('img');im.src=(it.snippet.thumbnails.default||{}).url||'';im.alt='';im.style.cssText='width:64px;height:48px;object-fit:cover;border-radius:4px;flex:0 0 64px';const sp=document.createElement('span');sp.textContent=it.snippet.title.replace(/&#39;/g,'’').replace(/&quot;/g,'"').replace(/&amp;/g,'&');sp.style.cssText='font-weight:500;font-size:14px;line-height:1.25';b.append(im,sp);b.onclick=()=>ytPlay(id);box.append(b)});if(!box.children.length)box.textContent='Rien trouvé.'}catch(e){box.textContent='Pas de réseau, réessaie.'}}
+const _tvView19=tvView;tvView=function(kind){_tvView19(kind);if(kind!=='yt'||!SITE)return;
+ const wrap=document.createElement('div');wrap.style.cssText='width:100%;display:flex;flex-wrap:wrap;gap:6px';const inp=document.createElement('input');inp.placeholder='🔎 Chercher dans YouTube (titre, artiste…)';inp.type='search';
+ const res=document.createElement('div');res.style.cssText='width:100%;display:flex;flex-wrap:wrap;gap:6px;max-height:34vh;overflow:auto';
+ const go=document.createElement('button');go.textContent='Chercher';go.className='yt';const kb=document.createElement('button');kb.textContent='🔑';kb.style.flex='0 0 52px';
+ const askKey=()=>{res.textContent='';const p=document.createElement('p');p.textContent='Une seule fois : colle ta clé Google YouTube. Elle reste sur ton téléphone, personne d’autre ne la voit.';const ki=document.createElement('input');ki.placeholder='Ta clé Google (AIza…)';const ok=document.createElement('button');ok.textContent='Enregistrer';ok.onclick=()=>{const v=ki.value.trim();if(!/^AIza[0-9A-Za-z_-]{30,}$/.test(v)){toast('Ce n’est pas une clé Google valide');return}try{localStorage.setItem('bureau-ytkey',v)}catch(e){}res.textContent='✅ Clé enregistrée. Tape ce que tu veux regarder.';inp.focus()};res.append(p,ki,ok)};
+ go.onclick=()=>{const q=inp.value.trim();if(!q)return;inp.blur();if(!ytKey()){askKey();return}ytSearch(q,res)};inp.addEventListener('keydown',e=>{if(e.key==='Enter')go.onclick()});kb.onclick=askKey;
+ wrap.append(inp,go,kb,res);fixbar.insertBefore(wrap,fixbar.firstChild)};
 addEventListener('resize',size);size();placeCam();$('load').remove();tick();
 }
 </script>
