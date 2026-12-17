@@ -135,10 +135,27 @@ def main():
     p.add_argument("--mode", default="visage", choices=["visage","plein","flou"])
     p.add_argument("--flou", default=""); p.add_argument("--vocabulaire", default=None)
     p.add_argument("--modele", default="large-v3-turbo"); p.add_argument("--sortie", default=None)
+    p.add_argument("--pas-ajuster", action="store_true", help="ne pas recaler les bords sur les silences")
     o = p.parse_args()
     out = o.sortie or os.path.join(os.path.dirname(os.path.abspath(o.source)), "clips"); os.makedirs(out, exist_ok=True)
     iw, ih, _ = probe(o.source)
     segs = [tuple(float(x) for x in s.split("-")) for s in o.segments.split(",")]
+    # L'OUÏE vérifie chaque bord de morceau : si quelqu'un parle à cet instant, on se cale sur le silence le plus proche.
+    if not o.pas_ajuster:
+        from ecouter import coupe_sure
+        ok = []
+        for a, b in segs:
+            na, nb = a, b
+            for nom, t in (("début", a), ("fin", b)):
+                sur, t2 = coupe_sure(o.source, t)
+                if not sur:
+                    if t2 is None: print(f"⚠️ {nom} {t:.2f} s coupe quelqu'un et aucun silence proche : à revoir à la main")
+                    else:
+                        print(f"🔧 {nom} {t:.2f} s coupait quelqu'un → déplacé sur le silence à {t2:.2f} s")
+                        if nom == "début": na = t2
+                        else: nb = t2
+            ok.append((na, nb))
+        segs = ok
     tmp = tempfile.mkdtemp(); parts = []; mots = []; decal = 0.0
     for i, (a, b) in enumerate(segs):
         cw, ex = expr_x(o.source, a, b, iw, ih, o.mode)

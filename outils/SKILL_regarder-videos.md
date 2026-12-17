@@ -9,3 +9,9 @@ description: Regarder une vidéo ou un post envoyé en lien public (TikTok, Inst
 - Reddit bloque cette machine : lire la page avec l'outil Firecrawl (firecrawl_scrape) ou demander une capture.
 - Codes : 0 vu · 1 bloqué (essayer Firecrawl pour le texte, sinon enregistrement d'écran) · 2 Instagram demande une pause · 3 réservé aux comptes · 4 image.
 - Interdit : se connecter, utiliser des cookies, louer des proxys, résoudre des CAPTCHA, contourner un blocage, télécharger en masse, republier la vidéo de quelqu'un.
+
+## Les sens (17/12)
+- OUÏE : `python3 /root/outils/ecouter.py SOURCE --debut A --fin B --langue fr` → phrases avec vrai début/fin, QUI parle (voix A/B/C), COUPES SÛRES, sons (parole, musique, coups de feu, explosions…), type dialogue/combat + durée conseillée, moments forts. Choisir les bords d'un clip UNIQUEMENT parmi les COUPES SÛRES.
+- `couper.py` vérifie tout seul chaque bord (coupe_sure) et le recale sur le silence le plus proche (🔧 dans la sortie). `--pas-ajuster` pour l'empêcher.
+- VUE : `python3 /root/outils/voir.py SOURCE --debut A --fin B` → chaque plan : visages, mouvement (action/calme), lumière, rouge suspect (sang → flouter), texte à l'écran, planche annotée vue.jpg (cadre 9:16 jaune).
+- Toujours vérifier la fin du clip final : la dernière phrase entendue doit être entière.

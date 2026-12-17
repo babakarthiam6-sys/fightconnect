@@ -27,3 +27,5 @@ for f in glob.glob(os.path.join(os.path.dirname(facenet_pytorch.__file__), "data
         sd = torch.load(f, weights_only=False)
         if isinstance(sd, dict): torch.save(sd, f)
 P
+# OUÏE (ecouter.py) : sons AudioSet (AST) + empreinte de voix (WavLM) ; les modèles se téléchargent au 1er usage
+pip3 install -q transformers scikit-learn soundfile || true

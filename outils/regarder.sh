@@ -85,5 +85,10 @@ if not r['segments']: out.append('(aucune parole)')
 open(sys.argv[2],'w').write('\n'.join(out)+'\n')" "$D/mots.json" "$D/transcription.txt" 2>/dev/null || echo "(transcription impossible)" > "$D/transcription.txt"
 else echo "(pas de son)" > "$D/transcription.txt"; fi
 cat "$D/transcription.txt"
+# 6. les sens complets (OUÏE + VUE) : phrases, voix, sons, plans, visages, texte à l'écran. SENS=0 pour sauter.
+if [ "${SENS:-1}" = "1" ]; then
+  python3 "$DIR_OUTILS/ecouter.py" "$V" --sortie "$D" 2>/dev/null | sed -n '2,3p;/^SONS/,$p' | head -25 || true
+  python3 "$DIR_OUTILS/voir.py" "$V" --sortie "$D" 2>/dev/null | tail -n +1 | head -30 || true
+fi
 [ "$GARDER" = 1 ] || { [ -f "$SRC" ] || rm -f "$V"; }
 echo "Dossier : $D"

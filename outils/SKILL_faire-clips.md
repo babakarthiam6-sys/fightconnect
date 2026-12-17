@@ -11,3 +11,9 @@ description: Faire un clip vertical 1080x1920 prêt à poster depuis une source 
 6. Titre ANIMÉ (Remotion, « pop » + soulignement jaune, 2,5 s) : faire le clip avec `--titre ""` puis `/root/outils/animation/titre_anime.sh clips/NOM.mp4 "TITRE" "Ép. N"`. Compteur animé (ex. 300 → 90) : composition `Compteur` dans `/root/outils/animation/src/Racine.tsx` (`npx remotion render src/index.ts Compteur out.webm --codec=vp9 --pixel-format=yuva420p --props='{"de":300,"a":90}'`).
 7. Autres outils installés dans /root/outils/animation : Motion Canvas, Lottie, anime.js, Motion, Konva, two.js, gifenc, shifty, lume, TweenJS, ola, UI Moments (36 micro-animations de boutons, pour les sites) ; Manim (python) pour animer chiffres et schémas.
 8. En plus : `voix.sh "texte" sortie.mp3 fr|es` (voix sur la machine, Piper) ; `tesseract image.png - -l fra` (lire le texte d'une image ou d'une capture) ; `python3 -c "from rembg import remove"` (détourer une image : miniatures, démos de l'agence).
+
+## Les sens (17/12)
+- OUÏE : `python3 /root/outils/ecouter.py SOURCE --debut A --fin B --langue fr` → phrases avec vrai début/fin, QUI parle (voix A/B/C), COUPES SÛRES, sons (parole, musique, coups de feu, explosions…), type dialogue/combat + durée conseillée, moments forts. Choisir les bords d'un clip UNIQUEMENT parmi les COUPES SÛRES.
+- `couper.py` vérifie tout seul chaque bord (coupe_sure) et le recale sur le silence le plus proche (🔧 dans la sortie). `--pas-ajuster` pour l'empêcher.
+- VUE : `python3 /root/outils/voir.py SOURCE --debut A --fin B` → chaque plan : visages, mouvement (action/calme), lumière, rouge suspect (sang → flouter), texte à l'écran, planche annotée vue.jpg (cadre 9:16 jaune).
+- Toujours vérifier la fin du clip final : la dernière phrase entendue doit être entière.
