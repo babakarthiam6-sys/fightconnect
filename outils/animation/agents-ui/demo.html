@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agents UI — démo</title><style>:root{color-scheme:light dark}body{margin:0;padding:20px 16px;font:15px system-ui;background:Canvas;color:CanvasText;display:grid;gap:14px;max-width:640px;margin-inline:auto}h1{font-size:20px;margin:0}</style>
+<script>INLINE_JS</script></head><body>
+<h1>L'équipe au travail</h1>
+<agent-tree data='{"nom":"Claude","role":"chef","emoji":"👑","etat":"cours","enfants":[{"nom":"Monteur","role":"clips MW4","emoji":"🎬","etat":"fait"},{"nom":"Banquier","role":"budget","emoji":"🏦","etat":"attente"},{"nom":"Avocat","role":"lois espagnoles","emoji":"⚖️","etat":"cours"}]}'></agent-tree>
+<agent-handoff data='{"de":"Claude","emojiDe":"👑","vers":"Monteur","emojiVers":"🎬","raison":"Ép. 5 à monter"}'></agent-handoff>
+<tool-call data='{"outil":"couper.py","agent":"Monteur","etat":"fait","duree":"50 s","entree":"segments 117,3 → 138,0","sortie":"ep4.mp4 · 20,7 s · vérifié"}'></tool-call>
+<agent-trace data='{"etapes":[{"heure":"08:47","agent":"Monteur","texte":"télécharge la source officielle","etat":"fait"},{"heure":"08:52","agent":"Monteur","texte":"coupe et sous-titre l\u2019Ép. 5","etat":"fait"},{"heure":"08:55","agent":"Vérif","texte":"contrôle son, image et paroles","etat":"cours"}]}'></agent-trace>
+<agent-approval data='{"agent":"Monteur","action":"Programmer l\u2019Ép. 5 à 21h30 sur TikTok","details":"Clip de 20 s, légende prête, label « Partenariat rémunéré »."}'></agent-approval>
+</body></html>
