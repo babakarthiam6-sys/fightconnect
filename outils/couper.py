@@ -26,37 +26,56 @@ def norm(w):
     return re.sub(r"[^a-z0-9]", "", w)
 
 # ---------- recadrage sur les visages ----------
-def plans(src, a, b, seuil=0.3):
+def plans(src, a, b, seuil=0.06):
+    """Changements de plan. Seuil bas (0,06) : à 0,3 les scènes sombres passaient inaperçues (Ép. 5 : 3 plans vus sur 18)."""
     r = subprocess.run(["ffmpeg","-hide_banner","-ss",str(a),"-t",str(b-a),"-i",src,"-vf",f"select='gt(scene\\,{seuil})',showinfo","-an","-f","null","-"],capture_output=True,text=True)
-    t = [0.0] + [float(x) for x in re.findall(r"pts_time:([0-9.]+)", r.stderr)]
-    return [x for x in t if x < b-a-0.05]
+    t = [0.0]
+    for x in (float(x) for x in re.findall(r"pts_time:([0-9.]+)", r.stderr)):
+        if x - t[-1] >= 0.3 and x < b-a-0.05: t.append(x)
+    return t
 
-def centre_visages(src, t, iw, ih):
-    import cv2, numpy as np
-    xs = []
-    cas = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in ("haarcascade_frontalface_default.xml","haarcascade_profileface.xml")]
-    for dt in (0.15, 0.5, 0.9):
-        raw = subprocess.run(["ffmpeg","-loglevel","error","-ss",str(t+dt),"-i",src,"-frames:v","1","-vf","scale=640:-2","-f","rawvideo","-pix_fmt","gray","-"],capture_output=True).stdout
-        if not raw: continue
-        h = len(raw)//640; img = np.frombuffer(raw, np.uint8)[:640*h].reshape(h,640)
-        for c in cas:
-            for (x,y,w,hh) in c.detectMultiScale(img, 1.1, 5, minSize=(28,28)):
-                xs.append(((x+w/2)/640, w*hh))
-    if not xs: return None
-    tot = sum(p for _,p in xs); return sum(x*p for x,p in xs)/tot
+def cible(src, t, prec):
+    """Centre (0-1) du visage à suivre : le plus grand ; à taille proche, celui le plus près du cadre précédent.
+    Sans visage : le sujet éclairé (scènes très sombres)."""
+    from visages import visages, sujet_eclaire
+    v = visages(src, t)
+    if not v: return sujet_eclaire(src, t), False
+    v.sort(key=lambda z: -z[1]); top = [z for z in v if z[1] >= v[0][1]/2.0]
+    if prec is not None and len(top) > 1: top.sort(key=lambda z: abs(z[0]-prec))
+    return top[0][0], True
 
 def expr_x(src, a, b, iw, ih, mode):
+    """Position x du cadre 9:16, image par image : un point tous les 0,5 s par plan, suivi doux à l'intérieur d'un plan,
+    saut net aux changements de plan. Le visage reste toujours entier dans le cadre."""
     cw = int(ih*9/16)//2*2
     if mode != "visage": return cw, str((iw-cw)//2)
-    cuts = plans(src, a, b); vals = []
-    for i, t in enumerate(cuts):
-        c = centre_visages(src, a+t, iw, ih)
-        x = (iw-cw)//2 if c is None else int(min(max(c*iw - cw/2, 0), iw-cw))
-        vals.append((t, x))
-    e = str(vals[-1][1])
-    for t, x in reversed(vals[:-1]):
-        nxt = [v for v in vals if v[0] > t][0][0]
-        e = f"if(lt(t\\,{nxt:.3f})\\,{x}\\,{e})"
+    cuts = plans(src, a, b) + [b-a]; pts = []; prec = None
+    def px(c): return int(min(max(c*iw - cw/2, 0), iw-cw))
+    for i in range(len(cuts)-1):
+        t0, t1 = cuts[i], cuts[i+1]
+        n = max(2, int((t1-t0)/0.5)+1)
+        ech = [t0+0.1+(t1-t0-0.2)*k/(n-1) for k in range(n)] if t1-t0 > 0.3 else [(t0+t1)/2]
+        vals = []
+        for t in ech:
+            c, vu = cible(src, a+t, prec); vals.append((t, c, vu)); prec = c
+        if any(v[2] for v in vals):   # on ignore le repli « éclairé » s'il y a des visages dans le plan
+            vals = [v for v in vals if v[2]] or vals
+        cs = sorted(v[1] for v in vals); med = cs[len(cs)//2]
+        if cs[-1]-cs[0] < 0.08:       # plan fixe : une seule position, pas de tremblement
+            pts.append((t0, px(med), t1))
+        else:                          # caméra qui bouge : on suit, lissé
+            sm = [vals[0][1]] 
+            for v in vals[1:]: sm.append(0.6*sm[-1]+0.4*v[1])
+            for k, v in enumerate(vals):
+                pts.append((t0 if k == 0 else v[0], px(sm[k]), t1 if k == len(vals)-1 else vals[k+1][0]))
+    # expression : morceaux constants, transitions linéaires de 0,25 s à l'intérieur d'un plan
+    e = str(pts[-1][1])
+    for i in range(len(pts)-2, -1, -1):
+        t0, x, t1 = pts[i]; nx = pts[i+1][1]; meme_plan = abs(pts[i+1][0]-t1) < 1e-6 and t1 not in cuts
+        if meme_plan and nx != x:
+            e = f"if(lt(t\\,{t1-0.25:.3f})\\,{x}\\,if(lt(t\\,{t1:.3f})\\,{x}+({nx}-{x})*(t-{t1-0.25:.3f})/0.25\\,{e}))"
+        else:
+            e = f"if(lt(t\\,{t1:.3f})\\,{x}\\,{e})"
     return cw, e
 
 # ---------- sous-titres ----------

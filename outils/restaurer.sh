@@ -17,3 +17,13 @@ python3 -c "import manim" 2>/dev/null || { pip3 install -q --ignore-installed wh
 (apt-get install -y -q tesseract-ocr tesseract-ocr-fra tesseract-ocr-spa >/dev/null 2>&1) || true
 pip3 install -q piper-tts "rembg[cpu]" >/dev/null 2>&1 || true
 echo "Outils restaurés dans /root/outils ; skills regarder-videos et faire-clips installés."
+# détecteur de visages MTCNN (poids inclus dans le paquet, re-sauvés au format récent de torch)
+pip3 install -q --no-deps facenet-pytorch torchvision || true
+python3 - <<'P' || true
+import torch, glob, os, facenet_pytorch
+for f in glob.glob(os.path.join(os.path.dirname(facenet_pytorch.__file__), "data", "*.pt")):
+    try: torch.load(f)
+    except Exception:
+        sd = torch.load(f, weights_only=False)
+        if isinstance(sd, dict): torch.save(sd, f)
+P
