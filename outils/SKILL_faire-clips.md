@@ -8,3 +8,5 @@ description: Faire un clip vertical 1080x1920 prêt à poster depuis une source 
    → `clips/NOM.mp4`, `.ass`, `_mots.json`. Plusieurs morceaux pour sauter un juron ou un temps mort. Couper AU MILIEU d'une révélation, rien à la fin.
 4. `python3 /root/outils/verifier.py clips/NOM.mp4 --texte texte.txt` puis regarder `NOM_planche.jpg` soi-même (sang → `--flou`, visage réel, texte coupé).
 5. `/root/outils/envoyer_github.sh clips/NOM.mp4:JJMM_nom.mp4` → lien public raw.githubusercontent pour Buffer (assets [{video:{url}}]).
+6. Titre ANIMÉ (Remotion, « pop » + soulignement jaune, 2,5 s) : faire le clip avec `--titre ""` puis `/root/outils/animation/titre_anime.sh clips/NOM.mp4 "TITRE" "Ép. N"`. Compteur animé (ex. 300 → 90) : composition `Compteur` dans `/root/outils/animation/src/Racine.tsx` (`npx remotion render src/index.ts Compteur out.webm --codec=vp9 --pixel-format=yuva420p --props='{"de":300,"a":90}'`).
+7. Autres outils installés dans /root/outils/animation : Motion Canvas, Lottie, anime.js, Motion, Konva, two.js, gifenc, shifty, lume, TweenJS, ola, UI Moments (36 micro-animations de boutons, pour les sites) ; Manim (python) pour animer chiffres et schémas.

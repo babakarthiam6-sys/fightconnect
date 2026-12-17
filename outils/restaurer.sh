@@ -4,8 +4,13 @@
 set -e
 DEPOT="${DEPOT:-/home/user/fightconnect}"; cd "$DEPOT"; git fetch -q origin medias-clips
 mkdir -p /root/outils /root/travail/untrusted /root/.claude/skills
-for f in $(git ls-tree --name-only origin/medias-clips outils/); do git show "origin/medias-clips:$f" > "/root/$f"; done
+for f in $(git ls-tree -r --name-only origin/medias-clips outils/); do mkdir -p "/root/$(dirname "$f")"; git show "origin/medias-clips:$f" > "/root/$f"; done
 chmod +x /root/outils/*.sh /root/outils/*.py
 for s in regarder-videos faire-clips; do mkdir -p /root/.claude/skills/$s; cp /root/outils/SKILL_$s.md /root/.claude/skills/$s/SKILL.md; done
 pip3 install -q --upgrade "yt-dlp[default,curl-cffi]" faster-whisper "opencv-python-headless<5" 2>&1 | grep -v -i warning || true
+# animations : Remotion, Motion Canvas, Lottie, anime.js, Motion, Konva, two.js, gifenc, shifty, lume, TweenJS, ola (+ UI Moments) et Manim
+(cd /root/outils/animation && npm install --no-fund --no-audit >/dev/null 2>&1 && echo "animations npm : ok")
+[ -d /root/outils/animation/depots/ui-moments ] || git clone -q --depth 1 https://github.com/guanmo-ai/ui-moments.git /root/outils/animation/depots/ui-moments 2>/dev/null || true
+(apt-get install -y -q libcairo2-dev libpango1.0-dev pkg-config >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q libcairo2-dev libpango1.0-dev pkg-config >/dev/null 2>&1)) || true
+python3 -c "import manim" 2>/dev/null || { pip3 install -q --ignore-installed wheel setuptools >/dev/null 2>&1; pip3 install -q manim >/dev/null 2>&1; }
 echo "Outils restaurés dans /root/outils ; skills regarder-videos et faire-clips installés."

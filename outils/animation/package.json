@@ -1,0 +1,35 @@
+{
+  "name": "animation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@motion-canvas/2d": "^3.17.2",
+    "@motion-canvas/core": "^3.17.2",
+    "@motion-canvas/ui": "^3.17.2",
+    "@motion-canvas/vite-plugin": "^3.17.2",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "animejs": "^5.1.0",
+    "gifenc": "^1.0.3",
+    "konva": "^10.14.0",
+    "lottie-web": "^5.13.0",
+    "lume": "^0.3.0-alpha.46",
+    "motion": "^15.0.3",
+    "ola": "^1.2.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "shifty": "^3.0.6",
+    "tweenjs": "^1.0.2",
+    "two.js": "^0.8.26",
+    "vite": "^8.4.4"
+  }
+}
