@@ -13,4 +13,7 @@ pip3 install -q --upgrade "yt-dlp[default,curl-cffi]" faster-whisper "opencv-pyt
 [ -d /root/outils/animation/depots/ui-moments ] || git clone -q --depth 1 https://github.com/guanmo-ai/ui-moments.git /root/outils/animation/depots/ui-moments 2>/dev/null || true
 (apt-get install -y -q libcairo2-dev libpango1.0-dev pkg-config >/dev/null 2>&1 || (apt-get update -q >/dev/null 2>&1 && apt-get install -y -q libcairo2-dev libpango1.0-dev pkg-config >/dev/null 2>&1)) || true
 python3 -c "import manim" 2>/dev/null || { pip3 install -q --ignore-installed wheel setuptools >/dev/null 2>&1; pip3 install -q manim >/dev/null 2>&1; }
+# capacités en plus (17/12) : lecture de texte dans les images (OCR fr/es), voix (Piper fr/es), détourage d'image (rembg)
+(apt-get install -y -q tesseract-ocr tesseract-ocr-fra tesseract-ocr-spa >/dev/null 2>&1) || true
+pip3 install -q piper-tts "rembg[cpu]" >/dev/null 2>&1 || true
 echo "Outils restaurés dans /root/outils ; skills regarder-videos et faire-clips installés."
