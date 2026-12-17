@@ -1,3 +1,4 @@
+import {PubCarte} from './PubCarte';
 import React from 'react';
 import {Composition, AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
 
@@ -40,5 +41,6 @@ export const Racine: React.FC = () => (
   <>
     <Composition id="Titre" component={Titre} durationInFrames={75} fps={30} width={1080} height={1920} defaultProps={{titre: 'Le traître a un nom', sousTitre: 'Ép. 5'}} />
     <Composition id="Compteur" component={Compteur} durationInFrames={45} fps={30} width={1080} height={1920} defaultProps={{de: 300, a: 90, suffixe: ' M'}} />
+    <Composition id="PubCarte" component={PubCarte} durationInFrames={615} fps={30} width={1080} height={1920} />
   </>
 );
