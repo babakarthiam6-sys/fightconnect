@@ -85,17 +85,22 @@ def aligner(entendus, texte):
     corr = texte.split()
     A = [norm(m["mot"]) for m in entendus]; B = [norm(w) for w in corr]
     t = [None]*len(corr)
-    for blk in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
-        for k in range(blk.size):
-            m = entendus[blk.a+k]; t[blk.b+k] = (m["debut"], m["fin"])
-    # mots non reconnus : interpolation entre voisins
+    sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            for k in range(j2-j1): m = entendus[i1+k]; t[j1+k] = (m["debut"], m["fin"])
+        elif op == "replace" and i2 > i1:
+            # mots corrigés : on les pose sur le temps des mots entendus à leur place (jamais sur un silence)
+            s0, e0 = entendus[i1]["debut"], entendus[i2-1]["fin"]; n = j2-j1; pas = max((e0-s0)/n, 0.1)
+            for k in range(n): t[j1+k] = (s0+pas*k, s0+pas*(k+1))
+    # mots ajoutés sans équivalent entendu : juste après le voisin, 0,3 s chacun au plus
     for i in range(len(corr)):
         if t[i] is None:
             g = next((t[j] for j in range(i-1,-1,-1) if t[j]), None); d = next((t[j] for j in range(i+1,len(corr)) if t[j]), None)
             s = g[1] if g else (d[0]-0.3 if d else 0); e = d[0] if d else s+0.35
             n = 1; j = i+1
             while j < len(corr) and t[j] is None: n += 1; j += 1
-            pas = max((e-s)/n, 0.12); t[i] = (s, s+pas)
+            pas = min(max((e-s)/n, 0.12), 0.3); t[i] = (s, s+pas)
             for k in range(1, n): t[i+k] = (s+pas*k, s+pas*(k+1))
     return [{"mot": w, "debut": round(a,2), "fin": round(b,2)} for w,(a,b) in zip(corr, t)]
 
@@ -132,6 +137,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("source"); p.add_argument("--segments", required=True); p.add_argument("--nom", required=True)
     p.add_argument("--titre", default=""); p.add_argument("--texte", default=None)
+    p.add_argument("--sans-mots", action="store_true", help="pas de sous-titres (combats : commentaires inaudibles)")
     p.add_argument("--mode", default="visage", choices=["visage","plein","flou"])
     p.add_argument("--flou", default=""); p.add_argument("--vocabulaire", default=None)
     p.add_argument("--modele", default="large-v3-turbo"); p.add_argument("--sortie", default=None)
@@ -174,7 +180,7 @@ def main():
     duree = decal
     texte = open(o.texte).read().strip() if o.texte else None
     ali = aligner(mots, texte)
-    ass = os.path.join(out, o.nom + ".ass"); ecrire_ass(ali, o.titre, duree, ass)
+    ass = os.path.join(out, o.nom + ".ass"); ecrire_ass([] if o.sans_mots else ali, o.titre, duree, ass)
     json.dump({"entendus": mots, "affiches": ali}, open(os.path.join(out, o.nom+"_mots.json"),"w"), ensure_ascii=False, indent=1)
     lst = os.path.join(tmp, "l.txt"); open(lst,"w").write("".join(f"file '{x}'\n" for x in parts))
     # flous + sous-titres + son
