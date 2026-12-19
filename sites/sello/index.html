@@ -313,13 +313,14 @@
   f.addEventListener('submit',function(ev){ev.preventDefault();
     if(f._honey.value)return;
     if(!f.checkValidity()){var bad=f.querySelector(':invalid');show('err',bad&&bad.name==='acepta'?'Para enviar, acepta la política de privacidad.':'Revisa los campos obligatorios: nombre, negocio, tipo y contacto.');if(bad)bad.focus();return}
-    var d={nombre:f.nombre.value.trim(),negocio:f.negocio.value.trim(),tipo:f.tipo.value,ciudad:f.ciudad.value.trim(),contacto:f.contacto.value.trim(),regalo:f.regalo.value.trim(),mensaje:f.mensaje.value.trim(),_subject:'Nueva solicitud Sello: '+f.negocio.value.trim(),_template:'table',_captcha:'false'};
+    var d={nombre:f.nombre.value.trim(),negocio:f.negocio.value.trim(),tipo:f.tipo.value,ciudad:f.ciudad.value.trim(),contacto:f.contacto.value.trim(),regalo:f.regalo.value.trim(),mensaje:f.mensaje.value.trim(),acepta:f.acepta.checked};
     bt.disabled=true;bt.textContent='Enviando…';
-    fetch('https://formsubmit.co/ajax/volnixshop6@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
+    var ctl=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},20000);
+    fetch('/api/solicitud',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw 0})})
       .then(function(){f.reset();show('ok','¡Gracias! Hemos recibido tu solicitud. Te respondemos en menos de 24 horas laborables.')})
       .catch(function(){show('err','No se ha podido enviar. Escríbenos a volnixshop6@gmail.com y te respondemos igual.')})
-      .then(function(){bt.disabled=false;bt.textContent='Enviar solicitud'});
+      .then(function(){clearTimeout(tm);bt.disabled=false;bt.textContent='Enviar solicitud'});
   });
 })();
 </script>
