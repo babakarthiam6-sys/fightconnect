@@ -16,8 +16,7 @@ description: Regarder une vidéo ou un post envoyé en lien public (TikTok, Inst
 - VUE : `python3 /root/outils/voir.py SOURCE --debut A --fin B` → chaque plan : visages, mouvement (action/calme), lumière, rouge suspect (sang → flouter), texte à l'écran, planche annotée vue.jpg (cadre 9:16 jaune).
 - Toujours vérifier la fin du clip final : la dernière phrase entendue doit être entière.
 
-## MOUVEMENT (20/12, Mbaye : « regarde comme moi, pas photo par photo »)
-- `python3 /root/outils/mouvement.py VIDEO --sortie DOSSIER` (lancé tout seul par regarder.sh) → `mouvement/plan_NN.jpg` + `mouvement.txt`.
-- Chaque plan_NN.jpg = 3 bandes : GESTE (8 images en 0,84 s, flip-book), PLAN ENTIER (8 images du début à la fin du plan), carte du mouvement (rouge = ce qui bouge). Recadré sur la zone d'action (ignore fonds et bandeaux fixes).
-- Le texte dit : rythme des coupes, caméra (fixe / panoramique / zoom), vitesse et où ça bouge.
-- TOUJOURS lire 3-4 plan_NN.jpg (début, milieu, fin) en plus de la planche avant de répondre.
+## MOUVEMENT (20/12, Mbaye : « regarde comme moi, pas photo par photo » puis « au moins 10 000, comme un œil humain »)
+- `python3 /root/outils/mouvement.py VIDEO --sortie DOSSIER` (lancé tout seul par regarder.sh) : analyse CHAQUE image (30/s ; 6 min = 10 800 images, ~5 min de calcul) : coupes, mouvement, caméra, lumière.
+- Sorties : `frise.jpg` (courbe du mouvement de chaque image + coupes + pics, 1 vignette/s), `pics.jpg` (12 moments forts, 6 images d'affilée), `plan_NN.jpg` (GESTE 16 images à 10 images/s + PLAN ENTIER + carte rouge = ce qui bouge), `mouvement.txt`.
+- TOUJOURS lire frise.jpg + pics.jpg + 2-3 plan_NN.jpg avant de répondre. Franchise : l'ordinateur voit chaque image ; moi je lis les planches qu'il me sort (je ne peux pas regarder 10 000 photos une par une).
