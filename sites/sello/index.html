@@ -256,7 +256,8 @@
           <label>Ciudad <span class="o">(opcional)</span><input name="ciudad" autocomplete="address-level2" maxlength="80"></label>
         </div>
         <label>Email o teléfono para responderte<input name="contacto" required minlength="5" maxlength="120" inputmode="email"></label>
-        <label>Regalo que te gustaría ofrecer <span class="o">(opcional)</span><input name="regalo" maxlength="200" placeholder="Ej.: un café gratis cada 10"></label>
+        <label>¿Cuántos sellos para el regalo?<select name="sellos"><option value="">Aún no lo sé</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
+        <label>Regalo que te gustaría ofrecer <span class="o">(opcional)</span><input name="regalo" maxlength="200" placeholder="Ej.: un café, un corte, un menú"></label>
         <label>Mensaje <span class="o">(opcional)</span><textarea name="mensaje" maxlength="1000"></textarea></label>
         <div class="hp" aria-hidden="true"><label>No rellenar<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <label class="chk"><input type="checkbox" name="acepta" required><span>He leído y acepto la <a href="/privacidad">política de privacidad</a>.</span></label>
@@ -313,7 +314,7 @@
   f.addEventListener('submit',function(ev){ev.preventDefault();
     if(f._honey.value)return;
     if(!f.checkValidity()){var bad=f.querySelector(':invalid');show('err',bad&&bad.name==='acepta'?'Para enviar, acepta la política de privacidad.':'Revisa los campos obligatorios: nombre, negocio, tipo y contacto.');if(bad)bad.focus();return}
-    var d={nombre:f.nombre.value.trim(),negocio:f.negocio.value.trim(),tipo:f.tipo.value,ciudad:f.ciudad.value.trim(),contacto:f.contacto.value.trim(),regalo:f.regalo.value.trim(),mensaje:f.mensaje.value.trim(),acepta:f.acepta.checked};
+    var d={nombre:f.nombre.value.trim(),negocio:f.negocio.value.trim(),tipo:f.tipo.value,ciudad:f.ciudad.value.trim(),contacto:f.contacto.value.trim(),sellos:f.sellos.value,regalo:f.regalo.value.trim(),mensaje:f.mensaje.value.trim(),acepta:f.acepta.checked};
     bt.disabled=true;bt.textContent='Enviando…';
     var ctl=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},20000);
     fetch('/api/solicitud',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:ctl?ctl.signal:undefined})
