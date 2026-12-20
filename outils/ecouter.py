@@ -183,6 +183,7 @@ def coupe_sure(src, t, modele="large-v3-turbo"):
 def fmt(t): return f"{int(t//60):02d}:{t%60:05.2f}"
 
 def main():
+    import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import file_lourde; file_lourde.attendre(_o.path.basename(__file__))
     p = argparse.ArgumentParser(); p.add_argument("source"); p.add_argument("--debut", type=float, default=None); p.add_argument("--fin", type=float, default=None)
     p.add_argument("--langue", default=None); p.add_argument("--modele", default="small"); p.add_argument("--sortie", default=None)
     p.add_argument("--sans-voix", action="store_true"); p.add_argument("--sans-sons", action="store_true")

@@ -44,6 +44,7 @@ def texte(src, t):
 def fmt(t): return f"{int(t//60):02d}:{t%60:05.2f}"
 
 def main():
+    import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import file_lourde; file_lourde.attendre(_o.path.basename(__file__))
     p = argparse.ArgumentParser(); p.add_argument("source"); p.add_argument("--debut", type=float, default=0.0); p.add_argument("--fin", type=float, default=None)
     p.add_argument("--sortie", default=None); p.add_argument("--sans-texte", action="store_true")
     o = p.parse_args(); iw, ih, dur = probe(o.source); a = o.debut; b = o.fin or dur

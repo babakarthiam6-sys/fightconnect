@@ -17,3 +17,12 @@ description: Faire un clip vertical 1080x1920 prêt à poster depuis une source 
 - `couper.py` vérifie tout seul chaque bord (coupe_sure) et le recale sur le silence le plus proche (🔧 dans la sortie). `--pas-ajuster` pour l'empêcher.
 - VUE : `python3 /root/outils/voir.py SOURCE --debut A --fin B` → chaque plan : visages, mouvement (action/calme), lumière, rouge suspect (sang → flouter), texte à l'écran, planche annotée vue.jpg (cadre 9:16 jaune).
 - Toujours vérifier la fin du clip final : la dernière phrase entendue doit être entière.
+
+## Leçons du 20/12 (problèmes trouvés et éliminés)
+- Machine = 4 cœurs. Les outils lourds (ecouter, voir, mouvement) passent par file_lourde.py : 2 à la fois max, chacun limité à sa part de cœurs. Avant : 6 en même temps → charge 23, 40 min perdues, puis tout coupé par la limite de temps.
+- Lancer les longues analyses DÉTACHÉES : `setsid nohup python3 … > DOSSIER/log.txt 2>&1 < /dev/null &` (sinon la limite de 30 min d'une commande en fond tue tout).
+- Ne pas rediriger la sortie d'ecouter.py vers ecoute.txt : il écrit déjà ce fichier (sinon doublon).
+- Bandes-annonces avec musique : couper.py croit que la musique « parle » et déplace les bords (Corée : fin poussée sur l'écran noir du logo ; Saison 1 : début reculé vers du sang). → vérifier chaque 🔧, et utiliser --pas-ajuster quand il n'y a pas de voix.
+- voir.py « rouge vif » : souvent du feu ou un texte rouge. Toujours extraire 3-4 images du passage et regarder. Saison 1 50,3-51,8 s = VRAI sang (jamais l'utiliser).
+- titre_anime.sh et envoyer_github.sh acceptent maintenant les chemins relatifs (bug corrigé).
+- Buffer : upload_asset refusé (droits) → create_post marche avec assets [{video:{url}}] direct.

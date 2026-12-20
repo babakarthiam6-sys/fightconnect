@@ -174,6 +174,7 @@ def courbe(mag, cuts, fps, W, pics):
 
 
 def main():
+    import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import file_lourde; file_lourde.attendre(_o.path.basename(__file__))
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--sortie", default=None)
