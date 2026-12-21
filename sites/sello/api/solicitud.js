@@ -2,7 +2,6 @@
 // GET con ?key=LEADS_KEY devuelve las solicitudes guardadas (solo para nosotros).
 import { put, list, get } from '@vercel/blob';
 
-const AVISO_EMAIL = 'volnixshop6@gmail.com';
 const LIMITES = { nombre: [2, 80], negocio: [2, 120], tipo: [0, 40], ciudad: [0, 80], contacto: [5, 120], sellos: [0, 2], regalo: [0, 200], mensaje: [0, 1000], motivo: [0, 40] };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
@@ -18,24 +17,7 @@ export async function POST(request) {
   }
   if (body.acepta !== true) return json({ ok: false, error: 'privacidad' }, 400);
   const fecha = new Date().toISOString();
-  // Aviso por email al buzón del servicio (FormSubmit). Si falla, la solicitud queda igualmente guardada.
-  let email = 'no_enviado';
-  try {
-    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
-    const r = await fetch('https://formsubmit.co/ajax/' + AVISO_EMAIL, {
-      method: 'POST', signal: ctl.signal,
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json',
-        'Referer': 'https://sello-fidelidad.vercel.app/contacto', 'Origin': 'https://sello-fidelidad.vercel.app' },
-      body: JSON.stringify({ _subject: `Sello Fidelidad · Nueva solicitud: ${datos.negocio}`, _template: 'table', _captcha: 'false',
-        ...(datos.contacto.includes('@') ? { _replyto: datos.contacto } : {}),
-        Motivo: datos.motivo || '-', Nombre: datos.nombre, Negocio: datos.negocio, Tipo: datos.tipo || '-', Ciudad: datos.ciudad || '-',
-        Contacto: datos.contacto, Sellos: datos.sellos || '-', Regalo: datos.regalo || '-', Mensaje: datos.mensaje || '-', Fecha: fecha })
-    });
-    clearTimeout(t);
-    const txt = (await r.text()).slice(0, 300);
-    email = `${r.status} ${txt}`;
-  } catch (e) { email = 'error ' + String(e && e.name || e).slice(0, 80); }
-  await put(`solicitudes/${fecha}.json`, JSON.stringify({ fecha, ...datos, email }), {
+  await put(`solicitudes/${fecha}.json`, JSON.stringify({ fecha, ...datos }), {
     access: 'private', addRandomSuffix: true, contentType: 'application/json'
   });
   return json({ ok: true });
