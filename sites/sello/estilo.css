@@ -300,3 +300,4 @@ footer a:hover{color:var(--ink)}
 .dm .screen{height:auto;min-height:460px}
 .dm .screen .pass .qr{transition:opacity .3s}
 .dm .reward.on~*{display:none}
+.marca .fid{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:.62em;color:var(--brand2);margin-left:6px;letter-spacing:.02em;align-self:center;padding-top:3px}
