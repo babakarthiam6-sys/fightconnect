@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo gratis · Sello</title>
+<meta name="description" content="Prueba la tarjeta de fidelidad digital de Sello con datos ficticios: el cartel QR, los sellos, la recompensa y el panel del comercio. Sin registro y sin pagar.">
+<link rel="canonical" href="https://sello-fidelidad.vercel.app/demo">
+<meta name="theme-color" content="#fbf8f3">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Sello">
+<meta property="og:title" content="Demo gratis · Sello"><meta property="og:description" content="Prueba la tarjeta de fidelidad digital de Sello con datos ficticios: el cartel QR, los sellos, la recompensa y el panel del comercio. Sin registro y sin pagar.">
+<meta property="og:url" content="https://sello-fidelidad.vercel.app/demo">
+<meta property="og:image" content="https://raw.githubusercontent.com/babakarthiam6-sys/fightconnect/medias-clips/sites/sello/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231f3d33'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d99a2b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:600,800|inter:400,500,600,700&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol></svg>
+<header class="bar" id="bar"><div class="w"><a class="marca" href="/" aria-label="Sello, inicio"><i></i>Sello</a><nav class="nav" aria-label="Principal"><a class="lk" href="/#como-funciona">Cómo funciona</a><a class="lk cur" href="/demo">Demo gratis</a><a class="lk" href="/#precio">Precio</a><a class="lk" href="/nosotros">Quiénes somos</a><a class="lk" href="/contacto">Contacto</a><a class="btn p s" href="/contacto#solicitar">Solicitar mi tarjeta</a></nav></div><div class="w sub"><nav class="nav2" aria-label="Secciones"><a class="" href="/#como-funciona">Cómo funciona</a><a class="cur" href="/demo">Demo gratis</a><a class="" href="/#precio">Precio</a><a class="" href="/nosotros">Quiénes somos</a><a class="" href="/contacto">Contacto</a></nav></div></header>
+<main>
+  <section class="pagehead" style="padding-bottom:24px">
+    <div class="w">
+      <div class="eyebrow">Demostración gratuita</div>
+      <h1>Pruébalo antes de decidir nada</h1>
+      <p class="lede">Así funciona una tarjeta de sellos digital, de principio a fin: lo que ve tu cliente y lo que ves tú. Pulsa los botones y mira cómo cambia todo.</p>
+      <div class="dm-flag" style="margin-top:22px;max-width:760px"><svg class="ico"><use href="#i-info"/></svg><span><b>Demostración con datos ficticios.</b> «Café Ejemplo» y sus clientes no existen. No te pedimos ningún dato, no hace falta registrarse y no se paga nada. Es una simulación para entender el funcionamiento: el aspecto real de la tarjeta y del panel puede variar.</span></div>
+      <nav class="dm-steps" aria-label="Pasos de la demo"><a href="#cartel"><b>1</b>El cartel QR</a><a href="#tarjeta"><b>2</b>La tarjeta</a><a href="#sellos"><b>3</b>Los sellos</a><a href="#recompensa"><b>4</b>La recompensa</a><a href="#panel"><b>5</b>Tu panel</a></nav>
+    </div>
+  </section>
+
+  <section id="cartel" style="padding-top:40px">
+    <div class="w dm">
+      <div class="txt">
+        <div class="eyebrow">Paso 1 · El cartel QR</div>
+        <h2>Un cartel en tu mostrador</h2>
+        <p class="lede">Te preparamos un cartel con un código QR. Tu cliente lo escanea con la cámara del móvil y guarda tu tarjeta en segundos. No descarga ninguna app y no tiene que dar su contraseña ni sus datos bancarios.</p>
+        <p class="note2">Este QR es de verdad: si lo escaneas con otro móvil, abre esta misma demo.</p>
+      </div>
+      <div class="stage">
+        <div class="poster">
+          <span class="tag">Ficticio</span>
+          <div class="top"><span class="lg"><svg><use href="#i-cup"/></svg></span>Café Ejemplo</div>
+          <h3>¡Llévate tu tarjeta!</h3>
+          <p>Escanea con la cámara y suma sellos en cada visita.</p>
+          <img alt="Código QR de la demo" width="150" height="150" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANIAAADSCAIAAACw+wkVAAAEwklEQVR4nO3dMW4dNxSG0TjICgykyv6X5iqAt6B0aaiCIEh+lH1OafjNjJ5+ELji8N5vHx8ff8Bdf9YPwO9I7AiIHQGxIyB2BP4a/+mfv7/ff47//fj355brzPwUa/carzxeZ9d3uHblc8+zZnweqx0BsSMgdgTEjoDYEfikkh3tqi5HaxXWTC25q5o7V5PO3GvmJz33PGtmvjGrHQGxIyB2BMSOgNgRmKpkR2v13bk90JlPrd1rzc0nvLmLPVq7u9WOgNgREDsCYkdA7AgsVrKtczXXzE7uWpU6s2s8c521e73GakdA7AiIHQGxIyB2BL5kJXuuBpxxrkpdq0Dfr1tHVjsCYkdA7AiIHQGxI7BYyb5fPa3tru6qLs/1ZTr3zDd/p1Y7AmJHQOwIiB0BsSMwVcm2nW9n3HzDdu1euyrrXdrfqdWOgNgREDsCYkdA7Ah8e3+e7K55Ouf2W8/1d1rz/o651Y6A2BEQOwJiR0DsCHxSybZ7hW1VeHPC7Lmf9LXf18hqR0DsCIgdAbEjIHYEtnV8Onfqc+1T56q5Xb2k2lOxa/carf0UVjsCYkdA7AiIHQGxI3Dw7eJ2P/HmvuTM3Ufvfz+7/s4wstoREDsCYkdA7AiIHYGpSnZX/bLm3DnZteucu/L7nZNnrjPDakdA7AiIHQGxIyB2BD55u3jX3txrb/yOblZzr1WXN+vWkdWOgNgREDsCYkdA7AjEbxe/1j34XKemXZ+6+Twz15nhnCxPEDsCYkdA7AiIHYFtHZ9GM1XYrtpt14zXGTP3ulm3vjbt1zlZHiV2BMSOgNgREDsCByvZGed6897s8bt299fq1pt/DbDaERA7AmJHQOwIiB2Bg5Xs+3uO7Snd0c1+wjdP4Hq7mCeIHQGxIyB2BMSOwGLHp13Wrtw+z1p12c7KuVntzrDaERA7AmJHQOwIiB2BbVN4Rjc7EZ278msdn859amSeLL8UsSMgdgTEjoDYEfikkr25e9hqn/C1CTu7qGR5lNgREDsCYkdA7AhMnZPdVT3dPE+6Ztee47mJP7v6Mpkny29H7AiIHQGxIyB2BBY7PrWVWtsH6Vy1e25H+NwbyGv3stoREDsCYkdA7AiIHYFtvYtfmwN7s5Zcq3/Xvo1zk3HWrH2HVjsCYkdA7AiIHQGxIzB1Tva1M7A3dxhfmxzUztNZY0+WJ4gdAbEjIHYExI7Ac/NkZ7x2evRc7d/O0j33hFY7AmJHQOwIiB0BsSMwNYWndbNP1Pvza2ae59x1dv0fqx0BsSMgdgTEjoDYEfhkT/a1GS7nzq7u+tSMc92lZrw2t9dqR0DsCIgdAbEjIHYEtk3hWfN+r+Bz7xvPaKfnnOtQbbUjIHYExI6A2BEQOwIHp/CM2or43HXO7W/O3Gv81Gs7yyOrHQGxIyB2BMSOgNgRONjx6ZxzvZTPnaWdeWv6Zo+s0blZQiOrHQGxIyB2BMSOgNgR+JKV7Ohcp6b2Oud6O898au15nJPlUWJHQOwIiB0BsSOwWMnenB57bu9y177t6Nye7IzXJv6MrHYExI6A2BEQOwJiR2Cqkm27GbezYmd8xf5ObdVstSMgdgTEjoDYERA7Al9gniy/HqsdAbEjIHYExI6A2BH4D0NY50typzLaAAAAAElFTkSuQmCC">
+          <small>9 cafés y el 10.º es gratis</small>
+        </div>
+        <div class="ctl" style="justify-content:center"><button class="btn p" type="button" id="bScan"><svg class="ico"><use href="#i-scan"/></svg>Simular escaneo del cliente</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="tarjeta">
+    <div class="w dm">
+      <div class="txt">
+        <div class="eyebrow">Paso 2 y 3 · La tarjeta y los sellos</div>
+        <h2 id="sellos">La tarjeta vive en el móvil de tu cliente</h2>
+        <p class="lede">Cada tarjeta tiene su propio código. Cuando tu cliente paga, tú escaneas ese código con tu móvil y el sello se suma al momento. Nada de cartulinas que se pierden ni de sellos de tinta.</p>
+      </div>
+      <div class="stage">
+        <div class="phone"><div class="screen">
+          <div class="saved" id="saved" hidden><i></i>Tarjeta guardada en el móvil</div>
+          <div class="pass">
+            <div class="hd"><span class="lg"><svg><use href="#i-cup"/></svg></span><span><small>Tarjeta de fidelidad · Demo</small><strong>Café Ejemplo</strong></span></div>
+            <div class="rw">9 cafés y el 10.º es gratis</div>
+            <div class="cells" id="cells"></div>
+            <div class="ft"><span id="cnt">Sellos 0/9</span><b id="left">Te faltan 9</b></div>
+            <div class="qr"><img alt="Código de la tarjeta del cliente (ficticio)" width="92" height="92" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIoAAACKAQAAAABd/O/JAAAA+0lEQVR4nMWWsY0DMRADSe/lux24FF0HX5M7k0pxB3JoQAt+cMYHfn920is5gAEHS2GPovB22uVdAU6VkiR5sEgyzrX/JLmkmuQGSBpn23+SGgPWC4Akz7f/S/LbmGn/W0rujGXEog6TrMOkFcQHyT2jPQMkt+lE/sM+RstoeDADGZg/IwaKSerFJLiG19lEdZgqvJqqesF04iWjZBTryAD8pr4gVeCY9BXs/FQlScOrqR7xLptxeFWHNP0ej+6A1w3gtc7fjld3ZMDuu+77/Lbajo/dv+ACyjZWdUe0Z7S83p7T3wAYLqlKdbjgK7Zj/HA7rGP+X259d3wDF/6IJr6iiNMAAAAASUVORK5CYII="></div>
+          </div>
+          <div class="reward" id="recompensa" role="status">🎁 ¡Café gratis!</div>
+        </div></div>
+        <div class="ctl" style="justify-content:center">
+          <button class="btn p" type="button" id="bStamp"><svg class="ico"><use href="#i-stamp"/></svg>Añadir sello</button>
+          <button class="btn g" type="button" id="bReset">Reiniciar demo</button>
+        </div>
+        <p class="note2" id="msg" style="text-align:center;max-width:36ch" aria-live="polite">Primero el cliente guarda la tarjeta (paso 1), o pulsa «Añadir sello» directamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="paso4" style="padding-bottom:40px">
+    <div class="w">
+      <div class="head">
+        <div class="eyebrow">Paso 4 · La recompensa</div>
+        <h2>Tú eliges el regalo y cuántos sellos hacen falta</h2>
+        <p class="lede">Un café, un corte, una barra de pan, un postre o un descuento: lo decides tú, y lo puedes cambiar más adelante. Cuando la tarjeta se completa, tu cliente lo ve en su móvil y tú lo canjeas desde tu panel. Después empieza una tarjeta nueva.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="panel">
+    <div class="w dm">
+      <div class="txt">
+        <div class="eyebrow">Paso 5 · Tu espacio de comercio</div>
+        <h2>Tu panel, en tu móvil</h2>
+        <p class="lede">Ves cuántos clientes tienen tu tarjeta, cuántos sellos has dado y cuántos regalos se han canjeado. Desde aquí escaneas las tarjetas y canjeas las recompensas.</p>
+        <p class="note2">Los números del panel cambian con lo que haces en la demo. La fila «Tú (demo)» es la tarjeta de arriba.</p>
+        <div class="ctl"><a class="btn p" href="/contacto#solicitar">Quiero esto para mi negocio</a><a class="btn g" href="/#precio">Ver precio</a></div>
+      </div>
+      <div class="stage">
+        <div class="panel" aria-live="polite">
+          <div class="ph"><b>Panel · Café Ejemplo</b><span class="tag">Datos ficticios</span></div>
+          <div class="kpis"><div><b id="kCli">3</b><span>clientes</span></div><div><b id="kSel">21</b><span>sellos dados</span></div><div><b id="kReg">1</b><span>regalos canjeados</span></div></div>
+          <div class="tbl"><table>
+            <thead><tr><th>Cliente</th><th>Sellos</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table></div>
+          <div class="log" id="log"></div>
+          <div class="pf"><button class="btn p s" type="button" id="pScan"><svg class="ico"><use href="#i-scan"/></svg>Escanear tarjeta</button><button class="btn g s" type="button" id="pRedeem" disabled>Canjear regalo</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="w" style="margin-top:88px">
+    <div class="cta-end">
+      <h2>¿Te imaginas esto en tu negocio?</h2>
+      <p>Nos escribes, te preparamos tu tarjeta real y la revisas antes de pagar nada. Todo por escrito.</p>
+      <a class="btn p" href="/contacto#solicitar">Solicitar mi tarjeta</a>
+    </div>
+  </div>
+</main>
+<footer><div class="w"><div style="max-width:34ch"><a class="marca" href="/" style="font-size:18px"><i style="width:22px;height:22px"></i>Sello</a><p style="margin-top:8px">Tarjetas de fidelidad digitales para negocios locales. Provincia de Alicante, servicio en toda España.</p><p style="margin-top:8px">Sitio oficial: <b>sello-fidelidad.vercel.app</b><br>Email: <span class="mail">volnixshop6@gmail.com</span></p></div><nav aria-label="Sello"><a href="/demo">Demo gratis</a><a href="/nosotros">Quiénes somos</a><a href="/contacto">Contacto</a><a href="/#precio">Precio</a></nav><nav aria-label="Por negocio"><a href="/barberia">Barberías</a><a href="/bar">Bares</a><a href="/cafeteria">Cafeterías</a><a href="/panaderia">Panaderías</a><a href="/kebab">Kebabs</a><a href="/restaurante">Restaurantes</a></nav><nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/cookies">Cookies</a></nav></div></footer>
+<script>
+(function(){
+  var CHECK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',GIFT='<svg viewBox="0 0 24 24"><use href="#i-gift"/></svg>';
+  var base=[{n:'Cliente demo A',s:8},{n:'Cliente demo B',s:4},{n:'Cliente demo C',s:2}];
+  var st,$=function(i){return document.getElementById(i)};
+  function init(){st={s:0,saved:false,joined:false,given:21,redeemed:1,full:false,log:['<b>Ayer</b> · Cliente demo A canjeó un café gratis']}}
+  function cells(n,full){var h='';for(var i=0;i<10;i++){var on=i<n||(i==9&&full);h+='<i class="'+(on?'on':'')+(i==9?' gift':'')+'">'+(i==9?GIFT:CHECK)+'</i>'}$('cells').innerHTML=h}
+  function add(t){st.log.unshift('<b>Ahora</b> · '+t);st.log=st.log.slice(0,6)}
+  function draw(){
+    cells(st.s,st.full);$('cnt').textContent='Sellos '+Math.min(st.s,9)+'/9';
+    $('left').textContent=st.full?'¡Completa!':'Te faltan '+(9-st.s);
+    $('saved').hidden=!st.saved;$('recompensa').classList.toggle('on',st.full);
+    var rows=base.map(function(c){return '<tr><td>'+c.n+'</td><td><span class="bar10"><i style="width:'+(c.s*100/9)+'%"></i></span>'+c.s+'/9</td></tr>'}).join('');
+    if(st.joined)rows='<tr class="me"><td>Tú (demo)</td><td><span class="bar10"><i style="width:'+(Math.min(st.s,9)*100/9)+'%"></i></span>'+(st.full?'9/9 🎁':st.s+'/9')+'</td></tr>'+rows;
+    $('rows').innerHTML=rows;$('kCli').textContent=3+(st.joined?1:0);$('kSel').textContent=st.given;$('kReg').textContent=st.redeemed;
+    $('log').innerHTML=st.log.map(function(l){return '<div>'+l+'</div>'}).join('');
+    $('pRedeem').disabled=!st.full;$('bStamp').textContent=st.full?'Canjear el café gratis':'Añadir sello';
+  }
+  function join(){if(!st.joined){st.joined=true;st.saved=true;add('Un cliente nuevo guardó tu tarjeta')}}
+  function stamp(){
+    if(st.full){redeem();return}
+    join();st.s++;st.given++;add('Sello añadido a «Tú (demo)» ('+st.s+'/9)');
+    if(st.s>=9){st.full=true;$('msg').innerHTML='<b>Tarjeta completa.</b> Tu cliente ve su regalo en el móvil. Canjéalo desde aquí o desde el panel.'}
+    else $('msg').textContent='Le faltan '+(9-st.s)+' para su café gratis.';
+    draw();
+  }
+  function redeem(){if(!st.full)return;st.full=false;st.s=0;st.redeemed++;add('«Tú (demo)» canjeó su café gratis');$('msg').innerHTML='<b>¡Regalo canjeado!</b> La tarjeta vuelve a empezar y tu cliente tiene un motivo para volver.';draw()}
+  $('bScan').addEventListener('click',function(){join();$('msg').textContent='Tarjeta guardada. Ahora suma sellos como si tu cliente pidiera un café.';draw();$('tarjeta').scrollIntoView({behavior:'smooth'})});
+  $('bStamp').addEventListener('click',stamp);$('pScan').addEventListener('click',stamp);$('pRedeem').addEventListener('click',redeem);
+  $('bReset').addEventListener('click',function(){init();$('msg').textContent='Demo reiniciada. Pulsa «Añadir sello» para empezar.';draw()});
+  init();draw();
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>(function(){var b=document.getElementById("bar");addEventListener("scroll",function(){b.classList.toggle("on",scrollY>8)},{passive:true})})()</script>
+</body>
+</html>

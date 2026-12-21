@@ -11,12 +11,13 @@
 <link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
-<header class="bar on"><div class="w"><a class="marca" href="/"><i></i>Sello</a><nav class="nav"><a class="btn p s" href="/#solicitar">Solicitar mi tarjeta</a></nav></div></header>
+<header class="bar" id="bar"><div class="w"><a class="marca" href="/" aria-label="Sello, inicio"><i></i>Sello</a><nav class="nav" aria-label="Principal"><a class="lk" href="/#como-funciona">Cómo funciona</a><a class="lk" href="/demo">Demo gratis</a><a class="lk" href="/#precio">Precio</a><a class="lk" href="/nosotros">Quiénes somos</a><a class="lk" href="/contacto">Contacto</a><a class="btn p s" href="/contacto#solicitar">Solicitar mi tarjeta</a></nav></div><div class="w sub"><nav class="nav2" aria-label="Secciones"><a class="" href="/#como-funciona">Cómo funciona</a><a class="" href="/demo">Demo gratis</a><a class="" href="/#precio">Precio</a><a class="" href="/nosotros">Quiénes somos</a><a class="" href="/contacto">Contacto</a></nav></div></header>
 <main class="w"><article class="legal">
 <h1>Condiciones generales</h1>
 <p class="upd">Última actualización: 19 de diciembre de 2026</p>
 
 <h2>1. Servicio</h2>
+<p>Servicio dirigido a negocios y profesionales, no a consumidores. Antes de cualquier instalación te confirmamos el precio por escrito.</p>
 <p>Sello configura para tu negocio un programa de fidelización con tarjeta de sellos digital sobre la plataforma BonusQR. La cuenta de la plataforma se crea a nombre de tu negocio y es tuya.</p>
 <h2>2. Instalación: 29 € (pago único)</h2>
 <ul><li>Configuración inicial de la cuenta de tu negocio.</li><li>Diseño de la tarjeta con tu logo, tus colores, el número de sellos y el regalo que elijas.</li><li>Cartel con el código QR en formato listo para imprimir.</li><li>Guía para sumar sellos desde tu móvil.</li><li>Respuesta a tus dudas por email durante el primer mes.</li></ul>
@@ -25,6 +26,7 @@
 <ul><li>Cambios en tu tarjeta cuando lo pidas: regalo, número de sellos, colores o textos.</li><li>Nuevo cartel QR si cambias algo.</li><li>Ayuda por email con respuesta en 48 horas laborables.</li></ul>
 <p>Es opcional y sin permanencia: se puede dejar en cualquier momento avisando por email, con efecto al final del mes en curso.</p>
 <h2>4. Plazos y pago</h2>
+<p>Impuestos: <span class="pend" data-t="iva">Pendiente de publicar</span>.</p>
 <p>Preparamos la tarjeta en unas 48 horas desde que recibimos el nombre del negocio, el logo y el regalo. Te la enviamos para que la revises y la pagas cuando te parece bien, por Bizum o transferencia. Si no te convence, no pagas nada.</p>
 <h2>5. La plataforma</h2>
 <p>BonusQR es un servicio de un tercero con sus propias condiciones. Su plan gratuito cubre un local; si necesitas varios locales u otras funciones de pago, se contratan directamente con BonusQR. Sello no responde de los cambios de precio o de funcionamiento que la plataforma decida.</p>
@@ -33,7 +35,8 @@
 <h2>7. Ley aplicable</h2>
 <p>Estas condiciones se rigen por la legislación española.</p>
 </article></main>
-<footer style="margin-top:56px"><div class="w"><div><a class="marca" href="/" style="font-size:18px"><i style="width:22px;height:22px"></i>Sello</a></div><nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/cookies">Cookies</a></nav></div></footer>
+<footer><div class="w"><div style="max-width:34ch"><a class="marca" href="/" style="font-size:18px"><i style="width:22px;height:22px"></i>Sello</a><p style="margin-top:8px">Tarjetas de fidelidad digitales para negocios locales. Provincia de Alicante, servicio en toda España.</p><p style="margin-top:8px">Sitio oficial: <b>sello-fidelidad.vercel.app</b><br>Email: <span class="mail">volnixshop6@gmail.com</span></p></div><nav aria-label="Sello"><a href="/demo">Demo gratis</a><a href="/nosotros">Quiénes somos</a><a href="/contacto">Contacto</a><a href="/#precio">Precio</a></nav><nav aria-label="Por negocio"><a href="/barberia">Barberías</a><a href="/bar">Bares</a><a href="/cafeteria">Cafeterías</a><a href="/panaderia">Panaderías</a><a href="/kebab">Kebabs</a><a href="/restaurante">Restaurantes</a></nav><nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/cookies">Cookies</a></nav></div></footer>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>(function(){var b=document.getElementById("bar");addEventListener("scroll",function(){b.classList.toggle("on",scrollY>8)},{passive:true})})()</script>
 </body>
 </html>
