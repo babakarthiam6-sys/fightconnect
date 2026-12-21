@@ -2,7 +2,7 @@
 // GET con ?key=LEADS_KEY devuelve las solicitudes guardadas (solo para nosotros).
 import { put, list, get } from '@vercel/blob';
 
-const LIMITES = { nombre: [2, 80], negocio: [2, 120], tipo: [0, 40], ciudad: [0, 80], contacto: [5, 120], sellos: [0, 2], regalo: [0, 200], mensaje: [0, 1000] };
+const LIMITES = { nombre: [2, 80], negocio: [2, 120], tipo: [0, 40], ciudad: [0, 80], contacto: [5, 120], sellos: [0, 2], regalo: [0, 200], mensaje: [0, 1000], motivo: [0, 40] };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
 export async function POST(request) {

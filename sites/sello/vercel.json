@@ -1,4 +1,16 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/sobre",
+      "destination": "/nosotros",
+      "permanent": false
+    },
+    {
+      "source": "/quienes-somos",
+      "destination": "/nosotros",
+      "permanent": false
+    }
+  ]
 }

@@ -7,7 +7,7 @@ d = pathlib.Path(sys.argv[1])
 t = json.loads(pathlib.Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else {}
 MAIL = "volnixshop6@gmail.com"
 LINKS = [("/#como-funciona", "Cómo funciona", "inicio"), ("/demo", "Demo gratis", "demo"),
-         ("/#precio", "Precio", "precio"), ("/nosotros", "Quiénes somos", "nosotros"), ("/contacto", "Contacto", "contacto")]
+         ("/#precio", "Precio", "precio"), ("/nosotros", "Sobre Sello", "nosotros"), ("/contacto", "Contacto", "contacto")]
 def header(cur):
     a = "".join(f'<a class="lk{" cur" if k == cur else ""}" href="{h}">{n}</a>' for h, n, k in LINKS)
     b = "".join(f'<a class="{"cur" if k == cur else ""}" href="{h}">{n}</a>' for h, n, k in LINKS)
@@ -16,11 +16,12 @@ def header(cur):
             f'<div class="w sub"><nav class="nav2" aria-label="Secciones">{b}</nav></div></header>')
 FOOTER = ('<footer><div class="w">'
   '<div style="max-width:34ch"><a class="marca" href="/" style="font-size:18px"><i style="width:22px;height:22px"></i>Sello</a>'
-  '<p style="margin-top:8px">Tarjetas de fidelidad digitales para negocios locales. Provincia de Alicante, servicio en toda España.</p>'
+  '<p style="margin-top:8px">Tarjetas de fidelidad digitales para pequeños comercios. Proyecto independiente gestionado personalmente por su responsable. Zona de referencia: Alicante, España.</p>'
+  '<p style="margin-top:8px">✓ Atención por escrito · ✓ Demo gratis sin registro · ✓ Pagas solo si te gusta · ✓ Sin permanencia</p>'
   f'<p style="margin-top:8px">Sitio oficial: <b>sello-fidelidad.vercel.app</b><br>Email: <span class="mail">{MAIL}</span></p></div>'
-  '<nav aria-label="Sello"><a href="/demo">Demo gratis</a><a href="/nosotros">Quiénes somos</a><a href="/contacto">Contacto</a><a href="/#precio">Precio</a></nav>'
+  '<nav aria-label="Sello"><a href="/demo">Demo gratis</a><a href="/nosotros">Sobre Sello Fidelidad</a><a href="/contacto">Contacto</a><a href="/#precio">Precio</a></nav>'
   '<nav aria-label="Por negocio"><a href="/barberia">Barberías</a><a href="/bar">Bares</a><a href="/cafeteria">Cafeterías</a><a href="/panaderia">Panaderías</a><a href="/kebab">Kebabs</a><a href="/restaurante">Restaurantes</a></nav>'
-  '<nav aria-label="Legal"><a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/cookies">Cookies</a></nav>'
+  '<nav aria-label="Legal"><a href="/aviso-legal"><b>Aviso legal</b></a><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/cookies">Cookies</a></nav>'
   '</div></footer>')
 CUR = {"index": "inicio", "demo": "demo", "nosotros": "nosotros", "contacto": "contacto"}
 def fill(m):
