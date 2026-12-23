@@ -32,3 +32,5 @@ pip3 install -q transformers scikit-learn soundfile || true
 # voix grave gratuite (voix_grave.py) : Kokoro, licence Apache 2.0
 pip3 install -q kokoro-onnx soundfile >/dev/null 2>&1 || true; mkdir -p /root/outils/modeles/kokoro
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s /root/outils/modeles/kokoro/$f ] || curl -sL -o /root/outils/modeles/kokoro/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f || true; done
+# Blender (moteur 3D, sans fenêtre) : /root/outils/blender/bin/python script.py
+[ -x /root/outils/blender/bin/python ] || { python3 -m venv /root/outils/blender && /root/outils/blender/bin/pip install -q bpy==5.3.1 >/dev/null 2>&1 || true; }
