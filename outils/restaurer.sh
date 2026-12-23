@@ -29,3 +29,6 @@ for f in glob.glob(os.path.join(os.path.dirname(facenet_pytorch.__file__), "data
 P
 # OUÏE (ecouter.py) : sons AudioSet (AST) + empreinte de voix (WavLM) ; les modèles se téléchargent au 1er usage
 pip3 install -q transformers scikit-learn soundfile || true
+# voix grave gratuite (voix_grave.py) : Kokoro, licence Apache 2.0
+pip3 install -q kokoro-onnx soundfile >/dev/null 2>&1 || true; mkdir -p /root/outils/modeles/kokoro
+for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s /root/outils/modeles/kokoro/$f ] || curl -sL -o /root/outils/modeles/kokoro/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f || true; done
