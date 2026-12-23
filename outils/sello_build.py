@@ -5,7 +5,7 @@ Uso: python3 sello_build.py DIR_SITIO [titular.json]"""
 import json, pathlib, re, sys
 d = pathlib.Path(sys.argv[1])
 t = json.loads(pathlib.Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else {}
-MAIL = "volnixshop6@gmail.com"
+MAIL = "sellofidelidad@gmail.com"
 LINKS = [("/#como-funciona", "Cómo funciona", "inicio"), ("/demo", "Demo gratis", "demo"),
          ("/#precio", "Precio", "precio"), ("/nosotros", "Sobre nosotros", "nosotros"), ("/contacto", "Contacto", "contacto")]
 def header(cur):
