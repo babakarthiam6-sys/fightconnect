@@ -94,7 +94,7 @@ Résultats réels au 22/12/2026. Mis à jour après chaque étape importante.
 
 Projet | Statut | Objectif | Dépenses | Encaissé | Bénéfice | Clients | Prochaine action | Blocage | Prio | 
 
-Sello | En cours | 100 € avant le 20/01 | 0 € | 0 € | 0 € | 0 | 1er post Facebook + vidéo | Pas de trafic | 1 | 
+Sello | En cours | 100 € avant le 20/01 | 0 € | 0 € | 0 € | 0 | Poster la pub déjà prête. Page « ¿Qué te pasa? » ajoutée le 23/12 | Pas de trafic | 1 | 
 
 Travail | Se termine fin décembre | Contrat en janvier | 0 € | Salaire | — | — | Candidature en ligne | — | 1 | 
 
