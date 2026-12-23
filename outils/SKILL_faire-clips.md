@@ -6,7 +6,7 @@ description: Faire un clip vertical 1080x1920 prêt à poster depuis une source 
 2. Écrire le texte corrigé à la main (noms propres justes) dans un .txt.
 3. `python3 /root/outils/couper.py SOURCE --segments "a-b,c-d" --nom NOM --titre "TITRE" --texte texte.txt [--mode visage|plein|flou] [--flou "t1-t2:y:h"] [--vocabulaire "Noms"]`
    → `clips/NOM.mp4`, `.ass`, `_mots.json`. Plusieurs morceaux pour sauter un juron ou un temps mort. Couper AU MILIEU d'une révélation, rien à la fin.
-4. `python3 /root/outils/verifier.py clips/NOM.mp4 --texte texte.txt` puis regarder `NOM_planche.jpg` soi-même (sang → `--flou`, visage réel, texte coupé).
+4. `python3 /root/outils/controle.py CLIP --source SRC --ass F`, regarder SOI-MÊME `_telephone.jpg`, `_histoire.jpg`, `_bizarre.jpg`, puis signer (`--signer "ce que j'ai vu" --note N`). Sans signature, envoyer_github.sh refuse. Chaque remarque de Mbaye sur une vidéo → `examen.py --ajouter`.
 5. `/root/outils/envoyer_github.sh clips/NOM.mp4:JJMM_nom.mp4` → lien public raw.githubusercontent pour Buffer (assets [{video:{url}}]).
 6. Titre ANIMÉ (Remotion, « pop » + soulignement jaune, 2,5 s) : faire le clip avec `--titre ""` puis `/root/outils/animation/titre_anime.sh clips/NOM.mp4 "TITRE" "Ép. N"`. Compteur animé (ex. 300 → 90) : composition `Compteur` dans `/root/outils/animation/src/Racine.tsx` (`npx remotion render src/index.ts Compteur out.webm --codec=vp9 --pixel-format=yuva420p --props='{"de":300,"a":90}'`).
 7. Autres outils installés dans /root/outils/animation : Motion Canvas, Lottie, anime.js, Motion, Konva, two.js, gifenc, shifty, lume, TweenJS, ola, UI Moments (36 micro-animations de boutons, pour les sites) ; Manim (python) pour animer chiffres et schémas.

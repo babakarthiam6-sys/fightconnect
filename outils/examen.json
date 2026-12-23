@@ -1,0 +1,12 @@
+[
+ {"clip": "1712_ep5_mal_bien.mp4", "commit": "864a1c7", "source": "histoire", "doit": ["Fin du clip"], "vu": "17/12 : parole coupée à la fin"},
+ {"clip": "1712_ep5_autorises.mp4", "commit": "390271b", "source": "histoire", "doit": ["Saut dans le son"], "vu": "17/12 : encore coupé au mauvais moment, il parlait"},
+ {"clip": "1712_ep5_complet.mp4", "commit": "e523e60", "source": "histoire", "doit": ["Cadre", "Visage coupé"], "vu": "17/12 : visage coupé, cadre vide"},
+ {"clip": "sello_fidelidad_pub.mp4", "commit": "699ca33", "type": "pub", "doit": ["Image qui saute"], "vu": "22/12 : la vidéo bug"},
+ {"clip": "sello_fidelidad_final.mp4", "commit": "b54e310", "type": "pub", "doit": ["Voix qui bug"], "vu": "22/12 : la voix coupe"},
+ {"clip": "1712_ep5_cadre.mp4", "commit": "eecd93e", "source": "histoire", "doit": [], "vu": "17/12 : version acceptée"},
+ {"clip": "sello_fidelidad_final_2.mp4", "commit": "80e4cf9", "type": "pub", "doit": [], "vu": "23/12 : version validée"},
+ {"clip": "2212_2230_tricheurs.mp4", "commit": "9b68071", "type": "explication", "source": "culling", "doit": [], "vu": "22/12 : postée, aucune remarque"},
+ {"clip": "2312_1930_laides.mp4", "commit": "7915a88", "source": "dmz", "type": "dialogue", "doit": ["Écran vide"], "vu": "23/12 : écran gris au début (vu par moi, raté par l'outil)"},
+ {"clip": "2312_1800_cachent.mp4", "commit": "7915a88", "source": "dmz", "type": "dialogue", "doit": ["Place des textes"], "vu": "23/12 : sous-titres cachés sous la légende (vu par moi, raté par l'outil)"}
+]
