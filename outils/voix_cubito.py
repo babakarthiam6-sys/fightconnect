@@ -11,9 +11,9 @@ def res(s,f,bw):
     for i,v in enumerate(s):o[i]=v+a*p+b*q;q=p;p=o[i]
     return o/(abs(o).max()+1e-9)
 def syllabes(txt,debut=.14,pas=PAS):
-    s=re.findall(r'[^aeiouyáéíóúàâèêëîïôùûü\s]*[aeiouyáéíóúàâèêëîïôùûü]+',txt.lower());q='?' in txt;r=[]
+    s=re.findall(r'[^aeiouáéíóúàâèêëîïôùûü\s]*[aeiouáéíóúàâèêëîïôùûü]+',txt.lower());q='?' in txt;r=[]
     for i,x in enumerate(s):
-        v=[c for c in unicodedata.normalize('NFD',x) if c in 'aeiouy'];v=next((c for c in v if c!='y'),'i')
+        v=[c for c in unicodedata.normalize('NFD',x) if c in 'aeiou'];v=v[0]
         r.append(dict(t=round(debut+i*pas,3),v=v,h=i/len(s) if q else 1-i/len(s)*.6,d=pas*.86))
     return r
 def voix(syl,fin=.35):
