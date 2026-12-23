@@ -1,7 +1,11 @@
-import { socketUrl } from '@/hooks/useChatSocket';
+import { act, renderHook } from '@testing-library/react-native';
+
+import { socketUrl, useChatSocket } from '@/hooks/useChatSocket';
 import { chatService } from '@/services/chat';
 import { http } from '@/services/api';
+import { fusionnerMessages } from '@/utils/messages';
 import { normalizeConversation, normalizeMessage } from '@/utils/normalize';
+import type { Message } from '@/types';
 
 jest.mock('@/services/api', () => ({
   http: { get: jest.fn(), put: jest.fn() },
@@ -123,5 +127,71 @@ describe('service de discussion', () => {
     mockedHttp.put.mockRejectedValue(new Error('réseau'));
 
     await expect(chatService.registerPushToken('ExponentPushToken[abc]')).resolves.toBeUndefined();
+  });
+});
+
+describe('retour après une coupure', () => {
+  /** Un faux WebSocket que le test ouvre et ferme quand il veut. */
+  class FauxSocket {
+    static ouverts: FauxSocket[] = [];
+    static readonly OPEN = 1;
+    readyState = 1;
+    onopen: (() => void) | null = null;
+    onclose: (() => void) | null = null;
+    onmessage: ((event: { data: string }) => void) | null = null;
+    constructor(readonly url: string) {
+      FauxSocket.ouverts.push(this);
+    }
+    send(): void {}
+    close(): void {}
+  }
+
+  const vrai = globalThis.WebSocket;
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    FauxSocket.ouverts = [];
+    globalThis.WebSocket = FauxSocket as unknown as typeof WebSocket;
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    globalThis.WebSocket = vrai;
+  });
+
+  it('prévient l’écran, pour qu’il recharge les messages manqués', () => {
+    // Ce qui a été écrit pendant la coupure n'est jamais rejoué par le serveur :
+    // sans ce signal, le message n'apparaîtrait qu'en rouvrant la conversation.
+    const onReconnect = jest.fn();
+    renderHook(() => useChatSocket({ onMessage: jest.fn(), onBlocked: jest.fn(), onReconnect }));
+
+    act(() => FauxSocket.ouverts[0]!.onopen?.());
+    expect(onReconnect).not.toHaveBeenCalled();
+
+    act(() => FauxSocket.ouverts[0]!.onclose?.());
+    act(() => jest.advanceTimersByTime(1000));
+    expect(FauxSocket.ouverts).toHaveLength(2);
+
+    act(() => FauxSocket.ouverts[1]!.onopen?.());
+    expect(onReconnect).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('fusion de l’historique et du direct', () => {
+  const message = (id: string, minute: number): Message =>
+    ({ id, createdAt: `2026-12-23T18:${String(minute).padStart(2, '0')}:00+00:00` }) as Message;
+
+  it('ajoute les messages manqués, dans l’ordre', () => {
+    const affiches = [message('a', 1), message('c', 3)];
+
+    expect(fusionnerMessages(affiches, [message('a', 1), message('b', 2)]).map((m) => m.id)).toEqual(
+      ['a', 'b', 'c'],
+    );
+  });
+
+  it('rend la même liste quand rien n’a changé, pour ne pas faire défiler', () => {
+    const affiches = [message('a', 1), message('b', 2)];
+
+    expect(fusionnerMessages(affiches, [message('a', 1), message('b', 2)])).toBe(affiches);
   });
 });

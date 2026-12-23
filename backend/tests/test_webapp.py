@@ -48,6 +48,38 @@ async def test_un_chemin_inconnu_retombe_sur_l_application(client_avec_web):
     assert "application" in response.text
 
 
+async def test_le_manifeste_porte_son_type(client_avec_web, tmp_path):
+    """Sans type déclaré, le navigateur reçoit du texte brut."""
+    (tmp_path / "manifest.webmanifest").write_text("{}", encoding="utf-8")
+
+    response = await client_avec_web.get("/manifest.webmanifest")
+
+    assert response.headers["content-type"].startswith("application/manifest+json")
+
+
+async def test_la_page_est_toujours_revalidee(client_avec_web):
+    """Une page gardée en cache appellerait un paquet que le déploiement suivant
+    a remplacé : écran blanc chez ceux qui ont installé l'application."""
+    for chemin in ("/", "/index.html", "/partner/abc"):
+        response = await client_avec_web.get(chemin)
+        assert response.headers["cache-control"] == "no-cache", chemin
+
+
+async def test_les_fichiers_empreintes_restent_en_cache(client_avec_web, tmp_path):
+    """Leur nom change avec leur contenu : les redemander serait du temps perdu."""
+    dossier = tmp_path / "_expo" / "static" / "js"
+    dossier.mkdir(parents=True)
+    (dossier / "entry-abc.js").write_text("// paquet", encoding="utf-8")
+
+    present = await client_avec_web.get("/_expo/static/js/entry-abc.js")
+    absent = await client_avec_web.get("/_expo/static/js/entry-ancien.js")
+
+    assert "immutable" in present.headers["cache-control"]
+    # Un paquet disparu ne doit pas revenir déguisé en page web : le navigateur
+    # l'exécuterait comme du JavaScript, et le garderait un an.
+    assert absent.status_code == 404
+
+
 async def test_l_api_reste_prioritaire_sur_le_montage(client_avec_web):
     """Le piège : un montage placé trop tôt masquerait toute l'API."""
     sante = await client_avec_web.get("/health")

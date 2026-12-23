@@ -25,7 +25,10 @@ import { chatService } from '@/services/chat';
 import { partnerService } from '@/services/partner';
 import SecuriteSheet from '@/components/SecuriteSheet';
 import { formatTime, formatUserName } from '@/utils/formatting';
+import { fusionnerMessages } from '@/utils/messages';
 import type { AppError, Message } from '@/types';
+
+const RATTRAPAGE_MS = 20_000;
 
 export default function ConversationScreen() {
   const t = useT();
@@ -56,7 +59,31 @@ export default function ConversationScreen() {
     [toast],
   );
 
-  const { isConnected, send } = useChatSocket({ onMessage: receive, onBlocked: blocked });
+  /** Rattrape les messages manqués, sans toucher à l'écran si tout est déjà là. */
+  const rattraper = useCallback(async () => {
+    if (!id) return;
+    try {
+      const history = await chatService.history(id);
+      setMessages((previous) => fusionnerMessages(previous, history));
+    } catch {
+      // Silencieux : le bandeau « reconnexion » dit déjà ce qui se passe, et le
+      // prochain passage réessaiera.
+    }
+  }, [id]);
+
+  const { isConnected, send } = useChatSocket({
+    onMessage: receive,
+    onBlocked: blocked,
+    onReconnect: rattraper,
+  });
+
+  // Filet de sécurité : si l'hébergeur fait tourner plusieurs copies de l'API,
+  // les deux interlocuteurs peuvent être reliés à deux copies différentes, qui
+  // ne se transmettent pas les messages en direct.
+  useEffect(() => {
+    const minuteur = setInterval(() => void rattraper(), RATTRAPAGE_MS);
+    return () => clearInterval(minuteur);
+  }, [rattraper]);
 
   const load = useCallback(async () => {
     if (!id) return;

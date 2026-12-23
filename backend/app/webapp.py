@@ -11,6 +11,7 @@ n'existe pas sur le disque : il faut renvoyer `index.html` et laisser le
 navigateur retrouver la bonne page.
 """
 
+import mimetypes
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -18,16 +19,35 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
+# Python ne connaît pas l'extension : le manifeste partirait en texte brut.
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+
+# Expo met une empreinte du contenu dans le nom de ces fichiers.
+FICHIERS_EMPREINTES = "_expo/static/"
+
+
 class SinglePageApp(StaticFiles):
     """`StaticFiles` qui retombe sur `index.html` au lieu de renvoyer 404."""
 
     async def get_response(self, path: str, scope):
+        if path.startswith(FICHIERS_EMPREINTES):
+            # Pas de repli ici : rendre la page à la place d'un paquet disparu la
+            # ferait exécuter comme du JavaScript.
+            response = await super().get_response(path, scope)
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            return response
+
         try:
-            return await super().get_response(path, scope)
+            response = await super().get_response(path, scope)
         except StarletteHTTPException as error:
             if error.status_code != 404:
                 raise
-            return await super().get_response("index.html", scope)
+            response = await super().get_response("index.html", scope)
+
+        # La page désigne les paquets par leur empreinte. Gardée en cache, elle
+        # en appellerait un que le déploiement suivant a fait disparaître.
+        response.headers["Cache-Control"] = "no-cache"
+        return response
 
 
 def is_web_app_available(directory: str) -> bool:

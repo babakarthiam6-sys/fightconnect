@@ -15,6 +15,8 @@ type Incoming =
 interface Options {
   onMessage: (message: Message) => void;
   onBlocked: (text: string) => void;
+  /** Le fil est revenu après une coupure : des messages ont pu être manqués. */
+  onReconnect: () => void;
 }
 
 /**
@@ -44,17 +46,18 @@ export function socketUrl(base: string, token: string): string {
  * progressivement : marteler le serveur pendant une coupure réseau n'accélère
  * rien et vide la batterie.
  */
-export function useChatSocket({ onMessage, onBlocked }: Options) {
+export function useChatSocket({ onMessage, onBlocked, onReconnect }: Options) {
   const [isConnected, setIsConnected] = useState(false);
   const socketRef = useRef<WebSocket | null>(null);
   const attemptRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closedByUsRef = useRef(false);
+  const dejaOuvertRef = useRef(false);
 
   // Les rappels changent à chaque rendu du parent ; les garder dans une ref
   // évite de rouvrir la connexion à chaque frappe.
-  const handlersRef = useRef({ onMessage, onBlocked });
-  handlersRef.current = { onMessage, onBlocked };
+  const handlersRef = useRef({ onMessage, onBlocked, onReconnect });
+  handlersRef.current = { onMessage, onBlocked, onReconnect };
 
   const connect = useCallback(() => {
     const token = getAuthToken();
@@ -69,6 +72,8 @@ export function useChatSocket({ onMessage, onBlocked }: Options) {
     socket.onopen = () => {
       attemptRef.current = 0;
       setIsConnected(true);
+      if (dejaOuvertRef.current) handlersRef.current.onReconnect();
+      dejaOuvertRef.current = true;
     };
 
     socket.onmessage = (event) => {

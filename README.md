@@ -13,7 +13,9 @@ L'application existe en deux formes issues du même code : l'application mobile
 installée, et une **version web** que l'API sert elle-même. Un seul déploiement
 suffit donc pour tout mettre en ligne, et l'application est utilisable depuis un
 navigateur sans rien installer — utile quand on n'a pas d'ordinateur sous la
-main. Seul le paiement par carte reste réservé à l'application installée : la
+main. Elle s'ajoute aussi à l'écran d'accueil du téléphone (Safari : Partager →
+« Sur l'écran d'accueil ») et s'ouvre alors en plein écran, avec son icône, sans
+passer par un magasin. Seul le paiement par carte reste réservé à l'application installée : la
 feuille de paiement Stripe est un composant natif.
 
 ## Démarrage rapide
