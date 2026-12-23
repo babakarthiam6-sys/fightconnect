@@ -4,7 +4,7 @@ import { http, restoreAuthToken, setAuthToken } from '@/services/api';
 import { asRecord, normalizeUser } from '@/utils/normalize';
 import { storage } from '@/utils/storage';
 import type { AuthSession, User } from '@/types';
-import type { LoginInput, ProfileInput, SignupInput } from '@/utils/validation';
+import type { LoginInput, ProfileInput, ResetInput, SignupInput } from '@/utils/validation';
 
 function extractToken(payload: unknown): string {
   const raw = asRecord(payload);
@@ -13,6 +13,11 @@ function extractToken(payload: unknown): string {
     if (typeof value === 'string' && value.length > 0) return value;
   }
   return '';
+}
+
+function extractRecoveryCode(payload: unknown): string | null {
+  const value = asRecord(payload)['recovery_code'];
+  return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
 async function persistSession(token: string, user: User): Promise<void> {
@@ -43,7 +48,7 @@ export const authService = {
         user = await authService.me();
       }
       await persistSession(token, user);
-      return { token, user };
+      return { token, user, recoveryCode: extractRecoveryCode(payload) };
     }
 
     // Backend qui n'authentifie pas à l'inscription : on enchaîne sur un login.
@@ -72,6 +77,37 @@ export const authService = {
 
     await persistSession(token, user);
     return { token, user };
+  },
+
+  /**
+   * Demande un code par courriel.
+   *
+   * Renvoie `false` quand le serveur ne sait pas envoyer de courriel : l'écran
+   * propose alors le code de secours, au lieu de promettre un message qui
+   * n'arrivera jamais. Ne dit jamais si le compte existe.
+   */
+  async forgotPassword(email: string): Promise<boolean> {
+    const payload = await http.post<unknown>(ENDPOINTS.auth.forgotPassword, { email });
+    return asRecord(payload)['email_available'] === true;
+  },
+
+  /** Pose le nouveau mot de passe ; le serveur connecte dans la foulée. */
+  async resetPassword(input: ResetInput): Promise<AuthSession> {
+    const payload = await http.post<unknown>(ENDPOINTS.auth.resetPassword, {
+      email: input.email,
+      code: input.code,
+      password: input.password,
+    });
+    const token = extractToken(payload);
+    const user = normalizeUser(asRecord(payload)['user']);
+    await persistSession(token, user);
+    return { token, user, recoveryCode: extractRecoveryCode(payload) };
+  },
+
+  /** Remplace le code de secours. L'ancien cesse aussitôt de valoir. */
+  async newRecoveryCode(password: string): Promise<string> {
+    const payload = await http.post<unknown>(ENDPOINTS.auth.recoveryCode, { password });
+    return extractRecoveryCode(payload) ?? '';
   },
 
   async me(): Promise<User> {

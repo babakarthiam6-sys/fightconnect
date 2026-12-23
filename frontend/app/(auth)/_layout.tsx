@@ -17,6 +17,7 @@ export default function AuthLayout() {
       <Stack.Screen name="welcome" />
       <Stack.Screen name="login" />
       <Stack.Screen name="signup" />
+      <Stack.Screen name="forgot" />
       <Stack.Screen name="discharge" options={{ presentation: 'modal', headerShown: true, title: t('decharge.titre') }} />
     </Stack>
   );

@@ -4,12 +4,13 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
+from pymongo.errors import ConnectionFailure
 
 from app.config import get_settings
 from app.database import connect, disconnect, ping
 from app.legal import aviso_legal, avec_contact, page_publique
-from app.i18n import choisir_langue, definir_langue, langue_courante
+from app.i18n import choisir_langue, definir_langue, langue_courante, t
 from app.routers import (
     admin,
     auth,
@@ -60,6 +61,19 @@ def create_app() -> FastAPI:
         """
         definir_langue(choisir_langue(request.headers.get("accept-language")))
         return await call_next(request)
+
+    @app.exception_handler(ConnectionFailure)
+    async def base_injoignable(_: Request, __: ConnectionFailure) -> JSONResponse:
+        """Dit que la base ne répond pas, au lieu d'une erreur 500 muette.
+
+        « Le serveur rencontre un problème, réessayez » faisait recommencer
+        indéfiniment une inscription qui ne pouvait pas aboutir.
+        """
+        return JSONResponse(
+            {"detail": t("systeme.base_injoignable")},
+            status_code=503,
+            headers={"Retry-After": "60"},
+        )
 
     app.add_middleware(
         CORSMiddleware,

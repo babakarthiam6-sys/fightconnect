@@ -8,6 +8,9 @@ export const ENDPOINTS = {
   auth: {
     signup: '/auth/signup',
     login: '/auth/login',
+    forgotPassword: '/auth/password/forgot',
+    resetPassword: '/auth/password/reset',
+    recoveryCode: '/auth/recovery-code',
     me: '/auth/me',
     updateMe: '/auth/me',
     deleteMe: '/auth/me',

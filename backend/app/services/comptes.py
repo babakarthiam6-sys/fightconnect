@@ -146,6 +146,7 @@ async def supprimer_le_compte(
     # 6. Les blocages et les tentatives de connexion n'ont plus d'objet.
     await database.blocks.delete_many({"$or": [{"blocker_id": user_id}, {"blocked_id": user_id}]})
     await database.login_attempts.delete_many({"email": user.get("email")})
+    await database.password_resets.delete_many({"email": user.get("email")})
 
     # 7. Le compte lui-même disparaît. Aucun `$set` : le document est retiré, et
     #    avec lui l'email, le mot de passe, les vidéos et le jeton d'appareil.

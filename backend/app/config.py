@@ -72,6 +72,18 @@ class Settings(BaseSettings):
     # renvoient vers la messagerie de l'application.
     contact_email: str = ""
 
+    # --- Courriels ---
+    # Un seul usage : le code de « mot de passe oublié ». N'importe quelle boîte
+    # convient ; pour Gmail, une adresse et un « mot de passe d'application »
+    # suffisent, les deux premières valeurs sont déjà les bonnes. Vide, le code
+    # de secours remis à l'inscription reste le moyen de revenir.
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 465
+    smtp_user: str = ""
+    smtp_password: str = ""
+    # Adresse d'expédition, si elle diffère de `smtp_user`.
+    mail_from: str = ""
+
     # --- Application web ---
     # Dossier contenant l'export web du mobile. Servi par cette même API quand il
     # est présent : un seul déploiement suffit alors pour l'API et l'application.
@@ -125,6 +137,10 @@ class Settings(BaseSettings):
     @property
     def is_openai_configured(self) -> bool:
         return bool(self.openai_api_key)
+
+    @property
+    def is_mail_configured(self) -> bool:
+        return bool(self.smtp_host and self.smtp_user.strip() and self.smtp_password.strip())
 
     @property
     def legal_notice_missing(self) -> list[str]:

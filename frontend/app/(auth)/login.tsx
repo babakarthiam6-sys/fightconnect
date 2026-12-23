@@ -90,6 +90,14 @@ export default function LoginScreen() {
           testID="login-password"
         />
 
+        <Link
+          href={{ pathname: '/(auth)/forgot', params: email ? { email } : {} }}
+          style={styles.forgot}
+          testID="login-forgot"
+        >
+          {t('oubli.lien')}
+        </Link>
+
         <Button
           label={t('connexion.titre')}
           onPress={handleSubmit}
@@ -115,6 +123,15 @@ const styles = StyleSheet.create({
   logo: { ...TYPOGRAPHY.display, color: COLORS.text, fontSize: 34 },
   logoAccent: { color: COLORS.primary },
   tagline: { ...TYPOGRAPHY.body, color: COLORS.textMuted, marginTop: SPACING.sm },
+  // Assez haut pour se toucher du pouce : c'est le seul chemin de retour.
+  forgot: {
+    ...TYPOGRAPHY.body,
+    alignSelf: 'flex-end',
+    color: COLORS.primary,
+    fontWeight: '600',
+    marginBottom: SPACING.md,
+    paddingVertical: SPACING.md,
+  },
   footer: {
     alignItems: 'center',
     flexDirection: 'row',

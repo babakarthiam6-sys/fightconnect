@@ -51,6 +51,47 @@ describe('service d’authentification', () => {
     expect(await AsyncStorage.getItem(STORAGE_KEYS.user)).toContain('jean@exemple.com');
   });
 
+  it('rapporte le code de secours remis à l’inscription', async () => {
+    mockedHttp.post.mockResolvedValue({
+      access_token: 'jwt',
+      user: API_USER,
+      recovery_code: 'ABCD-EFGH-JKMN',
+    });
+
+    const session = await authService.signup({
+      email: 'jean@exemple.com',
+      password: 'Sparring1',
+      firstName: 'Jean',
+      lastName: 'Dupont',
+      dischargeAccepted: true,
+    });
+
+    expect(session.recoveryCode).toBe('ABCD-EFGH-JKMN');
+    // Rien ne doit rester sur l'appareil : ce code vaut un mot de passe.
+    const keys = await AsyncStorage.getAllKeys();
+    const values = await AsyncStorage.multiGet(keys);
+    expect(JSON.stringify(values)).not.toContain('ABCD-EFGH-JKMN');
+  });
+
+  it('dit si un email a pu partir, et connecte après le changement', async () => {
+    mockedHttp.post.mockResolvedValueOnce({ email_available: false });
+    expect(await authService.forgotPassword('jean@exemple.com')).toBe(false);
+
+    mockedHttp.post.mockResolvedValueOnce({
+      access_token: 'neuf',
+      user: API_USER,
+      recovery_code: null,
+    });
+    const session = await authService.resetPassword({
+      email: 'jean@exemple.com',
+      code: '123456',
+      password: 'Nouveau22',
+    });
+
+    expect(session.recoveryCode).toBeNull();
+    expect(await AsyncStorage.getItem(STORAGE_KEYS.token)).toBe('neuf');
+  });
+
   it('récupère le profil via /auth/me si la connexion ne le renvoie pas', async () => {
     mockedHttp.post.mockResolvedValue({ access_token: 'jwt' });
     mockedHttp.get.mockResolvedValue(API_USER);

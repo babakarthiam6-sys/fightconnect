@@ -71,6 +71,10 @@ async def create_indexes(database: AsyncIOMotorDatabase) -> None:
     # Le webhook Stripe retrouve un paiement par son identifiant d'intention.
     await database.payments.create_index("payment_intent_id")
     await database.login_attempts.create_index("email", unique=True)
+    await database.password_resets.create_index("email", unique=True)
+    # MongoDB efface seul les demandes périmées : un code qui ne sert plus n'a
+    # rien à faire en base.
+    await database.password_resets.create_index("purge_at", expireAfterSeconds=0)
 
 
 async def ping() -> bool:

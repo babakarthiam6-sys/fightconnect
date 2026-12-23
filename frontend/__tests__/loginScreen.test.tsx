@@ -52,6 +52,12 @@ describe('écran de connexion', () => {
     expect(login).not.toHaveBeenCalled();
   });
 
+  it('propose « Mot de passe oublié ? »', () => {
+    render(<LoginScreen />);
+
+    expect(screen.getByText('Mot de passe oublié ?')).toBeTruthy();
+  });
+
   it('signale un email mal formé', async () => {
     render(<LoginScreen />);
 

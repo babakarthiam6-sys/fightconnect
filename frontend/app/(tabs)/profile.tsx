@@ -418,6 +418,15 @@ export default function ProfileScreen() {
         */}
         <Pressable
           accessibilityRole="button"
+          onPress={() => router.push('/compte/code-secours')}
+          style={styles.lienDiscret}
+          testID="profile-recovery-code"
+        >
+          <Text style={styles.lienDiscretTexte}>{t('secours.titre')}</Text>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
           onPress={() => router.push('/compte/supprimer')}
           style={styles.lienDiscret}
           testID="profile-delete-account"

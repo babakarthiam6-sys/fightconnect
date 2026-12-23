@@ -28,6 +28,18 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'valid.motDePasseObligatoire'),
 });
 
+export const forgotSchema = z.object({ email: emailSchema });
+
+/** Six chiffres reçus par courriel, ou douze caractères du code de secours. */
+export const resetSchema = z.object({
+  email: emailSchema,
+  code: z
+    .string()
+    .transform((value) => value.replace(/[^A-Za-z0-9]/g, '').toUpperCase())
+    .refine((value) => /^\d{6}$/.test(value) || value.length === 12, 'valid.code'),
+  password: passwordSchema,
+});
+
 export const signupSchema = z.object({
   email: emailSchema,
   password: passwordSchema,
@@ -125,6 +137,7 @@ export const reviewSchema = z.object({
 
 export type LoginInput = z.infer<typeof loginSchema>;
 export type SignupInput = z.infer<typeof signupSchema>;
+export type ResetInput = z.infer<typeof resetSchema>;
 export type BookingInput = z.infer<typeof bookingSchema>;
 export type ProfileInput = z.infer<typeof profileSchema>;
 export type ReviewInput = z.infer<typeof reviewSchema>;

@@ -68,8 +68,8 @@ vous pouvez les effacer.</p>
 
 <h2>Ce que nous conservons</h2>
 <ul>
-  <li><strong>Votre compte</strong> : email, mot de passe (chiffré, jamais lisible
-      par nous), prénom et nom.</li>
+  <li><strong>Votre compte</strong> : email, mot de passe et code de secours
+      (chiffrés, jamais lisibles par nous), prénom et nom.</li>
   <li><strong>Votre profil sportif</strong> : discipline, niveau, catégorie de
       poids, taille, nombre de combats, années de pratique, ville, pays, tarif
       au round, présentation, liens vers vos vidéos (YouTube, TikTok,
@@ -157,7 +157,7 @@ depuis l'adresse email de votre compte. Nous supprimons sous trente jours.</p>
 
 <h2>Ce qui est effacé</h2>
 <ul>
-  <li>Votre compte : email, mot de passe, identité.</li>
+  <li>Votre compte : email, mot de passe, code de secours, identité.</li>
   <li>Votre profil sportif et votre présentation.</li>
   <li>Le jeton de notification de votre téléphone.</li>
   <li>Vos demandes de séance à venir, qui sont annulées.</li>
@@ -195,8 +195,8 @@ Esta página explica qué datos conservamos, por qué y cómo puedes borrarlos.<
 
 <h2>Qué conservamos</h2>
 <ul>
-  <li><strong>Tu cuenta</strong>: correo electrónico, contraseña (cifrada, nunca
-      legible para nosotros), nombre y apellidos.</li>
+  <li><strong>Tu cuenta</strong>: correo electrónico, contraseña y código de
+      recuperación (cifrados, nunca legibles para nosotros), nombre y apellidos.</li>
   <li><strong>Tu perfil deportivo</strong>: disciplina, nivel, categoría de peso,
       altura, número de combates, años de práctica, ciudad, país, precio por
       asalto, presentación y enlaces a tus vídeos (YouTube, TikTok,
@@ -284,7 +284,7 @@ desde el correo de tu cuenta. La eliminamos en un plazo de treinta días.</p>
 
 <h2>Qué se borra</h2>
 <ul>
-  <li>Tu cuenta: correo, contraseña e identidad.</li>
+  <li>Tu cuenta: correo, contraseña, código de recuperación e identidad.</li>
   <li>Tu perfil deportivo y tu presentación.</li>
   <li>El identificador de notificaciones de tu teléfono.</li>
   <li>Tus solicitudes de sesión pendientes, que se cancelan.</li>

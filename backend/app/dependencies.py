@@ -8,7 +8,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from app.config import get_settings
 from app.database import get_database
-from app.security import decode_access_token
+from app.security import decode_access_token, is_token_revoked
 from app.serializers import to_object_id
 
 _bearer = HTTPBearer(auto_error=False)
@@ -43,7 +43,7 @@ async def get_current_user(
         raise CREDENTIALS_ERROR
 
     user = await database.users.find_one({"_id": object_id})
-    if user is None:
+    if user is None or is_token_revoked(credentials.credentials, user):
         raise CREDENTIALS_ERROR
 
     return user

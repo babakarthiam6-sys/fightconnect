@@ -40,6 +40,43 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "Too many attempts. Try again in a few minutes.",
         "es": "Demasiados intentos. Vuelve a probar en unos minutos.",
     },
+    "compte.code_invalide": {
+        "fr": "Ce code n’est pas valable ou n’est plus valable. Vérifiez votre email et le code.",
+        "en": "This code is wrong or has expired. Check your email address and the code.",
+        "es": "Este código no es válido o ha caducado. Revisa tu correo y el código.",
+    },
+    "compte.mot_de_passe_faux": {
+        "fr": "Mot de passe incorrect.",
+        "en": "Incorrect password.",
+        "es": "Contraseña incorrecta.",
+    },
+    "courriel.code_sujet": {
+        "fr": "Votre code FightConnect",
+        "en": "Your FightConnect code",
+        "es": "Tu código de FightConnect",
+    },
+    "courriel.code_texte": {
+        "fr": (
+            "Votre code pour changer de mot de passe : {code}\n\n"
+            "Il est valable 15 minutes. Ne le donnez à personne : FightConnect ne vous le demandera jamais.\n"
+            "Vous n’avez rien demandé ? Ignorez ce message, votre mot de passe ne change pas."
+        ),
+        "en": (
+            "Your code to change your password: {code}\n\n"
+            "It works for 15 minutes. Do not share it: FightConnect will never ask you for it.\n"
+            "Did not ask for this? Ignore this message, your password stays the same."
+        ),
+        "es": (
+            "Tu código para cambiar la contraseña: {code}\n\n"
+            "Vale durante 15 minutos. No se lo des a nadie: FightConnect nunca te lo pedirá.\n"
+            "¿No lo has pedido tú? Ignora este mensaje, tu contraseña no cambia."
+        ),
+    },
+    "systeme.base_injoignable": {
+        "fr": "Les comptes ne sont pas accessibles pour le moment. Réessayez dans quelques minutes.",
+        "en": "Accounts are not available right now. Try again in a few minutes.",
+        "es": "Las cuentas no están disponibles en este momento. Vuelve a probar en unos minutos.",
+    },
     "compte.introuvable": {
         "fr": "Utilisateur introuvable.",
         "en": "User not found.",

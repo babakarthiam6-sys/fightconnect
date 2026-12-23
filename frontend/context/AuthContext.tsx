@@ -10,8 +10,9 @@ import React, {
 
 import { setUnauthorizedHandler } from '@/services/api';
 import { authService } from '@/services/auth';
-import type { AppError, User } from '@/types';
-import type { LoginInput, ProfileInput, SignupInput } from '@/utils/validation';
+import { useRecoveryCodeStore } from '@/store/recoveryCode';
+import type { AppError, AuthSession, User } from '@/types';
+import type { LoginInput, ProfileInput, ResetInput, SignupInput } from '@/utils/validation';
 
 interface AuthState {
   user: User | null;
@@ -26,6 +27,7 @@ interface AuthContextValue extends AuthState {
   isAuthenticated: boolean;
   login: (input: LoginInput) => Promise<boolean>;
   signup: (input: SignupInput) => Promise<boolean>;
+  resetPassword: (input: ResetInput) => Promise<boolean>;
   logout: () => Promise<void>;
   deleteAccount: (password: string) => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -109,10 +111,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [logout]);
 
   const runAuth = useCallback(
-    async (action: () => Promise<{ token: string; user: User }>): Promise<boolean> => {
+    async (action: () => Promise<AuthSession>): Promise<boolean> => {
       setState((previous) => ({ ...previous, isSubmitting: true, error: null }));
       try {
         const session = await action();
+        // Avant l'état de session : c'est lui qui déclenche la redirection, et
+        // elle doit déjà savoir qu'il y a un code à montrer.
+        if (session.recoveryCode) useRecoveryCodeStore.getState().show(session.recoveryCode);
         if (!isMounted.current) return true;
         setState({
           user: session.user,
@@ -142,6 +147,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signup = useCallback(
     (input: SignupInput) => runAuth(() => authService.signup(input)),
+    [runAuth],
+  );
+
+  const resetPassword = useCallback(
+    (input: ResetInput) => runAuth(() => authService.resetPassword(input)),
     [runAuth],
   );
 
@@ -179,13 +189,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isAuthenticated: state.token !== null && state.user !== null,
       login,
       signup,
+      resetPassword,
       logout,
       deleteAccount,
       refreshUser,
       updateProfile,
       clearError,
     }),
-    [state, login, signup, logout, deleteAccount, refreshUser, updateProfile, clearError],
+    [state, login, signup, resetPassword, logout, deleteAccount, refreshUser, updateProfile, clearError],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -18,11 +18,11 @@ qui n'existe plus. En cas de doute entre la carte et le code, **le code fait foi
 
 ```bash
 # Backend (depuis backend/)
-pytest                     # 245 tests ; MONGODB_TEST_URI=... REQUIRE_MONGO=1 pour les tests d'intégration
+pytest                     # 266 tests ; MONGODB_TEST_URI=... REQUIRE_MONGO=1 pour les tests d'intégration
 uvicorn app.main:app --reload
 
 # Frontend (depuis frontend/)
-npm test                   # 283 tests
+npm test                   # 305 tests
 npm run typecheck && npm run lint
 npm run build:web           # export web + thème sombre de la coquille HTML
 ```
@@ -50,6 +50,12 @@ au total payé. Une discussion permet de caler les détails ; elle est modérée
   un échec de Stripe ferait perdre la séance et l'argent.
 - Le client HTTP ne rejoue que les `GET`. Rejouer un `POST` créerait un doublon ou
   un double débit.
+- « Mot de passe oublié » répond toujours la même chose, et aussi lentement, que
+  le compte existe ou non. Sans courriel configuré (`SMTP_USER`,
+  `SMTP_PASSWORD`), l'écran le dit et propose le code de secours remis à
+  l'inscription : il ne promet jamais un message qui ne partira pas.
+- Changer de mot de passe ferme les sessions ouvertes : un jeton émis avant
+  `password_changed_at` est refusé, en HTTP comme sur le WebSocket.
 - La modération ne bloque jamais la publication d'un **avis** : sans clé OpenAI,
   une heuristique locale prend le relais. Elle bloque en revanche un **message**
   signalé : un avis perdu se réécrit, une transaction sortie de la plateforme ne

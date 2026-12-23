@@ -208,6 +208,8 @@ export interface UserRiskProfile {
 export interface AuthSession {
   token: string;
   user: User;
+  /** Code de secours tout juste créé, à montrer une seule fois. */
+  recoveryCode?: string | null;
 }
 
 export interface PaymentIntent {

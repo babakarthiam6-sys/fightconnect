@@ -62,6 +62,34 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1)
 
 
+class PasswordForgot(BaseModel):
+    email: EmailStr
+
+
+class PasswordForgotOut(BaseModel):
+    """Dit seulement si l'envoi de courriels existe, jamais si le compte existe."""
+
+    email_available: bool
+
+
+class PasswordReset(BaseModel):
+    """Nouveau mot de passe, avec le code reçu par courriel ou le code de secours."""
+
+    email: EmailStr
+    code: str = Field(min_length=6, max_length=40)
+    password: str = Field(min_length=8, max_length=128)
+
+
+class RecoveryCodeRequest(BaseModel):
+    """Le mot de passe est redemandé : ce code vaut autant que lui."""
+
+    password: str = Field(min_length=1, max_length=128)
+
+
+class RecoveryCodeOut(BaseModel):
+    recovery_code: str
+
+
 class UserSummary(BaseModel):
     id: str
     first_name: str
@@ -126,6 +154,9 @@ class AuthResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserOut
+    # Montré une seule fois, à l'inscription ou quand l'ancien vient de servir :
+    # la base n'en garde qu'une empreinte.
+    recovery_code: str | None = None
 
 
 class PartnerOut(BaseModel):

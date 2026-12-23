@@ -14,6 +14,7 @@ import { AppProvider } from '@/context/AppContext';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { COLORS } from '@/constants/theme';
 import { I18nProvider, useT } from '@/i18n';
+import { useRecoveryCodeStore } from '@/store/recoveryCode';
 import { IS_STRIPE_CONFIGURED, STRIPE_MERCHANT_ID, STRIPE_PUBLISHABLE_KEY } from '@/constants/config';
 
 // Le splash reste visible tant que la session n'est pas restaurée.
@@ -38,7 +39,10 @@ function useAuthRedirect() {
     if (!isAuthenticated && !inAuthGroup) {
       router.replace('/(auth)/welcome');
     } else if (isAuthenticated && inAuthGroup) {
-      router.replace('/(tabs)/search');
+      // Compte tout juste créé : son code de secours ne se montre qu'une fois,
+      // il passe donc avant tout le reste.
+      const hasNewCode = useRecoveryCodeStore.getState().code !== null;
+      router.replace(hasNewCode ? '/compte/code-secours' : '/(tabs)/search');
     }
   }, [isAuthenticated, isBootstrapping, router, segments]);
 }
@@ -89,6 +93,10 @@ function RootNavigator() {
       <Stack.Screen
         name="compte/supprimer"
         options={{ title: t('suppression.titre'), presentation: 'card' }}
+      />
+      <Stack.Screen
+        name="compte/code-secours"
+        options={{ title: t('secours.titre'), presentation: 'card' }}
       />
       <Stack.Screen name="chat/index" options={{ title: t('discussion.titre') }} />
       <Stack.Screen name="chat/[id]" options={{ title: t('discussion.titreEcran') }} />

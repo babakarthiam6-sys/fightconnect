@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Query, WebSocket, WebSocketDisconn
 from app.i18n import t
 from app.dependencies import CurrentUser, Database
 from app.schemas import ConversationList, MessageList, PushTokenRequest, UserOut
-from app.security import decode_access_token
+from app.security import decode_access_token, is_token_revoked
 from app.serializers import (
     serialize_conversation,
     serialize_message,
@@ -163,7 +163,7 @@ async def websocket_endpoint(
         return
 
     current_user = await database.users.find_one({"_id": object_id})
-    if current_user is None:
+    if current_user is None or is_token_revoked(token, current_user):
         await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
         return
 
