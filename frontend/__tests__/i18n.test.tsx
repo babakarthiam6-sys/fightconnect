@@ -3,20 +3,24 @@ import { render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
 import { en } from '@/i18n/en';
+import { es } from '@/i18n/es';
 import { fr } from '@/i18n/fr';
 import { I18nProvider, langueDeLAppareil, traduire, useT, type Cle } from '@/i18n';
 
-describe('catalogues', () => {
+describe.each([
+  ['en', en],
+  ['es', es],
+])('catalogue %s', (_langue, catalogue) => {
   /**
    * Le type de `en.ts` impose déjà la parité des clés, mais un test le dit à
    * l'exécution : c'est ce qui reste vrai si quelqu'un affaiblit le type.
    */
   it('portent exactement les mêmes clés', () => {
-    expect(Object.keys(en).sort()).toEqual(Object.keys(fr).sort());
+    expect(Object.keys(catalogue).sort()).toEqual(Object.keys(fr).sort());
   });
 
   it('ne laissent aucune traduction vide', () => {
-    for (const [cle, valeur] of Object.entries(en)) {
+    for (const [cle, valeur] of Object.entries(catalogue)) {
       expect(valeur.trim()).not.toBe('');
       expect(cle).not.toBe(valeur);
     }
@@ -29,7 +33,7 @@ describe('catalogues', () => {
   it('gardent les mêmes paramètres entre les deux langues', () => {
     const trous = (texte: string) => (texte.match(/\{(\w+)\}/g) ?? []).sort();
     for (const cle of Object.keys(fr) as Cle[]) {
-      expect(trous(en[cle])).toEqual(trous(fr[cle]));
+      expect(trous(catalogue[cle])).toEqual(trous(fr[cle]));
     }
   });
 });
@@ -38,6 +42,7 @@ describe('traduire', () => {
   it('rend la langue demandée', () => {
     expect(traduire('fr', 'partenaire.reserver')).toBe('Réserver');
     expect(traduire('en', 'partenaire.reserver')).toBe('Book');
+    expect(traduire('es', 'partenaire.reserver')).toBe('Reservar');
   });
 
   it('remplace les paramètres', () => {
@@ -52,7 +57,7 @@ describe('traduire', () => {
 
 describe('langue de l’appareil', () => {
   it('ne renvoie qu’une langue connue', () => {
-    expect(['fr', 'en']).toContain(langueDeLAppareil());
+    expect(['fr', 'es', 'en']).toContain(langueDeLAppareil());
   });
 });
 
@@ -68,7 +73,7 @@ describe('useT', () => {
         <Sonde />
       </I18nProvider>,
     );
-    expect(screen.getByText(/Réserver|Book/)).toBeTruthy();
+    expect(screen.getByText(/Réserver|Reservar|Book/)).toBeTruthy();
   });
 
   /**

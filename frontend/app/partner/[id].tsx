@@ -9,6 +9,7 @@ import ErrorView from '@/components/ErrorView';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import RatingStars from '@/components/RatingStars';
 import SecuriteSheet from '@/components/SecuriteSheet';
+import { VideoGallery } from '@/components/VideoGallery';
 import { COLORS, RADIUS, SHADOW, SPACING, TYPOGRAPHY } from '@/constants/theme';
 import { useT } from '@/i18n';
 import { partnerService } from '@/services/partner';
@@ -118,6 +119,13 @@ export default function PartnerScreen() {
           <Stat value={String(partner.experienceYears)} label={t('partenaire.experience')} />
           <Stat value={partner.heightCm ? String(partner.heightCm) : '—'} label={t('partenaire.taille')} />
         </View>
+
+        {partner.videos.length > 0 ? (
+          <>
+            <Text style={styles.sectionTitle}>{t('video.titre')}</Text>
+            <VideoGallery videos={partner.videos} />
+          </>
+        ) : null}
 
         <Text style={styles.sectionTitle}>{t('partenaire.aPropos')}</Text>
         <View style={styles.card}>

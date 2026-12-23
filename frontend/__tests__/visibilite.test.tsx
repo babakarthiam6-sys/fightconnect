@@ -30,6 +30,7 @@ const VIDE: User = {
   experienceYears: 0,
   pricePerRound: null,
   currency: 'EUR',
+  videos: [],
   available: false,
 };
 

@@ -99,7 +99,7 @@ export default function SignupScreen() {
               value={firstName}
               onChangeText={setFirstName}
               error={errors.firstName}
-              placeholder="Jean"
+              placeholder={t('inscription.prenomExemple')}
               autoComplete="given-name"
               testID="signup-firstname"
             />
@@ -110,7 +110,7 @@ export default function SignupScreen() {
               value={lastName}
               onChangeText={setLastName}
               error={errors.lastName}
-              placeholder="Dupont"
+              placeholder={t('inscription.nomExemple')}
               autoComplete="family-name"
               testID="signup-lastname"
             />

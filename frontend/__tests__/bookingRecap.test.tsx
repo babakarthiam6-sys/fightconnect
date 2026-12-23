@@ -36,6 +36,7 @@ const LUIS: Partner = {
   experienceYears: 5,
   pricePerRound: 20,
   currency: 'EUR',
+  videos: [],
   available: true,
 };
 

@@ -67,7 +67,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const deleteAccount = useCallback(async (password: string) => {
     // Le service ne vide l'appareil qu'après un serveur qui a dit oui : un refus
-    // — mot de passe faux, séance payée à venir — doit laisser la session
+    // — mot de passe faux, paiement encore en cours — doit laisser la session
     // intacte, sans quoi on serait déconnecté d'un compte qui existe toujours.
     await authService.deleteAccount(password);
     if (!isMounted.current) return;

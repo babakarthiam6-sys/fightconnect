@@ -61,26 +61,6 @@ async def test_un_mauvais_mot_de_passe_ne_supprime_rien(client, database):
 
 
 @pytest.mark.asyncio
-async def test_une_seance_payee_a_venir_bloque_la_suppression(client, database):
-    """Supprimer laisserait l'argent d'un tiers sans contrepartie."""
-    luis = await make_partner(client)
-    ana = await register(client, email="ana@exemple.com", first_name="Ana")
-    demande = await client.post(
-        "/api/v1/bookings", json=booking_payload(luis["user"]["id"]), headers=ana["headers"]
-    )
-    await database.bookings.update_one(
-        {"_id": ObjectId(demande.json()["id"])}, {"$set": {"paid": True}}
-    )
-
-    response = await client.request(
-        "DELETE", "/api/v1/auth/me", json={"password": "Sparring1"}, headers=ana["headers"]
-    )
-
-    assert response.status_code == 409
-    assert await database.users.find_one({"email": "ana@exemple.com"}) is not None
-
-
-@pytest.mark.asyncio
 async def test_une_seance_passee_ne_bloque_pas(client, database):
     """Seul l'argent encore en jeu compte ; l'historique, non."""
     luis = await make_partner(client)

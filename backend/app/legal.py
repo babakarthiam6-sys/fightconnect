@@ -60,7 +60,7 @@ CONFIDENTIALITE_FR = _page(
     "Politique de confidentialité",
     f"""
 <h1>Politique de confidentialité</h1>
-<p class="date">FightConnect · dernière mise à jour : août 2026</p>
+<p class="date">FightConnect · dernière mise à jour : décembre 2026</p>
 
 <p>FightConnect met en relation des personnes qui cherchent un partenaire de
 sparring. Cette page dit quelles données nous conservons, pourquoi, et comment
@@ -72,11 +72,14 @@ vous pouvez les effacer.</p>
       par nous), prénom et nom.</li>
   <li><strong>Votre profil sportif</strong> : discipline, niveau, catégorie de
       poids, taille, nombre de combats, années de pratique, ville, pays, tarif
-      au round, présentation.</li>
+      au round, présentation, liens vers vos vidéos (YouTube, TikTok,
+      Instagram).</li>
   <li><strong>Vos demandes de séance</strong> : date, nombre de rounds, montant,
       état.</li>
   <li><strong>Vos messages</strong> avec les autres membres.</li>
   <li><strong>Vos avis</strong> après une séance.</li>
+  <li><strong>Le jeton de notification</strong> de votre téléphone, et le nombre
+      de connexions échouées, pour protéger votre mot de passe.</li>
 </ul>
 
 <h2>Ce que nous ne conservons pas</h2>
@@ -105,6 +108,7 @@ personne depuis l'application, à tout moment.</p>
   <li><strong>Stripe</strong> — paiements et versements.</li>
   <li><strong>MongoDB Atlas</strong> — hébergement de la base.</li>
   <li><strong>Railway</strong> — hébergement du serveur.</li>
+  <li><strong>Expo</strong> — envoi des notifications à votre téléphone.</li>
   <li><strong>OpenAI</strong> — modération des textes, lorsqu'elle est activée.
       Seul le texte à vérifier est transmis, sans votre identité.</li>
 </ul>
@@ -156,7 +160,8 @@ depuis l'adresse email de votre compte. Nous supprimons sous trente jours.</p>
   <li>Votre compte : email, mot de passe, identité.</li>
   <li>Votre profil sportif et votre présentation.</li>
   <li>Le jeton de notification de votre téléphone.</li>
-  <li>Vos demandes de séance encore en attente, qui sont annulées.</li>
+  <li>Vos demandes de séance à venir, qui sont annulées.</li>
+  <li>Les liens vers vos vidéos et les avis que vous avez reçus.</li>
 </ul>
 
 <h2>Ce qui reste, sous forme anonyme</h2>
@@ -171,12 +176,154 @@ depuis l'adresse email de votre compte. Nous supprimons sous trente jours.</p>
 retirés.</p>
 
 <div class="encadre">
-  <p><strong>Une séance payée et à venir bloque la suppression.</strong>
-  Annulez-la d'abord depuis l'application : vous serez remboursé, puis vous
-  pourrez supprimer votre compte.</p>
+  <p><strong>Vos séances payées et à venir sont remboursées</strong>, puis
+  annulées, avant l'effacement. Si une banque traite encore un paiement, il faut
+  attendre qu'il soit terminé.</p>
 </div>
 """,
 )
+
+
+CONFIDENTIALITE_ES = _page(
+    "Política de privacidad",
+    f"""
+<h1>Política de privacidad</h1>
+<p class="date">FightConnect · última actualización: diciembre de 2026</p>
+
+<p>FightConnect pone en contacto a personas que buscan un compañero de sparring.
+Esta página explica qué datos conservamos, por qué y cómo puedes borrarlos.</p>
+
+<h2>Qué conservamos</h2>
+<ul>
+  <li><strong>Tu cuenta</strong>: correo electrónico, contraseña (cifrada, nunca
+      legible para nosotros), nombre y apellidos.</li>
+  <li><strong>Tu perfil deportivo</strong>: disciplina, nivel, categoría de peso,
+      altura, número de combates, años de práctica, ciudad, país, precio por
+      asalto, presentación y enlaces a tus vídeos (YouTube, TikTok,
+      Instagram).</li>
+  <li><strong>Tus solicitudes de sesión</strong>: fecha, número de asaltos,
+      importe y estado.</li>
+  <li><strong>Tus mensajes</strong> con los demás miembros.</li>
+  <li><strong>Tus opiniones</strong> después de una sesión.</li>
+  <li><strong>El identificador de notificaciones</strong> de tu teléfono y el
+      número de inicios de sesión fallidos, para proteger tu contraseña.</li>
+</ul>
+
+<h2>Qué no conservamos</h2>
+<div class="encadre">
+  <p><strong>Nunca</strong> vemos tus datos bancarios. Los pagos pasan
+  íntegramente por Stripe, que recoge y conserva esos datos. Solo recibimos un
+  identificador de la operación y su estado: pagada, reembolsada o fallida.</p>
+</div>
+<p>No seguimos tu ubicación. No usamos publicidad ni rastreadores publicitarios
+y no vendemos ningún dato a nadie.</p>
+
+<h2>Por qué los conservamos</h2>
+<p>Para que el servicio funcione: mostrarte en la búsqueda, permitir que un
+compañero te contacte, guardar el historial de tus sesiones y descontar la
+comisión de la plataforma. Nada más.</p>
+
+<h2>Moderación</h2>
+<p>Los mensajes y las opiniones pasan por un filtro automático que detecta los
+insultos y los intentos de sacar la operación de la plataforma. Un mensaje
+marcado no se entrega. Puedes denunciar un contenido o bloquear a una persona
+desde la aplicación en cualquier momento.</p>
+
+<h2>Quién más tiene acceso</h2>
+<ul>
+  <li><strong>Stripe</strong>: pagos y cobros.</li>
+  <li><strong>MongoDB Atlas</strong>: alojamiento de la base de datos.</li>
+  <li><strong>Railway</strong>: alojamiento del servidor.</li>
+  <li><strong>Expo</strong>: envío de las notificaciones a tu teléfono.</li>
+  <li><strong>OpenAI</strong>: moderación de los textos, cuando está activada.
+      Solo se transmite el texto que se revisa, sin tu identidad.</li>
+</ul>
+
+<h2>Eliminar tu cuenta</h2>
+<p>Desde la aplicación: <em>Perfil → Eliminar mi cuenta</em>. Es inmediato y
+definitivo. Tu cuenta, tu correo y tu perfil desaparecen.</p>
+<p>Lo que también pertenece a otra persona (tus mensajes en la conversación de un
+tercero, tus opiniones sobre un compañero, las sesiones pasadas) se mantiene,
+pero de forma anónima: sin nombre, sin correo y sin ningún vínculo contigo.</p>
+<p>Sin la aplicación, escribe a <a href="mailto:{CONTACT}">{CONTACT}</a>:
+consulta <a href="/suppression">la página dedicada</a>.</p>
+
+<h2>Durante cuánto tiempo</h2>
+<p>Mientras exista tu cuenta. Las sesiones pagadas se conservan el tiempo que
+exigen las obligaciones contables, de forma anónima tras la eliminación.</p>
+
+<h2>Tus derechos</h2>
+<p>Acceso, rectificación, supresión, portabilidad y oposición: escribe a
+<a href="mailto:{CONTACT}">{CONTACT}</a>. Respondemos en un plazo de treinta
+días.</p>
+
+<h2>Edad mínima</h2>
+<p>FightConnect está reservado a personas mayores de edad. Los deportes de combate
+conllevan un riesgo de lesión: al registrarse, cada miembro declara tener 18 años
+o más y acepta un descargo de responsabilidad.</p>
+""",
+    langue="es",
+)
+
+
+SUPPRESSION_ES = _page(
+    "Eliminar mi cuenta",
+    f"""
+<h1>Eliminar mi cuenta</h1>
+<p class="date">FightConnect</p>
+
+<h2>Desde la aplicación: inmediato</h2>
+<p>Abre la aplicación, entra en <strong>Perfil</strong>, baja hasta
+<strong>Eliminar mi cuenta</strong> y confirma con tu contraseña. La eliminación
+es inmediata y definitiva.</p>
+
+<h2>Sin la aplicación</h2>
+<p>Si la has desinstalado, escribe a
+<a href="mailto:{CONTACT}?subject=Eliminar%20mi%20cuenta%20FightConnect">{CONTACT}</a>
+desde el correo de tu cuenta. La eliminamos en un plazo de treinta días.</p>
+
+<h2>Qué se borra</h2>
+<ul>
+  <li>Tu cuenta: correo, contraseña e identidad.</li>
+  <li>Tu perfil deportivo y tu presentación.</li>
+  <li>El identificador de notificaciones de tu teléfono.</li>
+  <li>Tus solicitudes de sesión pendientes, que se cancelan.</li>
+  <li>Los enlaces a tus vídeos y las opiniones que has recibido.</li>
+</ul>
+
+<h2>Qué se mantiene, de forma anónima</h2>
+<ul>
+  <li>Tus mensajes en la conversación de la otra persona, que también es
+      suya.</li>
+  <li>Tus opiniones sobre un compañero.</li>
+  <li>Las sesiones ya pasadas, en el historial de la otra parte.</li>
+</ul>
+<p>En los tres casos se retiran tu nombre, tu correo y cualquier vínculo
+contigo.</p>
+
+<div class="encadre">
+  <p><strong>Tus sesiones pagadas y pendientes se reembolsan</strong> y después se
+  cancelan, antes del borrado. Si un banco aún está procesando un pago, hay que
+  esperar a que termine.</p>
+</div>
+""",
+    langue="es",
+)
+
+
+def page_publique(nom: str, langue: str, email: str) -> str:
+    """Page dans la langue du navigateur ; le français sert de repli."""
+    pages = {
+        "confidentialite": {"fr": CONFIDENTIALITE_FR, "es": CONFIDENTIALITE_ES},
+        "suppression": {"fr": SUPPRESSION_FR, "es": SUPPRESSION_ES},
+    }[nom]
+    return avec_contact(pages.get(langue, pages["fr"]), email)
+
+
+def avec_contact(page: str, email: str) -> str:
+    """Remplace l'adresse par défaut par celle de `CONTACT_EMAIL`, si elle existe."""
+    email = email.strip()
+    return page.replace(CONTACT, escape(email)) if email else page
 
 
 _A_COMPLETER = "<em>(pendiente: variable {} sin definir)</em>"

@@ -88,6 +88,26 @@ function horsInterface(source: string): string {
   return source.replace(/throw new Error\([\s\S]*?\);/g, '');
 }
 
+/**
+ * Un mot seul échappe aux deux filtres : `label="Payer"`, `>Effacer<` et
+ * `>/round<` sont restés français dans une application traduite. Ici, on ne
+ * cherche plus à reconnaître la langue : dans ces attributs, tout mot est suspect.
+ */
+function motsEnDur(chemin: string): string[] {
+  const visible = partieVisible(readFileSync(chemin, 'utf8'));
+  const attributs = /\b(?:label|title|placeholder|hint|message|accessibilityLabel)=(["'])([^"']*\p{L}{3,}[^"']*)\1/gu;
+  const balises = />\s*([^<>{}=;]*\p{L}{3,}[^<>{}=;]*?)\s*<\/Text>/gu;
+  // `{n} combats</Text>` et `{estNouveau ? 'Nouveau' : …}` : même oubli, autre forme.
+  const suffixes = /\}\s+(\p{L}{3,}[^<>{}=;]*?)\s*<\/Text>/gu;
+  const ternaires = /\{[^{}]*[?:]\s*'(\p{Lu}\p{Ll}{3,})'/gu;
+  return [
+    ...[...visible.matchAll(suffixes)].map((m) => m[1] as string),
+    ...[...visible.matchAll(ternaires)].map((m) => m[1] as string),
+    ...[...visible.matchAll(attributs)].map((m) => m[2] as string),
+    ...[...visible.matchAll(balises)].map((m) => m[1] as string),
+  ].filter((texte) => !['Connect', 'https://…'].includes(texte));
+}
+
 describe('aucune phrase française écrite en dur', () => {
   const tous = DOSSIERS.flatMap((d) => fichiers(join(RACINE, d)));
 
@@ -98,5 +118,6 @@ describe('aucune phrase française écrite en dur', () => {
   it.each(tous)('%s', (chemin) => {
     const restes = phrasesEnDur(chemin);
     expect(restes).toEqual([]);
+    expect(motsEnDur(chemin)).toEqual([]);
   });
 });

@@ -1,4 +1,5 @@
 import { en } from '@/i18n/en';
+import { es } from '@/i18n/es';
 import { fr, type Cle } from '@/i18n/fr';
 
 /**
@@ -10,15 +11,19 @@ import { fr, type Cle } from '@/i18n/fr';
  * cycle. Ce fichier-ci ne dépend de rien, donc tout le monde peut s'en servir.
  */
 
-export type Langue = 'fr' | 'en';
+export type Langue = 'fr' | 'es' | 'en';
 
-export const LANGUES: readonly Langue[] = ['fr', 'en'];
+export const LANGUES: readonly Langue[] = ['fr', 'es', 'en'];
 export const LANGUE_PAR_DEFAUT: Langue = 'fr';
 
-const CATALOGUES: Record<Langue, Record<string, string>> = { fr, en };
+const CATALOGUES: Record<Langue, Record<string, string>> = { fr, es, en };
 
 /** Nom de chaque langue dans sa propre langue : c'est ainsi qu'on la reconnaît. */
-export const NOMS_DE_LANGUE: Record<Langue, string> = { fr: 'Français', en: 'English' };
+export const NOMS_DE_LANGUE: Record<Langue, string> = {
+  fr: 'Français',
+  es: 'Español',
+  en: 'English',
+};
 
 /**
  * Langue de l'appareil, ramenée à celles que l'application connaît.

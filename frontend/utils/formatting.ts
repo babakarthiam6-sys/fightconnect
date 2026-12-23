@@ -75,7 +75,7 @@ export function formatDateTime(value: string | null | undefined): string {
   const date = toDate(value);
   if (!date) return tGlobal('general.dateAConfirmer');
   // Le mot de liaison fait partie de la langue, pas du format.
-  const liaison = localeCourante.startsWith('fr') ? 'à' : 'at';
+  const liaison = { fr: 'à', es: 'a las' }[localeCourante.slice(0, 2)] ?? 'at';
   return format(date, `EEE d MMM yyyy '${liaison}' HH:mm`, { locale: locuteurDates });
 }
 
@@ -96,7 +96,12 @@ export function formatTime(value: string | null | undefined): string {
 export function formatRelative(value: string | null | undefined): string {
   const date = toDate(value);
   if (!date) return '—';
-  return formatDistanceToNow(date, { addSuffix: true, locale: fr });
+  return formatDistanceToNow(date, { addSuffix: true, locale: locuteurDates });
+}
+
+/** « 0 an » en français, mais « 0 años » et « 0 years » : la règle suit la langue. */
+export function estSingulier(n: number): boolean {
+  return localeCourante.startsWith('fr') ? n < 2 : n === 1;
 }
 
 /** 90 -> « 1 h 30 ». */

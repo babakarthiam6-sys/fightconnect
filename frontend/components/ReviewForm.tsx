@@ -60,11 +60,11 @@ export function ReviewForm({ bookingId, onSubmitted, onError }: Props) {
       {errors.rating ? <Text style={styles.error}>{errors.rating}</Text> : null}
 
       <Input
-        label="Commentaire"
+        label={t('avis.commentaire')}
         value={comment}
         onChangeText={setComment}
         error={errors.comment}
-        hint={`${comment.length}/${CONFIG.maxReviewLength} — les avis sont analysés automatiquement.`}
+        hint={t('avis.indice', { n: comment.length, max: CONFIG.maxReviewLength })}
         placeholder={t('avis.question')}
         multiline
         maxLength={CONFIG.maxReviewLength}

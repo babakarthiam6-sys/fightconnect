@@ -199,7 +199,7 @@ export default function SearchScreen() {
             </Pressable>
             <Text style={styles.modalTitle}>{t('recherche.filtres')}</Text>
             <Pressable accessibilityRole="button" onPress={reset} hitSlop={12}>
-              <Text style={styles.clear}>Effacer</Text>
+              <Text style={styles.clear}>{t('recherche.effacerCourt')}</Text>
             </Pressable>
           </View>
 

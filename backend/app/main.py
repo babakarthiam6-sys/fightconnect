@@ -8,8 +8,8 @@ from fastapi.responses import HTMLResponse
 
 from app.config import get_settings
 from app.database import connect, disconnect, ping
-from app.legal import CONFIDENTIALITE_FR, SUPPRESSION_FR, aviso_legal
-from app.i18n import choisir_langue, definir_langue
+from app.legal import aviso_legal, avec_contact, page_publique
+from app.i18n import choisir_langue, definir_langue, langue_courante
 from app.routers import (
     admin,
     auth,
@@ -21,6 +21,7 @@ from app.routers import (
     payouts,
     revenue,
     securite,
+    videos,
 )
 from app.webapp import is_web_app_available, mount_web_app
 
@@ -78,6 +79,7 @@ def create_app() -> FastAPI:
         revenue.router,
         moderation.router,
         securite.router,
+        videos.router,
     ):
         app.include_router(router, prefix=API_PREFIX)
 
@@ -99,11 +101,14 @@ def create_app() -> FastAPI:
     # tard sans que personne ne comprenne pourquoi.
     @app.get("/confidentialite", response_class=HTMLResponse, tags=["légal"])
     async def confidentialite() -> str:
-        return CONFIDENTIALITE_FR
+        return page_publique("confidentialite", langue_courante(), get_settings().contact_email)
 
+    # `/suppression-compte` est l'adresse de la version préparée pour le Play
+    # Store : elle peut déjà être déclarée, elle doit continuer de répondre.
+    @app.get("/suppression-compte", response_class=HTMLResponse, include_in_schema=False)
     @app.get("/suppression", response_class=HTMLResponse, tags=["légal"])
     async def suppression() -> str:
-        return SUPPRESSION_FR
+        return page_publique("suppression", langue_courante(), get_settings().contact_email)
 
     # Exigée en Espagne par la LSSI (art. 10) : qui répond du service. Rendue
     # une fois au démarrage, depuis l'environnement.
@@ -113,7 +118,7 @@ def create_app() -> FastAPI:
 
     @app.get("/aviso-legal", response_class=HTMLResponse, tags=["légal"])
     async def aviso_legal_page() -> str:
-        return page_aviso_legal
+        return avec_contact(page_aviso_legal, get_settings().contact_email)
 
     @app.get("/health", tags=["système"])
     async def health() -> dict[str, object]:

@@ -106,7 +106,7 @@ export function BookingCard({
 
           {canPay ? (
             <Button
-              label="Payer"
+              label={t('demandes.payer')}
               onPress={() => onPay?.(booking)}
               disabled={busy}
               fullWidth={false}
@@ -116,7 +116,7 @@ export function BookingCard({
 
           {isLive && !canRespond ? (
             <Button
-              label="Annuler"
+              label={t('demandes.annuler')}
               variant="ghost"
               onPress={() => onCancel?.(booking)}
               disabled={busy}

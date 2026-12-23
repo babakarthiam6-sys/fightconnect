@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-import { enGB as dateEn, fr as dateFr } from 'date-fns/locale';
+import type { Locale } from 'date-fns';
+import { enGB, es, fr } from 'date-fns/locale';
 
 import { setAcceptLanguage } from '@/services/api';
 import { setLocaleAffichage } from '@/utils/formatting';
@@ -36,6 +37,13 @@ interface Contexte {
   locale: string;
 }
 
+/** Étiquette `Intl` et locale de dates de chaque langue. */
+const AFFICHAGE: Record<Langue, { locale: string; dates: Locale }> = {
+  fr: { locale: 'fr-FR', dates: fr },
+  es: { locale: 'es-ES', dates: es },
+  en: { locale: 'en-GB', dates: enGB },
+};
+
 const I18nContext = createContext<Contexte | null>(null);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
@@ -45,10 +53,10 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     // Deux couches vivent hors de React et doivent suivre : le client HTTP, qui
     // annonce la langue au serveur pour que ses erreurs reviennent traduites, et
     // le formatage des nombres et des dates, appelé aussi depuis des services.
-    const locale = langue === 'fr' ? 'fr-FR' : 'en-GB';
+    const { locale, dates } = AFFICHAGE[langue];
     definirLangueGlobale(langue);
     setAcceptLanguage(langue);
-    setLocaleAffichage(locale, langue === 'fr' ? dateFr : dateEn);
+    setLocaleAffichage(locale, dates);
   }, [langue]);
 
   useEffect(() => {
@@ -71,7 +79,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const valeur = useMemo<Contexte>(
     () => ({
       langue,
-      locale: langue === 'fr' ? 'fr-FR' : 'en-GB',
+      locale: AFFICHAGE[langue].locale,
       changerLangue,
       t: (cle, params) => traduire(langue, cle, params),
     }),

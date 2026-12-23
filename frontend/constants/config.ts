@@ -83,13 +83,13 @@ export const API_TIMEOUT_MS =
 export const IS_STRIPE_CONFIGURED = STRIPE_PUBLISHABLE_KEY.startsWith('pk_');
 
 /**
- * Racine du serveur, sans le préfixe de l'API.
- *
- * Les pages légales — confidentialité, suppression — sont servies par le même
- * serveur, un cran au-dessus. Les déduire évite une seconde adresse à tenir à
- * jour, et surtout évite qu'elle diverge le jour d'un changement de domaine.
+ * Page publique servie par l'API — confidentialité, aviso legal — à la racine de
+ * son hôte et non sous `/api/v1`. La déduire évite une seconde adresse à tenir à
+ * jour. Une base relative (export web servi par l'API) donne un chemin relatif.
  */
-export const ORIGINE_API = API_BASE_URL.replace(/\/api\/v\d+\/?$/, '');
+export function publicPageUrl(apiBaseUrl: string, path: string): string {
+  return `${apiBaseUrl.replace(/\/api\/v\d+\/?$/, '')}${path}`;
+}
 
 export const CONFIG = {
   pageSize: 20,
@@ -103,6 +103,15 @@ export const CONFIG = {
    * des surprises.
    */
   commissionRate: 0.15,
+  /**
+   * Plafond de la galerie vidéo, repris de `MAX_VIDEOS` côté serveur.
+   *
+   * Dupliqué parce que l'écran doit savoir masquer la case « Ajouter » avant
+   * d'envoyer quoi que ce soit : proposer un formulaire pour le voir refusé est
+   * une promesse non tenue. Le serveur reste seul juge — si les deux valeurs
+   * divergent, l'ajout est refusé proprement, pas accepté à tort.
+   */
+  maxVideos: 6,
   /** Durée de validité du cache hors ligne. */
   cacheTtlMs: 1000 * 60 * 30,
   /** Nombre de tentatives supplémentaires sur erreur réseau ou 5xx. */

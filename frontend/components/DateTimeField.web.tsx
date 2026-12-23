@@ -60,7 +60,7 @@ export function DateTimeField({
           borderRadius: RADIUS.md,
           backgroundColor: COLORS.surface,
           color: COLORS.text,
-          fontFamily: 'inherit',
+          fontFamily: 'system-ui, sans-serif',
           fontSize: TYPOGRAPHY.body.fontSize,
         },
       })}

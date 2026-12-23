@@ -120,6 +120,10 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.body,
     color: COLORS.text,
     flex: 1,
+    // Le cadre orange signale déjà le champ actif ; le navigateur en ajoutait
+    // un second, blanc, par-dessus.
+    outlineStyle: 'solid',
+    outlineWidth: 0,
     paddingVertical: SPACING.md,
   },
   inputMultiline: { paddingVertical: 0, textAlignVertical: 'top' },

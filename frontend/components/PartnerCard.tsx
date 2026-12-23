@@ -7,6 +7,7 @@ import Badge from '@/components/Badge';
 import { COLORS, RADIUS, SHADOW, SPACING, TYPOGRAPHY } from '@/constants/theme';
 import { useT } from '@/i18n';
 import {
+  estSingulier,
   formatLevel,
   formatPrice,
   formatStyle,
@@ -50,7 +51,7 @@ export function PartnerCard({ partner, onPress, compact = false }: Props) {
 
         <View style={styles.priceBlock}>
           <Text style={styles.price}>{formatPrice(partner.pricePerRound, partner.currency)}</Text>
-          <Text style={styles.perRound}>/round</Text>
+          <Text style={styles.perRound}>{t('reservation.parRoundCourt')}</Text>
         </View>
       </View>
 
@@ -70,16 +71,23 @@ export function PartnerCard({ partner, onPress, compact = false }: Props) {
             color={isNew ? COLORS.textMuted : COLORS.warning}
           />
           <Text style={styles.meta}>
-            {isNew ? 'Nouveau' : `${partner.averageRating?.toFixed(1)} (${partner.ratingsCount})`}
+            {isNew ? t('partenaire.nouveau') : `${partner.averageRating?.toFixed(1)} (${partner.ratingsCount})`}
           </Text>
         </View>
         <View style={styles.stat}>
           <Ionicons name="trophy-outline" size={13} color={COLORS.textMuted} />
-          <Text style={styles.meta}>{partner.fightsCount} combats</Text>
+          <Text style={styles.meta}>
+            {t(estSingulier(partner.fightsCount) ? 'partenaire.nCombat' : 'partenaire.nCombats', {
+              n: partner.fightsCount,
+            })}
+          </Text>
         </View>
         <View style={styles.stat}>
           <Ionicons name="time-outline" size={13} color={COLORS.textMuted} />
-          <Text style={styles.meta}>{partner.experienceYears} ans</Text>
+          <Text style={styles.meta}>
+            {partner.experienceYears}{' '}
+            {t(estSingulier(partner.experienceYears) ? 'profil.an' : 'profil.ans')}
+          </Text>
         </View>
       </View>
     </Pressable>

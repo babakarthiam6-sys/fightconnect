@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  Alert,
   Linking,
   Platform,
   Pressable,
@@ -16,7 +15,7 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useToast } from 'react-native-toast-notifications';
 
-import { ORIGINE_API } from '@/constants/config';
+import { API_BASE_URL, publicPageUrl } from '@/constants/config';
 import Avatar from '@/components/Avatar';
 import CarteVisibilite from '@/components/CarteVisibilite';
 import { evaluerVisibilite } from '@/utils/visibilite';
@@ -27,6 +26,8 @@ import PayoutCard from '@/components/PayoutCard';
 import ProfileField from '@/components/ProfileField';
 import RatingStars from '@/components/RatingStars';
 import StatCard from '@/components/StatCard';
+import { VideoAddSheet } from '@/components/VideoAddSheet';
+import { VideoGallery } from '@/components/VideoGallery';
 import {
   COLORS,
   RADIUS,
@@ -40,7 +41,8 @@ import { nomDuPays, optionsDevise, optionsPays } from '@/i18n/pays';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { payoutService } from '@/services/payout';
-import {
+import { videoService } from '@/services/video';
+import { estSingulier,
   formatLevel,
   formatPrice,
   formatRating,
@@ -48,7 +50,8 @@ import {
   formatUserName,
   formatWeightClass,
 } from '@/utils/formatting';
-import type { AppError, PayoutStatus } from '@/types';
+import { confirm } from '@/utils/confirm';
+import type { AppError, PayoutStatus, ProfileVideo, VideoKind } from '@/types';
 import type { ProfileInput } from '@/utils/validation';
 
 /**
@@ -78,6 +81,7 @@ export default function ProfileScreen() {
   // sans attendre un rechargement du profil.
   const visibilite = evaluerVisibilite(user);
   const { stats, isConnected, refreshStats } = useApp();
+  const [isVideoSheetOpen, setVideoSheetOpen] = useState(false);
   const toast = useToast();
 
   const [payouts, setPayouts] = useState<PayoutStatus | null>(null);
@@ -117,6 +121,40 @@ export default function ProfileScreen() {
     [toast, updateProfile],
   );
 
+  /**
+   * Ajoute une vidéo puis resynchronise le profil.
+   *
+   * La galerie n'est pas tenue localement : le serveur seul décide de l'ordre,
+   * de la plateforme reconnue et de la vignette, et un état parallèle finirait
+   * par diverger du sien.
+   */
+  const addVideo = useCallback(
+    async (input: { url: string; kind: VideoKind; caption: string }) => {
+      try {
+        await videoService.add(input);
+        await refreshUser();
+        setVideoSheetOpen(false);
+      } catch (caught) {
+        // Le serveur explique quels liens il accepte : son message vaut mieux
+        // qu'un « échec » générique.
+        toast.show((caught as AppError).message, { type: 'danger' });
+      }
+    },
+    [refreshUser, toast],
+  );
+
+  const removeVideo = useCallback(
+    async (video: ProfileVideo) => {
+      try {
+        await videoService.remove(video.id);
+        await refreshUser();
+      } catch (caught) {
+        toast.show((caught as AppError).message, { type: 'danger' });
+      }
+    },
+    [refreshUser, toast],
+  );
+
   const toggleAvailable = useCallback(
     async (available: boolean) => {
       try {
@@ -130,11 +168,15 @@ export default function ProfileScreen() {
     [toast, updateProfile],
   );
 
-  const confirmLogout = useCallback(() => {
-    Alert.alert(t('profil.deconnexion'), t('profil.deconnexionConfirme'), [
-      { text: t('general.annuler'), style: 'cancel' },
-      { text: t('profil.seDeconnecter'), style: 'destructive', onPress: () => void logout() },
-    ]);
+  const confirmLogout = useCallback(async () => {
+    const confirmed = await confirm({
+      title: t('profil.deconnexion'),
+      message: t('profil.deconnexionConfirme'),
+      confirmLabel: t('profil.seDeconnecter'),
+      cancelLabel: t('general.annuler'),
+      destructive: true,
+    });
+    if (confirmed) await logout();
   }, [t, logout]);
 
   if (!user) return <LoadingSpinner fullScreen label={t('profil.chargement')} />;
@@ -261,11 +303,19 @@ export default function ProfileScreen() {
           icon="time"
           label={t('profil.experience')}
           value={String(user.experienceYears)}
-          suffix={t(user.experienceYears > 1 ? 'profil.ans' : 'profil.an')}
+          suffix={t(estSingulier(user.experienceYears) ? 'profil.an' : 'profil.ans')}
           kind="number"
           current={user.experienceYears}
           placeholder="0"
           onSave={(value) => save({ experienceYears: (value as number) ?? 0 })}
+        />
+
+        <Text style={styles.sectionTitle}>{t('video.titre')}</Text>
+        <Text style={styles.sectionHint}>{t('video.aide')}</Text>
+        <VideoGallery
+          videos={user.videos}
+          onAdd={() => setVideoSheetOpen(true)}
+          onRemove={(video) => void removeVideo(video)}
         />
 
         <Text style={styles.sectionTitle}>{t('profil.localisation')}</Text>
@@ -275,7 +325,7 @@ export default function ProfileScreen() {
           label={t('profil.ville')}
           value={user.city}
           current={user.city}
-          placeholder="Valence"
+          placeholder={t('profil.villeExemple')}
           onSave={(value) => save({ city: (value as string) ?? '' })}
         />
         <ProfileField
@@ -356,7 +406,7 @@ export default function ProfileScreen() {
         <Button
           label={t('profil.deconnexion')}
           variant="danger"
-          onPress={confirmLogout}
+          onPress={() => void confirmLogout()}
           style={styles.logout}
           icon={<Ionicons name="log-out-outline" size={18} color={COLORS.textInverse} />}
         />
@@ -377,7 +427,7 @@ export default function ProfileScreen() {
 
         <Pressable
           accessibilityRole="button"
-          onPress={() => Linking.openURL(`${ORIGINE_API}/confidentialite`)}
+          onPress={() => Linking.openURL(publicPageUrl(API_BASE_URL, '/confidentialite'))}
           style={styles.lienDiscret}
         >
           <Text style={styles.lienDiscretTexte}>{t('profil.confidentialite')}</Text>
@@ -389,12 +439,18 @@ export default function ProfileScreen() {
         */}
         <Pressable
           accessibilityRole="button"
-          onPress={() => Linking.openURL(`${ORIGINE_API}/aviso-legal`)}
+          onPress={() => Linking.openURL(publicPageUrl(API_BASE_URL, '/aviso-legal'))}
           style={styles.lienDiscret}
         >
           <Text style={styles.lienDiscretTexte}>{t('profil.avisoLegal')}</Text>
         </Pressable>
       </ScrollView>
+
+      <VideoAddSheet
+        visible={isVideoSheetOpen}
+        onClose={() => setVideoSheetOpen(false)}
+        onSubmit={addVideo}
+      />
     </SafeAreaView>
   );
 }
@@ -429,6 +485,12 @@ const styles = StyleSheet.create({
     padding: SPACING.lg,
   },
   availabilityLabel: { ...TYPOGRAPHY.body, color: COLORS.text, flex: 1, fontSize: 15 },
+  sectionHint: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.textMuted,
+    marginBottom: SPACING.md,
+    marginTop: -SPACING.sm,
+  },
   sectionTitle: {
     ...TYPOGRAPHY.title,
     color: COLORS.text,

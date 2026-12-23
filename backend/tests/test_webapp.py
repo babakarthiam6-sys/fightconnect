@@ -114,3 +114,14 @@ def test_l_aviso_legal_signale_ce_qui_manque_et_echappe_le_reste():
     assert "&lt;script&gt;" in page
     assert "LEGAL_NIF" in page
     assert "LEGAL_DOMICILIO" in page
+
+
+@pytest.mark.parametrize("chemin", ["/confidentialite", "/suppression", "/suppression-compte", "/aviso-legal"])
+async def test_les_pages_publiques_passent_avant_l_application(client_avec_web, chemin):
+    """Le Play Store lit ces pages sans compte : le montage ne doit pas les masquer."""
+    response = await client_avec_web.get(chemin)
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/html")
+    assert response.text != "<html>application</html>"
+    assert "FightConnect" in response.text

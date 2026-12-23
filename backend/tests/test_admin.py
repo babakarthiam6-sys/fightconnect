@@ -50,7 +50,9 @@ async def test_sans_jeton_configuré_la_route_n_existe_pas(client):
     response = await client.get("/api/v1/admin/overview")
 
     assert response.status_code != 401
-    assert "application/json" not in response.headers.get("content-type", "")
+    # Sans export web compilé, rien n'attrape le chemin : c'est un 404 ordinaire.
+    if "application/json" in response.headers.get("content-type", ""):
+        assert response.status_code == 404
     assert "comptes" not in response.text
 
 

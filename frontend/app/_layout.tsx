@@ -68,6 +68,7 @@ function RootNavigator() {
       screenOptions={{
         headerStyle: { backgroundColor: COLORS.background },
         headerTintColor: COLORS.text,
+        headerShadowVisible: false,
         headerTitleStyle: { fontWeight: '700' },
         contentStyle: { backgroundColor: COLORS.background },
       }}
@@ -82,7 +83,7 @@ function RootNavigator() {
       />
       <Stack.Screen
         name="booking/pay/[id]"
-        options={{ title: 'Paiement', presentation: 'card' }}
+        options={{ title: t('paiement.titreEcran'), presentation: 'card' }}
       />
       <Stack.Screen name="payments" options={{ title: t('paiement.titre') }} />
       <Stack.Screen
@@ -90,7 +91,7 @@ function RootNavigator() {
         options={{ title: t('suppression.titre'), presentation: 'card' }}
       />
       <Stack.Screen name="chat/index" options={{ title: t('discussion.titre') }} />
-      <Stack.Screen name="chat/[id]" options={{ title: 'Conversation' }} />
+      <Stack.Screen name="chat/[id]" options={{ title: t('discussion.titreEcran') }} />
     </Stack>
   );
 }

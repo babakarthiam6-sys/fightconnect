@@ -55,7 +55,7 @@ export default function PayBookingScreen() {
     router.replace('/(tabs)/bookings?direction=sent');
   }, [t, invalidateBookings, router, toast]);
 
-  if (isLoading) return <LoadingSpinner fullScreen label="Chargement…" />;
+  if (isLoading) return <LoadingSpinner fullScreen label={t('paiement.chargement')} />;
   if (error) return <ErrorView error={error} onRetry={load} />;
   if (!booking) {
     return (

@@ -80,6 +80,7 @@ export default function ConversationScreen() {
               accessibilityLabel={t('securite.signalerCette', { nom })}
               onPress={() => setSecuriteOuverte(true)}
               hitSlop={12}
+              style={styles.signaler}
               testID="chat-report"
             >
               <Ionicons name="ellipsis-horizontal" size={20} color={COLORS.textMuted} />
@@ -128,7 +129,7 @@ export default function ConversationScreen() {
         {!isConnected ? (
           <View style={styles.bandeau}>
             <Ionicons name="cloud-offline-outline" size={14} color={COLORS.warning} />
-            <Text style={styles.bandeauTexte}>Reconnexion…</Text>
+            <Text style={styles.bandeauTexte}>{t('discussion.reconnexion')}</Text>
           </View>
         ) : null}
 
@@ -172,7 +173,7 @@ export default function ConversationScreen() {
           />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Envoyer"
+            accessibilityLabel={t('discussion.envoyer')}
             onPress={submit}
             disabled={draft.trim().length === 0}
             style={({ pressed }) => [
@@ -198,6 +199,8 @@ export default function ConversationScreen() {
 }
 
 const styles = StyleSheet.create({
+  // Sur le web, la barre de titre colle son bouton au bord de l'écran.
+  signaler: { marginRight: Platform.OS === 'web' ? SPACING.lg : 0 },
   safe: { backgroundColor: COLORS.background, flex: 1 },
   flex: { flex: 1 },
   bandeau: {

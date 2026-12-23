@@ -101,7 +101,7 @@ export default function BookingScreen() {
     }
   }, [t, invalidateBookings, partner, rounds, router, scheduledAt, toast]);
 
-  if (isLoading) return <LoadingSpinner fullScreen label="Chargement…" />;
+  if (isLoading) return <LoadingSpinner fullScreen label={t('partenaire.chargement')} />;
   if (error) return <ErrorView error={error} onRetry={load} />;
   if (!partner) return null;
 
@@ -116,7 +116,7 @@ export default function BookingScreen() {
           </View>
           <View style={styles.priceBlock}>
             <Text style={styles.price}>{formatPrice(pricePerRound, partner.currency)}</Text>
-            <Text style={styles.meta}>/round</Text>
+            <Text style={styles.meta}>{t('reservation.parRoundCourt')}</Text>
           </View>
         </View>
 
@@ -226,6 +226,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.lg,
     flexDirection: 'row',
     gap: SPACING.md,
+    marginBottom: SPACING.lg,
     padding: SPACING.lg,
   },
   identity: { flex: 1, gap: 2 },

@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60 * 24 * 30  # 30 jours
 
+    # Comptes administrateurs, par e-mail, séparés par des virgules. Le droit
+    # admin vit ici, dans la configuration du serveur, et non en base : un compte
+    # dont on prendrait le contrôle ne peut donc pas se promouvoir lui-même en
+    # écrivant dans son propre document.
+    admin_emails: str = ""
+
     # --- Stripe ---
     stripe_secret_key: str = ""
     stripe_publishable_key: str = ""
@@ -59,6 +65,12 @@ class Settings(BaseSettings):
     # Utilisée comme point de retour après l'inscription Stripe. Vide, l'adresse
     # est déduite de la requête, ce qui suffit dans la plupart des cas.
     public_base_url: str = ""
+
+    # --- Contact ---
+    # Adresse affichée sur les pages publiques (confidentialité, suppression du
+    # compte). Le Play Store exige un moyen de contact ; vide, les pages
+    # renvoient vers la messagerie de l'application.
+    contact_email: str = ""
 
     # --- Application web ---
     # Dossier contenant l'export web du mobile. Servi par cette même API quand il
@@ -97,6 +109,14 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment.lower() in {"production", "prod"}
+
+    @property
+    def admin_email_list(self) -> list[str]:
+        return [e.strip().lower() for e in self.admin_emails.split(",") if e.strip()]
+
+    def is_admin_email(self, email: str | None) -> bool:
+        """Vrai si cet e-mail figure dans la liste des administrateurs."""
+        return bool(email) and email.strip().lower() in self.admin_email_list
 
     @property
     def is_stripe_configured(self) -> bool:

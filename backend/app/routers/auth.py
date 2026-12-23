@@ -3,7 +3,8 @@
 from datetime import datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, Response, status
+from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from app.i18n import t
 from app.dependencies import CurrentUser, Database
@@ -23,6 +24,7 @@ from app.schemas import (
 from app.security import create_access_token, hash_password, verify_password
 from app.serializers import serialize_user
 from app.services import throttle
+from app.services.chat import registry
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

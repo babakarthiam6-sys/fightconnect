@@ -12,6 +12,7 @@ jest.mock('@/services/auth', () => ({
     login: jest.fn(),
     signup: jest.fn(),
     logout: jest.fn(),
+    deleteAccount: jest.fn(),
     me: jest.fn(),
   },
 }));
@@ -45,10 +46,12 @@ const USER = {
   pricePerRound: null,
   currency: 'EUR',
   available: false,
+  videos: [],
 };
 
 function Probe() {
-  const { user, isAuthenticated, isBootstrapping, error, login, logout } = useAuth();
+  const { user, isAuthenticated, isBootstrapping, error, login, logout, deleteAccount } =
+    useAuth();
 
   if (isBootstrapping) return <Text>bootstrap</Text>;
 
@@ -64,6 +67,9 @@ function Probe() {
       </Pressable>
       <Pressable testID="logout" onPress={() => void logout()}>
         <Text>logout</Text>
+      </Pressable>
+      <Pressable testID="delete" onPress={() => void deleteAccount('Sparring1').catch(() => undefined)}>
+        <Text>delete</Text>
       </Pressable>
     </>
   );
@@ -140,6 +146,33 @@ describe('AuthContext', () => {
 
     await waitFor(() => expect(screen.getByText('anonyme')).toBeTruthy());
     expect(mockedAuth.logout).toHaveBeenCalled();
+  });
+
+  it('déconnecte une fois le compte supprimé', async () => {
+    mockedAuth.restore.mockResolvedValue({ token: 'jwt', user: USER });
+    mockedAuth.deleteAccount.mockResolvedValue(undefined);
+
+    renderProbe();
+    await waitFor(() => expect(screen.getByText('connecté:Jean')).toBeTruthy());
+
+    fireEvent.press(screen.getByTestId('delete'));
+
+    await waitFor(() => expect(screen.getByText('anonyme')).toBeTruthy());
+    expect(mockedAuth.deleteAccount).toHaveBeenCalledWith('Sparring1');
+  });
+
+  it('garde la session si la suppression est refusée', async () => {
+    mockedAuth.restore.mockResolvedValue({ token: 'jwt', user: USER });
+    mockedAuth.deleteAccount.mockRejectedValue({ status: 409, message: 'Paiement en cours' });
+
+    renderProbe();
+    await waitFor(() => expect(screen.getByText('connecté:Jean')).toBeTruthy());
+
+    fireEvent.press(screen.getByTestId('delete'));
+
+    await waitFor(() => expect(mockedAuth.deleteAccount).toHaveBeenCalled());
+    expect(screen.getByText('connecté:Jean')).toBeTruthy();
+    expect(mockedAuth.logout).not.toHaveBeenCalled();
   });
 
   it('déconnecte quand l’intercepteur signale un 401', async () => {

@@ -18,11 +18,11 @@ qui n'existe plus. En cas de doute entre la carte et le code, **le code fait foi
 
 ```bash
 # Backend (depuis backend/)
-pytest                     # 170 tests ; MONGODB_TEST_URI=... REQUIRE_MONGO=1 pour les tests d'intégration
+pytest                     # 245 tests ; MONGODB_TEST_URI=... REQUIRE_MONGO=1 pour les tests d'intégration
 uvicorn app.main:app --reload
 
 # Frontend (depuis frontend/)
-npm test                   # 256 tests
+npm test                   # 283 tests
 npm run typecheck && npm run lint
 npm run build:web           # export web + thème sombre de la coquille HTML
 ```
@@ -62,9 +62,15 @@ au total payé. Une discussion permet de caler les détails ; elle est modérée
   que les deux premiers, et c'est ainsi que les messages d'erreur réseau —
   les plus vus de tous — sont restés en français pendant tout le travail de
   traduction.
-- Les textes de l'application vivent dans `frontend/i18n/fr.ts`, et `en.ts` en
-  est typé comme une copie exacte : oublier une traduction fait échouer `tsc`.
+- Les textes de l'application vivent dans `frontend/i18n/fr.ts` ; `es.ts` et
+  `en.ts` en sont typés comme des copies exactes : oublier une traduction fait échouer `tsc`.
   Une phrase écrite en dur dans un écran ne se voit pas, et ne se traduit jamais.
+- `unstable_transformImportMeta` dans `frontend/babel.config.js` n'est pas
+  décoratif : sans lui, l'application web s'ouvre sur une **page blanche** alors
+  que tous les tests passent. Après un changement de SDK, ouvrir vraiment
+  l'export dans un navigateur.
+- Supprimer son compte **rembourse d'abord** les séances payées à venir, puis
+  efface. Un paiement encore traité par la banque bloque la suppression.
 - Les listes d'identifiants — disciplines, niveaux, poids, pays, devises —
   existent des deux côtés parce que l'étape Docker ne copie que `backend/` dans
   l'image finale : un fichier commun à la racine n'y serait pas.

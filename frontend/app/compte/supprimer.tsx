@@ -59,9 +59,8 @@ export default function SupprimerLeCompteScreen() {
 
         <Text style={styles.restant}>{t('suppression.restant')}</Text>
 
-        <Text style={styles.label}>{t('suppression.confirmer')}</Text>
         <Input
-          label={t('connexion.motDePasse')}
+          label={t('suppression.confirmer')}
           value={password}
           onChangeText={setPassword}
           secure
@@ -102,15 +101,8 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.caption,
     color: COLORS.textMuted,
     lineHeight: 18,
+    marginBottom: SPACING.lg,
     marginTop: SPACING.lg,
-  },
-  label: {
-    ...TYPOGRAPHY.caption,
-    color: COLORS.textMuted,
-    letterSpacing: 0.5,
-    marginBottom: SPACING.sm,
-    marginTop: SPACING.xl,
-    textTransform: 'uppercase',
   },
   bouton: { marginTop: SPACING.lg },
 });
