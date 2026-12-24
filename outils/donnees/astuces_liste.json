@@ -1,0 +1,243 @@
+{
+ "maj": "23/12/2026",
+ "source": "agent Sonnet, 2 sources ou officiel ; à relire avant chaque clip",
+ "astuces": [
+  {
+   "id": "vision_nurigo",
+   "titre": "LA VISION NOCTURNE GRATUITE CACHÉE EN DMZ",
+   "etapes": [
+    "Lance la mission du centre commercial NuriGO",
+    "Reste dehors, cherche le camp de soldats",
+    "Fouille la tente",
+    "Équipe-les"
+   ],
+   "limite": "version faible",
+   "sources": [
+    "https://codmunity.gg/fr/dmz/missions/shopping-hacks",
+    "https://xboxplay.games/modern-warfare-4-dmz/how-to-get-night-vision-goggles-in-modern-warfare-4-dmz-76885"
+   ],
+   "statut": "clip 23/12 22h30"
+  },
+  {
+   "id": "bunkers",
+   "titre": "6 BUNKERS À PILLER : PASSE PAR DERRIÈRE",
+   "etapes": [
+    "Va à l'ouest de Hajin",
+    "Ignore la porte verrouillée devant",
+    "Entre par derrière : c'est ouvert"
+   ],
+   "fait": "Six bunkers de silo à l'ouest de Hajin se pillent sans clé : porte de devant verrouillée, entrée arrière ouverte. Casier d'armes et caches.",
+   "limite": "butin au hasard ; salle de contrôle = charge de brèche ; ne pas afficher de case de grille",
+   "sources": [
+    "https://www.gamingdeputy.com/france/mw4-dmz-silos-emplacements-ouvrir/",
+    "https://codcentral.net/blog/mw4-dmz-loot-strategies/",
+    "https://gamingpromax.com/mw4-dmz-all-silo-bunker-locations/"
+   ],
+   "solidite": "2 sources"
+  },
+  {
+   "id": "inhalateur",
+   "titre": "INVISIBLE AUX TOURS RADAR PENDANT 2 MIN",
+   "etapes": [
+    "Fabrique l'inhalateur sédatif (niveau 3)",
+    "Utilise-le près des tours",
+    "Traverse pendant 2 minutes"
+   ],
+   "fait": "L'inhalateur sédatif cache des drones et tours UAV ; durée 60 -> 120 s en novembre.",
+   "limite": "l'UAV avancé te voit quand même",
+   "sources": [
+    "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+    "https://www.gamerfuzion.com/modern-warfare-4-november-7-patch-notes-dmz-thermal-padding-uav-towers-x01-bounty-steam-crash/"
+   ],
+   "solidite": "officiel (extraits)"
+  },
+  {
+   "id": "lieutenant",
+   "titre": "BOSS ABATTU ? SA CLÉ OUVRE SON BUTIN",
+   "etapes": [
+    "Tue un lieutenant",
+    "Fouille son corps : la clé",
+    "Ouvre sa salle de butin"
+   ],
+   "fait": "Un lieutenant peut lâcher la clé de sa salle verrouillée ; son arme s'y trouve souvent.",
+   "limite": "ni clé ni arme garanties ; son étui à plaques révèle ta position",
+   "sources": [
+    "https://www.callofduty.com/ca/fr/blog/2026/10/call-of-duty-modern-warfare-4-dmz-how-to-play-forward-operating-base-guide",
+    "https://dmztracker.com/tactics/"
+   ],
+   "solidite": "officiel"
+  },
+  {
+   "id": "armurerie",
+   "titre": "LA CLÉ DE L'ARMURERIE EST CHEZ LES FLICS",
+   "etapes": [
+    "Entre dans un commissariat",
+    "Cherche la clé sur les bureaux",
+    "Ouvre l'armurerie"
+   ],
+   "limite": "la place de la clé change, elle peut être déjà prise",
+   "sources": [
+    "https://codcentral.net/blog/mw4-dmz-keys/",
+    "https://dmztracker.com/tactics/",
+    "https://allthings.how/mw4-dmz-where-to-use-the-police-station-armory-key/"
+   ],
+   "solidite": "2 sources",
+   "statut": "clip 24/12 22h30"
+  },
+  {
+   "id": "case_securisee",
+   "titre": "TU MEURS ? CET OBJET-LÀ, TU LE GARDES",
+   "etapes": [
+    "Fabrique le sac à dos moyen",
+    "Mets l'objet en case sécurisée",
+    "Même mort, il reste"
+   ],
+   "fait": "Les cases sécurisées protègent leur contenu si tu ne t'exfiltres pas.",
+   "limite": "le reste du sac est perdu ; pas les armes",
+   "sources": [
+    "https://www.callofduty.com/ca/fr/blog/2026/10/call-of-duty-modern-warfare-4-dmz-how-to-play-forward-operating-base-guide",
+    "https://www.itechguides.com/how-to-keep-loot-when-killed-in-mw4-dmz/"
+   ],
+   "solidite": "officiel"
+  },
+  {
+   "id": "bonus_mort",
+   "titre": "MÊME MORT, TU PEUX TOUCHER DU CASH",
+   "etapes": [
+    "Joue Opération dynamique ou libre",
+    "Ramasse les objets chers d'abord",
+    "Même mort, tu es payé"
+   ],
+   "fait": "Scavenger Bonus (10/11) : argent DMZ si l'exfiltration échoue, selon la valeur du butin et le temps passé.",
+   "limite": "pas en mission principale ; montant non publié",
+   "sources": [
+    "https://www.callofduty.com/patchnotes/2026/11/call-of-duty-modern-warfare-4-season-1-patch-notes",
+    "https://www.gamerfuzion.com/modern-warfare-4-dmz-november-10-update-uavs-disabled-x01-scavenger-bonus-mini-tracker/"
+   ],
+   "solidite": "officiel"
+  },
+  {
+   "id": "coffres",
+   "titre": "LES COFFRES VERTS DES BASES ENNEMIES",
+   "etapes": [
+    "Prends un véhicule",
+    "Va dans les complexes militaires",
+    "Ouvre le coffre, repars vite"
+   ],
+   "limite": "4 ou 6 complexes selon la source ; très défendus",
+   "sources": [
+    "https://codcentral.net/blog/mw4-dmz-loot-strategies/",
+    "https://dmztracker.gg/guides/best-loot-locations/"
+   ],
+   "solidite": "2 sources"
+  },
+  {
+   "id": "garrot",
+   "titre": "À TERRE SANS KIT ? LE GARROT TE RELÈVE",
+   "etapes": [
+    "À terre, utilise le garrot",
+    "Tu te relèves blessé",
+    "Répare avec un kit de soins"
+   ],
+   "limite": "santé max réduite tant que tu n'as pas réparé",
+   "sources": [
+    "https://www.callofduty.com/fr/blog/2026/06/call-of-duty-modern-warfare-4-dmz-deep-dive",
+    "https://codmunity.gg/dmz/guide"
+   ],
+   "solidite": "officiel",
+   "statut": "clip 24/12 19h30"
+  },
+  {
+   "id": "tour_uav",
+   "titre": "UNE TOUR RADIO TE MONTRE LES ENNEMIS",
+   "etapes": [
+    "Trouve une tour UAV",
+    "Active-la, c'est gratuit",
+    "Losange plein = vrai joueur"
+   ],
+   "limite": "code des losanges = 1 source ; certains joueurs cachés",
+   "sources": [
+    "https://xboxplay.games/mw4-dmz/where-to-find-all-radio-tower-in-mw4-dmz-76921",
+    "https://codmunity.gg/dmz/guide"
+   ],
+   "solidite": "2 sources"
+  },
+  {
+   "id": "recette",
+   "titre": "UNE RECETTE TROUVÉE = 5 000 $ EN PLUS",
+   "etapes": [
+    "Ramasse recettes et manuels d'arme",
+    "Mets-les en case sécurisée",
+    "Exfiltre-toi et encaisse"
+   ],
+   "fait": "Une recette extraite se débloque à l'imprimante 3D et rapporte 5 000 $ DMZ.",
+   "limite": "rares ; il faut les ramener",
+   "sources": [
+    "https://www.callofduty.com/ca/fr/blog/2026/10/call-of-duty-modern-warfare-4-dmz-how-to-play-forward-operating-base-guide",
+    "https://www.gamingdeputy.com/france/mw4-dmz-imprimante-3d-debloquer-recettes/"
+   ],
+   "solidite": "officiel"
+  },
+  {
+   "id": "masque",
+   "titre": "MASQUE À GAZ : FONCE CHEZ LES POMPIERS",
+   "etapes": [
+    "Cherche une caserne sur la carte",
+    "Fouille les casiers industriels",
+    "Équipe le masque avant la radiation"
+   ],
+   "limite": "butin non garanti",
+   "sources": [
+    "https://dmztracker.gg/guides/best-loot-locations/",
+    "https://allthings.how/how-to-complete-radiation-station-in-call-of-duty-modern-warfare-4-dmz/"
+   ],
+   "solidite": "2 sources"
+  },
+  {
+   "id": "jauge",
+   "titre": "SACHE QUAND L'IA VA TE REPÉRER",
+   "etapes": [
+    "Écoute le signal sonore",
+    "Regarde : blanc, jaune, orange",
+    "Couche-toi ou mets-toi à couvert"
+   ],
+   "limite": "que l'IA, pas les vrais joueurs",
+   "sources": [
+    "https://www.callofduty.com/fr/blog/2026/06/call-of-duty-modern-warfare-4-dmz-deep-dive",
+    "https://gamerfuzion.com/modern-warfare-4-dmz-solo-play-stealth-meter-tourniquet-star-system/"
+   ],
+   "solidite": "officiel",
+   "statut": "clip 24/12 18h00"
+  },
+  {
+   "id": "noyau_k9",
+   "titre": "PORTE DU LABO : PRENDS LE NOYAU VITE",
+   "etapes": [
+    "Abats un chien robot",
+    "Prends vite le noyau batterie",
+    "Répète 4 fois, ouvre"
+   ],
+   "limite": "après l'explosion le noyau est détruit",
+   "sources": [
+    "https://codcentral.net/blog/mw4-dmz-operation-shopping-hacks/",
+    "https://dmzmap.com/missions/operation-shopping-hacks"
+   ],
+   "solidite": "2 sources"
+  },
+  {
+   "id": "casino",
+   "titre": "LES SACS DE CASH DU CASINO",
+   "etapes": [
+    "Perce le coffre du casino",
+    "Charge les 12 sacs au camion",
+    "Emmène-les jusqu'à l'hélico"
+   ],
+   "limite": "montant contesté (18 000 $ ou 500 $) : NE PAS afficher de montant",
+   "sources": [
+    "https://allthings.how/mw4-dmz-operation-silent-ledger-story-mission-walkthrough-vault-and-plates/",
+    "https://codmunity.gg/dmz/missions/silent-ledger"
+   ],
+   "solidite": "2 sources"
+  }
+ ]
+}

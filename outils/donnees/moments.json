@@ -1,0 +1,548 @@
+[
+ {
+  "source": "histoire",
+  "debut": 31.0,
+  "fin": 66.95,
+  "titre": "Ép.1-5 histoire",
+  "date": "13-17/12"
+ },
+ {
+  "source": "histoire",
+  "debut": 66.74,
+  "fin": 138.0,
+  "titre": "Ép.2-5 histoire",
+  "date": "14-17/12"
+ },
+ {
+  "source": "esk",
+  "debut": 0.55,
+  "fin": 13.0,
+  "titre": "Une balle. Un mort.",
+  "date": "18/12"
+ },
+ {
+  "source": "eskvfx",
+  "debut": 0.17,
+  "fin": 14.05,
+  "titre": "Il saute et il tire",
+  "date": "18/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 30.91,
+  "fin": 74.15,
+  "titre": "Ép.6 Qui est la cible",
+  "date": "18/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 80.07,
+  "fin": 100.7,
+  "titre": "Tenir la ligne (x2)",
+  "date": "18/12+19/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 109.2,
+  "fin": 109.6,
+  "titre": "Tenir la ligne",
+  "date": "18/12"
+ },
+ {
+  "source": "ricochet",
+  "debut": 11.21,
+  "fin": 55.45,
+  "titre": "Ép.7 Activision frappe",
+  "date": "19/12"
+ },
+ {
+  "source": "coree",
+  "debut": 9.8,
+  "fin": 23.0,
+  "titre": "LA CORÉE DU NORD DANS MW4 ?",
+  "date": "03/12"
+ },
+ {
+  "source": "saison1",
+  "debut": 23.8,
+  "fin": 39.37,
+  "titre": "SAISON 1 FEU",
+  "date": ""
+ },
+ {
+  "source": "culling",
+  "debut": 0.0,
+  "fin": 47.59,
+  "titre": "EP8 WALLHACK",
+  "date": ""
+ },
+ {
+  "source": "dmz",
+  "debut": 296.0,
+  "fin": 321.0,
+  "titre": "DMZ EDIT EXFILTRATION",
+  "date": ""
+ },
+ {
+  "source": "saison1",
+  "debut": 100.0,
+  "fin": 111.9,
+  "titre": "21/12 18h QUI TOMBE EN PREMIER",
+  "date": ""
+ },
+ {
+  "source": "saison1",
+  "debut": 52.3,
+  "fin": 66.3,
+  "titre": "21/12 19h30 FENETRE",
+  "date": ""
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 87.1,
+  "fin": 119.75,
+  "titre": "21/12 21h Ep9 QUI CHASSE QUI",
+  "date": ""
+ },
+ {
+  "source": "saison1",
+  "debut": 117.6,
+  "fin": 133.2,
+  "titre": "21/12 22h30 EDIT JUGGERNAUT (son)",
+  "date": ""
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 119.8,
+  "fin": 134.3,
+  "titre": "21/12 18h EDIT NUIT (remplace S1 100-112 déjà posté le 13/12)",
+  "date": ""
+ },
+ {
+  "source": "histoire",
+  "debut": 16.92,
+  "fin": 31.0,
+  "titre": "",
+  "date": ""
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 33.4,
+  "fin": 58.25,
+  "titre": "",
+  "date": ""
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 60.18,
+  "fin": 85.75,
+  "titre": "",
+  "date": ""
+ },
+ {
+  "source": "culling",
+  "debut": 47.6,
+  "fin": 71.23,
+  "titre": "",
+  "date": ""
+ },
+ {
+  "source": "dmz",
+  "debut": 9.0,
+  "fin": 48.0,
+  "titre": "23/12 18h ILS CACHENT QUOI",
+  "date": "23/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 68.0,
+  "fin": 96.15,
+  "titre": "23/12 19h30 TU L'AIDES",
+  "date": "23/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 110.2,
+  "fin": 140.5,
+  "titre": "23/12 21h Ep11 TU AVANCES OU TU FUIS",
+  "date": "23/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 56.8,
+  "fin": 59.13,
+  "titre": "Astuce vision nocturne",
+  "date": "23/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 62.36,
+  "fin": 72.17,
+  "titre": "Astuce vision nocturne",
+  "date": "23/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 102.05,
+  "fin": 105.15,
+  "titre": "Astuce vision nocturne",
+  "date": "23/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 208.82,
+  "fin": 211.55,
+  "titre": "Astuce vision nocturne",
+  "date": "23/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 222.95,
+  "fin": 225.35,
+  "titre": "Astuce vision nocturne",
+  "date": "23/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 310.267,
+  "fin": 310.617,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 304.884,
+  "fin": 306.2,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 35.62,
+  "fin": 36.95,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 112.85,
+  "fin": 114.6,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 73.56,
+  "fin": 74.76,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 309.42,
+  "fin": 309.85,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 309.85,
+  "fin": 310.25,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 86.34,
+  "fin": 87.6,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 124.75,
+  "fin": 127.15,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 85.38,
+  "fin": 86.32,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 37.24,
+  "fin": 38.9,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 75.68,
+  "fin": 77.46,
+  "titre": "24/12 18h POURQUOI IL TE CHASSE EN DMZ ?",
+  "date": "24/12"
+ },
+ {
+  "source": "saison1",
+  "debut": 132.47,
+  "fin": 134.1,
+  "titre": "24/12 19h30 À TERRE EN DMZ, SANS KIT ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 93.55,
+  "fin": 94.74,
+  "titre": "24/12 19h30 À TERRE EN DMZ, SANS KIT ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 207.55,
+  "fin": 209.85,
+  "titre": "24/12 19h30 À TERRE EN DMZ, SANS KIT ?",
+  "date": "24/12"
+ },
+ {
+  "source": "saison1",
+  "debut": 102.15,
+  "fin": 103.5,
+  "titre": "24/12 19h30 À TERRE EN DMZ, SANS KIT ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 310.634,
+  "fin": 311.1,
+  "titre": "24/12 19h30 À TERRE EN DMZ, SANS KIT ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 264.75,
+  "fin": 266.55,
+  "titre": "24/12 19h30 À TERRE EN DMZ, SANS KIT ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 189.45,
+  "fin": 192.05,
+  "titre": "24/12 19h30 À TERRE EN DMZ, SANS KIT ?",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 109.31,
+  "fin": 110.86,
+  "titre": "24/12 19h30 À TERRE EN DMZ, SANS KIT ?",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 315.98,
+  "fin": 317.4,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 222.52,
+  "fin": 223.55,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 257.5,
+  "fin": 259.6,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 279.3,
+  "fin": 281.5,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 267.75,
+  "fin": 269.4,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "worldbuilder",
+  "debut": 91.54,
+  "fin": 93.16,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "saison1",
+  "debut": 70.86,
+  "fin": 72.2,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "saison1",
+  "debut": 84.44,
+  "fin": 86.3,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 259.75,
+  "fin": 261.25,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "dmz",
+  "debut": 316.42,
+  "fin": 317.4,
+  "titre": "24/12 22h30 TU VOIS CE MOT EN DMZ ? (armurerie)",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 119.5,
+  "fin": 119.767,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 119.767,
+  "fin": 120.733,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 120.733,
+  "fin": 121.833,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "histoire",
+  "debut": 24.27,
+  "fin": 25.8,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "histoire",
+  "debut": 134.85,
+  "fin": 136.0,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "histoire",
+  "debut": 136.01,
+  "fin": 138.3,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "histoire",
+  "debut": 138.31,
+  "fin": 140.4,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 57.1,
+  "fin": 57.6,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 57.6,
+  "fin": 58.533,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 58.533,
+  "fin": 59.533,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 59.533,
+  "fin": 60.267,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 72.433,
+  "fin": 73.133,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 73.133,
+  "fin": 73.6,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 73.6,
+  "fin": 74.233,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 75.267,
+  "fin": 78.067,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 78.067,
+  "fin": 78.6,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 122.05,
+  "fin": 123.533,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 123.533,
+  "fin": 124.267,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ },
+ {
+  "source": "tgs",
+  "debut": 124.267,
+  "fin": 125.767,
+  "titre": "24/12 21h GHOST VA TUER PRICE ?",
+  "date": "24/12"
+ }
+]

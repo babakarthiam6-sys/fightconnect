@@ -26,3 +26,12 @@ description: Faire un clip vertical 1080x1920 prêt à poster depuis une source 
 - voir.py « rouge vif » : souvent du feu ou un texte rouge. Toujours extraire 3-4 images du passage et regarder. Saison 1 50,3-51,8 s = VRAI sang (jamais l'utiliser).
 - titre_anime.sh et envoyer_github.sh acceptent maintenant les chemins relatifs (bug corrigé).
 - Buffer : upload_asset refusé (droits) → create_post marche avec assets [{video:{url}}] direct.
+
+## FORMAT ASTUCE / HISTOIRE (24/12, à utiliser pour tous les clips MW4)
+- `python3 /root/outils/monteur.py clip.json [--brouillon] [--planche]` : un clip = un fichier JSON (plans, sons, textes). Modèles prêts : `/root/outils/clips/modele_{bruit,tourniquet,armurerie}.py` et `modele_ghost_price.json` (copier, changer les temps, lancer `python3 ecrire.py` puis monteur). `--son VIDEO.mp4` = refaire seulement le son.
+- "format":"doc" : bande du haut (2 lignes courtes, 1re blanche, 2e jaune), image nette dessous. 1re image = la plus forte + QUESTION ; 1 étape = 1 plan de 1,5 à 2 s ; vraies voix du jeu sous-titrées en jaune (mot pour mot) ; UNE musique officielle continue sans voix ; dernière image = question. 15 à 22 s. Rien après.
+- Trouver les images : `/root/outils/clips/pl.py SOURCE sortie.jpg COLONNES LARGEUR t1 t2 …` ; changements de plan : `coupes.py source,début,fin` ; musique sans voix : `lits.py` ; mots exacts : `mots.py clé,début,fin` ; voix sous la musique : `/root/venv_son/bin/python /root/outils/isoler_voix.py SOURCE A B sortie.wav` (écoute seulement).
+- VÉRIFIER le fait à la source (guide officiel callofduty.com, dmztracker, allthings.how) avant d'écrire. Pas de nombre discuté, pas de « garanti ».
+- Contrôle : `controle.py X.mp4 --source SRC --type explication --ass X.ass --langue en --plans "t1,t2" --sons "t1,t2" --legende "$(cat legende.txt)"` (des TEMPS, pas des phrases). Un ❌ « voix coupée » sur de la batterie = isoler la voix pour vérifier, puis `--excuse`.
+- Noter chaque passage utilisé dans `/root/travail/moments.json` et l'astuce dans `/root/travail/astuces/liste.json` (champ statut).
+- Interdits : Warzone, sang, vidéos de créateurs, Mads Mikkelsen (tgs 126-147), musique ou IA ajoutée, « abonne-toi ».
