@@ -34,6 +34,10 @@ def oeuf(n,ta):
     a_=np.linspace(0,np.pi,40);l_=np.linspace(0,2*np.pi,56,endpoint=False);A_,L_=np.meshgrid(a_,l_,indexing='ij');z=np.cos(A_);r_=np.sin(A_)*(1-.20*z)*(1+.02*np.sin(L_*3+z*4));P_=np.stack([r_*np.cos(L_)*.5*.74,r_*np.sin(L_)*.5*.74,z*.5],-1).reshape(-1,3)*ta;i_=np.arange(39)[:,None];j_=np.arange(56)[None];p_=i_*56+j_;q_=i_*56+(j_+1)%56
     me=bpy.data.meshes.new(n);me.from_pydata(P_.tolist(),[],np.stack([p_,p_+56,q_+56,q_],-1).reshape(-1,4).tolist());me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));me.materials.append(MAT['oeuf']);o=bpy.data.objects.new(n,me);COL.objects.link(o);return o
 OEUF=oeuf('oeuf',.27);o_=oeuf('oeuf2',.22);o_.location=(-.15,.10,float(hsol(-.15,.10))+.07);o_.rotation_euler=(.5,-.6,.4);o_=oeuf('oeuf3',.20);o_.location=(.17,.06,float(hsol(.17,.06))+.05);o_.rotation_euler=(-.3,.7,1.)
+# ---------- devant le nid : le sol continue vers nous (plan où il s'en va) ----------
+nappe(-4,4,-7.5,-3.38,420,300,msol);rg_=np.random.default_rng(21)
+for x,y,ta in[(-1.05,-2.55,.55),(1.25,-2.35,.60),(-1.35,-1.95,.75),(1.55,-3.0,.7),(-1.6,-3.1,.7)]:pose_('fern_02',x,y,ta,rg_.uniform(0,6),0,dz=-.02)
+for k_ in range(22):x,y=rg_.uniform(-1.5,1.5),rg_.uniform(-3.9,-1.8);pose_('bark_debris_01',x,y,rg_.uniform(.08,.22),rg_.uniform(0,6),k_,dz=-.006)
 # ---------- brume : couleur selon la distance, plus dense au sol, plus claire autour de la lune ----------
 BR=bpy.data.node_groups.new('brume','ShaderNodeTree');BR.interface.new_socket('S',in_out='INPUT',socket_type='NodeSocketShader');q=BR.interface.new_socket('k',in_out='INPUT',socket_type='NodeSocketFloat');q.default_value=1.;BR.interface.new_socket('S',in_out='OUTPUT',socket_type='NodeSocketShader')
 gi=nd(BR,'Group') if 0 else BR.nodes.new('NodeGroupInput');go=BR.nodes.new('NodeGroupOutput');cam_=nd(BR,'CameraData');geo=nd(BR,'NewGeometry');xyz=nd(BR,'SeparateXYZ');lk(BR,geo.outputs['Position'],xyz.inputs[0])

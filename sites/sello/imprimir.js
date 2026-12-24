@@ -56,11 +56,11 @@ function insignia(c,x,y,r,fondo,tinta){
   c.save();circulo(c,x,y,r);c.fillStyle=E.logo?"#ffffff":fondo;c.fill();
   if(E.logo){c.clip();var g=E.logo,k=Math.max(2*r/g.width,2*r/g.height);if(Math.max(g.width/g.height,g.height/g.width)>1.25)k=Math.min(1.5*r/g.width,1.5*r/g.height);c.drawImage(g,x-g.width*k/2,y-g.height*k/2,g.width*k,g.height*k)}
   else icono(c,T[E.tipo][1],x,y,r*1.16,tinta);c.restore()}
-function rejilla(n){return n<=6?[n,1]:[n/2,2]}
+function rejilla(n){return n<=6?[n,1]:[Math.ceil(n/2),2]}
 function sellos(c,y0,y1,tinta,fondo,oro,enOro){
   var g=rejilla(E.n),W=MW-11,d=Math.min(g[1]>1?12.6:13.2,(W-(g[0]-1)*2)/g[0],(y1-y0-(g[1]-1)*2.2)/g[1]);
   var gx=g[0]>1?Math.min(6,(W-g[0]*d)/(g[0]-1)):0,gy=g[1]>1?Math.min(3,y1-y0-g[1]*d):0,w=g[0]*d+(g[0]-1)*gx,h=g[1]*d+(g[1]-1)*gy,x0=(MW-w)/2,yy=y0+(y1-y0-h)/2;
-  for(var i=0;i<E.n;i++){var x=x0+(i%g[0])*(d+gx)+d/2,y=yy+Math.floor(i/g[0])*(d+gy)+d/2,fin=i===E.n-1;
+  for(var i=0;i<E.n;i++){var fila=Math.floor(i/g[0]),q=Math.min(g[0],E.n-fila*g[0]),x=x0+(i%g[0]+(g[0]-q)/2)*(d+gx)+d/2,y=yy+fila*(d+gy)+d/2,fin=i===E.n-1;
     circulo(c,x,y,d/2-.2);c.fillStyle=fin?oro:fondo;c.fill();c.lineWidth=.35;c.strokeStyle=fin?oro:tinta;c.stroke();
     if(fin)icono(c,"regalo",x,y,d*.56,enOro,1.9);else icono(c,T[E.tipo][1],x,y,d*.46,mezcla(tinta,"#ffffff",.7),1.5)}}
 function txt(){var t=T[E.tipo];return{nombre:E.nombre.trim()||"Tu "+t[0].toLowerCase().replace("uñas y estética","centro de estética").replace("mascotas","tienda de mascotas"),regalo:(E.regalo.trim()||t[3])}}
@@ -155,7 +155,7 @@ function accion(id,hacer,nombre,ruta){$(id).addEventListener("click",function(){
     if(navigator.canShare&&navigator.canShare({files:[ultimo]}))$("compartir").hidden=false}).catch(function(){$("aviso").className="estado err";$("aviso").textContent="No se ha podido crear el PDF en este navegador. Prueba con Safari o Chrome actualizado."}).then(function(){b.disabled=false;b.textContent=t})})}
 var ultimo=null;
 Object.keys(T).forEach(function(k){boton($("tipos"),k,'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+I[T[k][1]].map(function(p){return'<path d="'+p+'"/>'}).join("")+"</svg>"+T[k][0])});
-[5,6,8,10,12].forEach(function(n){boton($("ns"),n,String(n)).setAttribute("aria-label",n+" sellos")});
+[5,6,7,8,10,12].forEach(function(n){boton($("ns"),n,String(n)).setAttribute("aria-label",n+" sellos")});
 COL.forEach(function(c){var b=boton($("colores"),c,"");b.style.background=c;b.setAttribute("aria-label","Color "+c)});
 (function(){var l=document.createElement("label");l.title="Otro color";l.innerHTML='<input id="color" type="color" aria-label="Elegir otro color">';$("colores").appendChild(l)})();
 grupo("tipos",elegir);grupo("ns",function(v){E.n=+v;tocado.n=1});grupo("estilos",function(v){E.estilo=v});grupo("caras",function(v){E.caras=+v});grupo("colores",function(v){E.color=v;tocado.color=1});
