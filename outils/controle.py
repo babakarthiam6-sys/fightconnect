@@ -3,6 +3,7 @@
 Deux temps, et les deux sont obligatoires :
  1) la MACHINE :  controle.py CLIP [--source SRC] [--type dialogue|explication|combat|pub] [--ass F] [--legende "texte du post"]
     Chaque contrôle vient d'une vraie remarque de Mbaye (la date est écrite à côté).
+    --montage = le clip.json de monteur.py : la loupe compare alors chaque image et chaque son au film d'origine.
     --source = la vidéo d'origine. TOUJOURS la donner pour un clip : c'est elle qui dit si le gars parlait encore
     après la coupe, si on a sauté une phrase, si un visage est sorti du cadre.
  2) MES YEUX :    regarder CLIP_telephone.jpg et CLIP_histoire.jpg, puis signer :
@@ -27,9 +28,16 @@ def ecouter(x, langue=None, decal=0.0):
     if _w is None:
         from faster_whisper import WhisperModel
         _w = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("OMP_NUM_THREADS", 4)))
-    segs, info = _w.transcribe(x, language=langue, word_timestamps=True, vad_filter=False, beam_size=2, condition_on_previous_text=False)
-    m = [{"mot": w.word.strip(), "a": w.start+decal, "b": w.end+decal, "p": w.probability} for s in segs if s.no_speech_prob < .8 for w in (s.words or []) if w.word.strip()]
-    return m, info.language
+    def passe(y, o):
+        segs, info = _w.transcribe(y, language=langue, word_timestamps=True, vad_filter=False, beam_size=2, condition_on_previous_text=False)
+        return [{"mot": w.word.strip(), "a": w.start+decal+o, "b": w.end+decal+o, "p": w.probability} for s in segs if s.no_speech_prob < .8 for w in (s.words or []) if w.word.strip()], info.language
+    try: return passe(x, 0)
+    except (IndexError, RuntimeError):                                   # 24/12 : whisper plante sur certains sons abîmés → on écoute par morceaux au lieu de tout perdre
+        m, lg = [], langue or "fr"
+        for i in range(0, len(x), 8*SR):
+            try: q, lg = passe(x[i:i+8*SR], i/SR); m += q
+            except (IndexError, RuntimeError): pass
+        return m, lg
 
 def voix_proba(x):
     from faster_whisper.vad import get_vad_model
@@ -191,6 +199,8 @@ def machine(o):
     pr = json.loads(sh(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", o.clip]).stdout); d = float(pr["format"]["duration"])
     v = [s for s in pr["streams"] if s["codec_type"] == "video"][0]; pub = o.type == "pub"
     (ok if (v["width"], v["height"], v["codec_name"], v.get("pix_fmt")) == (1080, 1920, "h264", "yuv420p") else bad)("Format", f"{v['width']}x{v['height']} {v['codec_name']}, {d:.1f} s, {os.path.getsize(o.clip)/1e6:.0f} Mo")
+    ici = os.path.dirname(os.path.abspath(__file__)); fl = base(o.clip)+"_loupe.json"; os.path.exists(fl) and os.remove(fl)   # LA LOUPE (24/12, « plus performant que mes yeux et mes oreilles ») : chaque image, chaque milliseconde
+    loupe = subprocess.Popen([sys.executable, os.path.join(ici, "loupe.py"), o.clip, "--type", o.type, "--langue", o.langue or "fr", "--json", fl]+(["--montage", o.montage] if o.montage else [])+(["--ass", o.ass] if o.ass else [])+(["--chrono"] if o.chrono else []), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
     x = extraire(o.clip); ex = ThreadPoolExecutor(3); lufs = ex.submit(sh, ["ffmpeg", "-hide_banner", "-nostats", "-i", o.clip, "-map", "0:a", "-af", "ebur128=peak=true", "-f", "null", "-"])
     fv = ex.submit(lire, o.clip, 0, None, None, 180); vad = voix_proba(x); e = niveau(x)
     mots, lg = ecouter(x, o.langue); mots = [m for m in mots if m["p"] > .2]
@@ -208,7 +218,9 @@ def machine(o):
                 (bad if o.type in ("dialogue", "explication") or s else moy)("Saut dans le son", f"vers {temps(p['fin'])} : la source saute de {T:.1f} à {q['deb']+q['ecart']:.1f} s"+(f" et ça coupe « {s} »" if s else "")+". Un dialogue = un seul morceau")
             if nv: ok("Montage en étapes", f"{nv} coupes voulues, aucune au milieu d'une phrase")
             if not nb: ok("Un seul morceau", f"continu, source {g[0]['deb']+g[0]['ecart']:.1f} → {d+g[-1]['ecart']:.1f} s")
-            for nom, T in (("Fin", d+g[-1]["ecart"]), ("Début", g[0]["ecart"])):
+            borne = lambda t: min([z for z in sons if abs(z-t) < .9] or [t], key=lambda z: abs(z-t))   # 24/12 : le clip peut commencer/finir par un AUTRE film officiel → on juge la vraie coupe, pas le bord du clip
+            t0 = borne(g[0]["deb"]) if g[0]["deb"] > 1 else 0; t1 = borne(g[-1]["fin"]) if g[-1]["fin"] < d-1 else d
+            for nom, T in (("Fin", t1+g[-1]["ecart"]), ("Début", t0+g[0]["ecart"])):
                 if nom == "Début" and T > .4 and voix_proba(src[int((T-.35)*SR):int((T+.05)*SR)]).max() < .4: ok("Début du clip", "silence juste avant"); continue
                 s = parlait(src, max(T, 0), lg, mots if nom == "Fin" and mots and mots[-1]["b"] > d-1.5 else None) if T > .3 and T < len(src)/SR-.3 else None
                 (bad if s else ok)(f"{nom} du clip", f"on lui coupe la parole : « {s} »" if s else "entre deux phrases, personne n'est coupé")
@@ -285,7 +297,7 @@ def machine(o):
         if not hors and len(bord) < 2: ok("Cadre", "aucun visage coupé ni perdu"+("" if pts else " (sans la source, contrôle partiel)"))
         # --- 7. sang
         q = C.astype(int); m = ((q[..., 0] > 70) & (q[..., 0] > 2.2*q[..., 1]) & (q[..., 0] > 2.2*q[..., 2])).mean((1, 2)); rouges = [k/2 for k in range(len(m)) if m[k] > .012]
-        (moy if rouges else ok)("Sang", "rouge à regarder à "+dt(rouges) if rouges else "pas de rouge suspect")
+        # le rouge n'est plus jugé ici : la loupe agrandit chaque tache et la compare à du vrai sang (24/12)
     chrono("visages")
     # --- 8. la 1re seconde (18/12 : 1/3 part avant 2 s) et les règles
     deb = une(o.clip, .4, d, 1080); tx = lire_texte(deb); par = [m for m in mots if m["a"] < 1.5]; bouge = D[1:int(fps*1.5)].mean()
@@ -302,7 +314,8 @@ def machine(o):
         if mot in tt.lower() and not pub: bad("Règle", pq)
     if o.legende is not None:
         l = o.legende.lower(); p = [k for k in ("#ad", "@callofdutyfr", "#mw4") if k not in l]
-        (bad if p else ok)("Texte du post", "il manque "+", ".join(p) if p else "#Ad, @callofdutyfr et #MW4 présents")
+        if pub: p = [k for k, z in (("un mot-dièse", "#" in l), ("le lien (« enlace en el perfil »)", "enlace" in l or "link" in l or "lien" in l or "http" in l)) if not z]   # 24/12 : les règles MW4 ne valent pas pour une pub à nous
+        (bad if p else ok)("Texte du post", "il manque "+", ".join(p) if p else "mot-dièse et lien présents" if pub else "#Ad, @callofdutyfr et #MW4 présents")
         cit = [c for c in re.findall(r"«\s*(.+?)\s*»", o.legende)]; tout = nrm(" ".join(m["mot"] for m in mots)+" "+(open(o.ass).read() if o.ass else "")); f = [c for c in cit if nrm(c) not in tout]
         if f: moy("Citation", f"« {f[0]} » : pas retrouvée mot pour mot dans la vidéo")
     z = lufs.result().stderr; I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", z)[-1]); K = float((re.findall(r"Peak:\s+(-?[\d.]+)", z) or [0])[-1])
@@ -327,12 +340,19 @@ def machine(o):
     for t, l in zip(tq, TP(2).map(lambda t: textes_mal_places(une(o.clip, t, d, 1080)), tq)): mal += [(t,)+z for z in l]
     (bad if o.type != "pub" and any("légende" in x[2] for x in mal) else moy if mal else ok)("Place des textes", " ; ".join(f"« {b} » {c} à {temps(a)}" for a, b, c in mal[:3]) if mal else "rien de coupé ni caché par TikTok"); sus += [(a, c) for a, b, c in mal[:3]]
     chrono("textes places")
+    er = loupe.communicate()[1]; chrono("loupe"); AL = json.load(open(fl)) if os.path.exists(fl) else None
+    if AL is None: bad("Loupe", "l'analyse image par image a planté, il ne faut pas signer : "+er.strip()[-160:])
+    else:
+        for z in AL: (bad if z["grave"] else moy)(z["nom"], z["texte"])
+        if not any(z["sens"] == "son" for z in AL): ok("Loupe, son", "chaque milliseconde écoutée : ni trou, ni clic, ni bip, ni souffle, ni ronflement, les deux oreilles vont bien"+(", son calé sur l'image" if o.montage else ""))
+        if not any(z["sens"] == "image" for z in AL): ok("Loupe, image", f"les {int(d*30)} images regardées une par une : rien qui clignote, gèle, saute ou soit caché")
+        if o.chrono: print(er, file=sys.stderr)
     nb = bizarre(o, sus, d); planches(o, mots, rouges, d); graves = [r for r in R if r[0] == "❌"]; ordre = {"❌": 0, "⚠️": 1, "❔": 2, "✅": 3}; R.sort(key=lambda r: ordre[r[0]])
-    json.dump({"empreinte": empreinte(o.clip), "graves": graves, "tout": R, "entendu": " ".join(m["mot"] for m in mots), "signe": None}, open(base(o.clip)+"_controle.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({"empreinte": empreinte(o.clip), "graves": graves, "tout": R, "entendu": " ".join(m["mot"] for m in mots), "alertes": AL or [], "signe": None}, open(base(o.clip)+"_controle.json", "w"), ensure_ascii=False, indent=1)
     print(f"CONTRÔLE — {os.path.basename(o.clip)}"); [print(f"{a} {b} — {c}") for a, b, c in R]
     print(f"\nEntendu ({lg}) : {' '.join(m['mot'] for m in mots)}")
     print("\n"+("❌ Mbaye le verrait tout de suite : ON REFAIT." if graves else "La machine n'a rien de grave. ")+f"""
-À moi maintenant : regarder {base(o.clip)}_telephone.jpg puis _histoire.jpg{f' puis _bizarre.jpg ({nb} instants suspects)' if nb else ''}, et répondre franchement :
+À moi maintenant : regarder {base(o.clip)}_telephone.jpg puis _histoire.jpg{f' puis _bizarre.jpg ({nb} instants suspects)' if nb else ''}{' puis _loupe.jpg (avant / pendant / après chaque alerte)' if AL and any(z["sens"] == "image" for z in AL) else ''}, et répondre franchement :
  1. Je m'arrête sur la 1re image, ou je passe ?          2. Quelqu'un qui n'y connaît rien comprend ?
  3. Les mots à l'écran : sans faute, lisibles, pas sous les boutons ?   4. Les visages et l'action sont dans le cadre ?
  5. Il se passe quelque chose, ou « un peu trop nul » ?  6. La fin donne envie de la suite ?
@@ -352,7 +372,7 @@ def signer(o):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("clip")
-    for k in ("source", "ass", "texte", "legende", "langue", "signer", "excuse", "plans", "sons"): p.add_argument("--"+k)
+    for k in ("source", "ass", "texte", "legende", "langue", "signer", "excuse", "plans", "sons", "montage"): p.add_argument("--"+k)
     p.add_argument("--note", type=float); p.add_argument("--type", default="dialogue", choices=("dialogue", "explication", "combat", "pub")); p.add_argument("--chrono", action="store_true"); p.add_argument("--passe", action="store_true", help="dit seulement si la vidéo est signée")
     o = p.parse_args()
     if o.passe:

@@ -1,0 +1,148 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f4efe6;font-family:Inter,sans-serif;color:#15130f}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#fbf8f2 0%,#f4efe6 50%,#e9e1d3 100%)}
+#grain{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+#wipe{position:absolute;inset:0;background:#17402f;transform:translateY(100%)}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1400px;opacity:0}
+.h{position:absolute;left:90px;right:90px;top:250px;font-family:Fraunces,serif;font-weight:800;font-size:104px;line-height:1.02;letter-spacing:-2px;text-wrap:balance}
+.h small{display:block;font-family:Inter;font-weight:700;font-size:40px;letter-spacing:0;color:#3d372f;margin-top:22px}
+.chip{position:absolute;left:90px;top:150px;font:800 24px Inter;letter-spacing:4px;padding:12px 20px;border-radius:40px;background:rgba(21,19,15,.1);color:#2c2822}
+.card{position:absolute;width:640px;height:380px;border-radius:30px;background:#c9a06a;box-shadow:0 40px 80px rgba(60,40,10,.28),inset 0 0 0 3px rgba(0,0,0,.08);overflow:hidden;padding:34px 40px}
+.card:before{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card .t{position:relative;font:800 38px Fraunces,serif;color:#3b2611}
+.card .s{position:relative;font:700 22px Inter;color:#5a3d1e;letter-spacing:2px;margin-top:6px}
+.card .g{position:relative;display:grid;grid-template-columns:repeat(5,86px);gap:22px 26px;margin-top:34px}
+.card .c{width:86px;height:86px;border-radius:50%;border:4px dashed rgba(59,38,17,.55);position:relative}
+.card .c i{position:absolute;inset:6px;border-radius:50%;background:#8b2a1c;opacity:0;box-shadow:inset 0 0 0 5px #6f1f13}
+.card .c i:after{content:"R";position:absolute;inset:0;display:grid;place-items:center;font:800 34px Fraunces;color:#f4d9b8}
+.phone{position:absolute;width:520px;height:1060px;border-radius:84px;background:#111;padding:18px;box-shadow:0 60px 120px rgba(0,0,0,.35),inset 0 0 0 3px #333}
+.phone .scr{width:100%;height:100%;border-radius:68px;overflow:hidden;background:#f2f2f2;position:relative}
+.phone img{position:absolute;left:0;top:0;width:100%;opacity:0}
+.ck{position:absolute;left:630px;width:420px;font:800 40px Inter;line-height:1.1;display:flex;gap:18px;align-items:flex-start;opacity:0}
+.ck b{flex:none;width:64px;height:64px;border-radius:50%;background:#17402f;color:#e2a930;display:grid;place-items:center;font-size:38px}
+#sub{position:absolute;left:70px;right:70px;top:1460px;text-align:center;font:800 56px/1.2 Inter;text-wrap:balance}
+#sub span{color:#15130f}#sub span.on{color:#15130f}#sub span.k{color:#17402f;box-shadow:inset 0 -10px 0 rgba(226,169,48,.4)}
+#sub.inv span{color:#fff}#sub.inv span.on{color:#fff}#sub.inv span.k{color:#e2a930;box-shadow:none}
+#brand{position:absolute;left:0;right:0;top:1790px;text-align:center;font:800 26px Inter;letter-spacing:6px;color:rgba(21,19,15,.5)}
+.qr{position:absolute;width:460px;height:640px;left:310px;top:470px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.7));box-shadow:0 50px 90px rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.9);padding:40px;text-align:center}
+.qr img{width:380px;height:380px;display:block}
+.qr p{font:800 36px Fraunces;margin-top:24px;color:#17402f}
+.qr em{display:block;font:700 22px Inter;font-style:normal;color:#6b6357;letter-spacing:3px;margin-top:8px}
+.counter{position:absolute;left:0;right:0;top:1040px;height:360px;background:linear-gradient(#a8784a,#8a5f36);box-shadow:inset 0 10px 0 rgba(255,255,255,.12)}
+.drum{position:absolute;left:240px;top:470px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,#cfe7f2 0%,#8fc3dc 60%,#5e9dbd 100%);box-shadow:0 0 0 34px #d9dde0,0 0 0 40px #b7bcc0,0 40px 90px rgba(0,0,0,.25);overflow:hidden}
+.fx{position:absolute;inset:0;pointer-events:none}
+
+.ly{position:absolute;inset:0;overflow:hidden}
+#G{background:radial-gradient(ellipse at 50% 38%,#1f5440 0%,#17402f 55%,#12352a 100%)}
+.sc{height:1920px;will-change:transform,opacity}
+.sub{position:absolute;left:70px;right:70px;top:1430px;text-align:center;font:800 56px/1.2 Inter;text-wrap:balance;opacity:0}
+.sub span{display:inline-block;color:#15130f}.sub span.k{color:#17402f}
+.sub span.k:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:10px;background:rgba(226,169,48,.5);z-index:-1;transform-origin:left;transform:scaleX(var(--u,1))}
+.sub span{position:relative;z-index:0}
+#G .sub span{color:#fff}#G .sub span.k{color:#f0b93e}#G .sub span.k:after{display:none}
+.br{position:absolute;left:0;right:0;top:1790px;text-align:center;font:800 26px Inter;letter-spacing:6px}
+.raf{position:absolute;opacity:0;transform-origin:50% 100%}
+.phone{height:992px;top:258px}.phone img{opacity:0}
+.tp{display:inline-block;margin:10px;padding:18px 30px;border-radius:50px;background:#fff;color:#17402f;font:800 40px Inter;opacity:0}
+.ring{position:absolute;width:76px;height:76px;margin:-38px;border-radius:50%;border:6px solid #f0b93e;opacity:0}
+.cm{position:absolute;width:70px;height:70px;border:8px solid #e2a930}
+</style></head><body>
+<div id="B" class="ly"><div id="bg"></div><div id="grain"></div><div class="br" style="color:rgba(21,19,15,.55)">SELLO FIDELIDAD</div></div>
+<div id="G" class="ly"><div class="br" style="color:rgba(255,255,255,.6)">SELLO FIDELIDAD</div></div>
+<script>
+const LN=[[["Este", 0.0, 0.26], ["kebab", 0.28, 0.6], ["regalaba", 0.6, 1.12], ["un", 1.1, 1.36], ["döner", 1.31, 1.7], ["por", 1.64, 1.92], ["cada", 1.87, 2.2], ["diez", 2.19, 2.6], ["compras,", 2.49, 3.16]], [["pero", 3.55, 3.56], ["casi", 3.66, 3.78], ["nadie", 3.93, 4.24], ["conseguía", 4.28, 4.74], ["el", 4.8, 4.86], ["premio.", 4.92, 5.24]], [["Rafa", 6.15, 6.06], ["seguía", 6.56, 6.48], ["usando", 6.95, 6.78], ["tarjetas", 7.29, 7.32], ["de", 7.76, 7.42], ["cartón.", 7.85, 7.82]], [["Un", 8.69, 8.52], ["cliente", 8.9, 8.94], ["metió", 9.31, 9.2], ["la", 9.57, 9.32], ["suya", 9.68, 9.6], ["en", 9.94, 9.66], ["la", 10.04, 9.74], ["lavadora,", 10.11, 10.14], ["junto", 10.73, 10.72], ["con", 11.08, 10.98], ["el", 11.31, 11.1], ["pantalón.", 11.42, 11.6]], [["Otro", 12.38, 13.46], ["se", 13.07, 13.64], ["la", 13.44, 13.72], ["dejó", 13.51, 13.98], ["olvidada", 13.76, 14.28], ["en", 14.09, 14.4], ["casa.", 14.19, 14.66]], [["Y", 14.92, 15.32], ["otro", 15.05, 15.56], ["apareció", 15.33, 16.14], ["con", 15.87, 16.32], ["cuatro", 16.07, 16.72], ["tarjetas,", 16.5, 17.48], ["y", 17.45, 17.88], ["ninguna", 17.55, 18.24], ["estaba", 17.94, 18.6], ["completa.", 18.28, 19.1]], [["Así", 19.87, 21.32], ["que", 20.73, 21.52], ["Rafa", 21.12, 21.86], ["decidió", 21.48, 22.4], ["cambiar", 21.96, 22.62], ["las", 22.26, 22.88], ["reglas.", 22.47, 23.22]], [["Un", 23.33, 23.88], ["código", 23.5, 24.16], ["QR", 23.83, 24.62], ["en", 24.3, 24.88], ["el", 24.5, 24.96], ["mostrador.", 24.6, 25.4]], [["El", 25.62, 25.9], ["cliente", 25.72, 26.26], ["lo", 26.06, 26.36], ["escanea", 26.17, 26.86], ["y", 26.65, 27.08], ["lleva", 26.92, 27.28], ["su", 27.12, 27.42], ["tarjeta", 27.29, 27.82], ["de", 27.68, 27.9], ["fidelidad", 27.78, 28.34], ["directamente", 28.24, 28.88], ["en", 28.8, 29.2], ["el", 29.14, 29.28], ["móvil,", 29.23, 29.6]], [["sin", 29.92, 29.96], ["tarjetas", 30.07, 30.4], ["de", 30.5, 30.5], ["cartón,", 30.6, 30.94]], [["sin", 31.28, 31.4], ["olvidos,", 31.48, 31.8]], [["sin", 32.21, 32.32], ["complicaciones.", 32.37, 32.98]], [["Y", 33.53, 33.72], ["después", 33.66, 34.02], ["de", 33.94, 34.22], ["diez", 34.17, 34.46], ["compras,", 34.39, 34.96], ["un", 35.47, 35.72], ["kebab", 35.63, 36.02], ["gratis.", 35.93, 36.56]], [["¿Tú", 36.93, 37.24], ["también", 37.07, 37.5], ["tienes", 37.31, 37.78], ["un", 37.59, 37.92], ["negocio?", 37.72, 38.32]], [["Una", 38.5, 38.88], ["barbería,", 38.67, 39.4], ["una", 39.42, 39.76], ["peluquería,", 39.57, 40.34], ["una", 40.41, 40.7], ["cafetería", 40.52, 41.28], ["o", 41.08, 41.48], ["una", 41.29, 41.64], ["tienda", 41.48, 41.86], ["de", 41.72, 41.98], ["cosmética.", 41.83, 42.44]], [["Sello", 42.77, 43.18], ["Fidelidad", 43.08, 43.68], ["funciona", 43.57, 43.96], ["para", 43.98, 44.34], ["todo", 44.28, 44.64], ["tipo", 44.62, 44.88], ["de", 44.88, 45.04], ["comercios.", 45.03, 45.48]], [["Prueba", 45.94, 46.16], ["gratis", 46.17, 46.52], ["tu", 46.5, 46.62], ["propia", 46.65, 46.86], ["tarjeta", 46.95, 47.32], ["digital,", 47.4, 47.68], ["personalizada", 47.94, 48.44], ["con", 48.56, 48.64], ["el", 48.75, 48.76], ["nombre", 48.9, 48.98], ["de", 49.14, 49.14], ["tu", 49.27, 49.22], ["negocio.", 49.38, 49.64]], [["Sello", 50.24, 50.46], ["Fidelidad,", 50.6, 51.18], ["para", 51.55, 51.56], ["que", 51.64, 51.7], ["tus", 51.78, 51.86], ["clientes", 51.96, 52.4], ["vuelvan.", 52.47, 52.88]]];
+const WP=[[0.0, 0], [3.15, 3.24], [3.551, 3.43], [5.346, 5.276], [6.15, 5.7], [8.346, 7.96], [8.692, 8.29], [11.963, 12.03], [12.383, 12.54], [14.579, 14.8], [14.916, 15.15], [19.393, 19.756], [19.869, 20.22], [22.972, 23.412], [23.327, 23.75], [25.187, 25.522], [25.617, 25.8], [29.579, 29.575], [29.916, 29.8], [31.187, 31.034], [31.28, 31.2], [32.075, 31.971], [32.215, 32.14], [33.224, 33.12], [33.533, 33.6], [36.486, 36.638], [36.935, 37.13], [38.206, 38.438], [38.505, 38.74], [42.439, 42.559], [42.766, 42.87], [45.645, 45.612], [45.944, 45.92], [49.869, 49.659], [50.243, 50.1], [53.075, 52.798]];
+// temps de la voix -> temps des scènes
+const warp=t=>{for(let i=1;i<WP.length;i++)if(t<WP[i][0]){const [a,b]=WP[i-1],[c,d]=WP[i];return b+(d-b)*(t-a)/(c-a)}const z=WP[WP.length-1];return z[1]+t-z[0]};
+const TOTAL=54.8,BEAT=warp(LN[3][9][1]),GRATIS=warp(LN[12][5][1]);
+const $=i=>document.getElementById(i);
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},back=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const bump=(t,a,d)=>t<a?0:Math.sin(Math.PI*cl((t-a)/d));
+const KEY=/^(döner|nadie|cartón|lavadora|olvidada|cuatro|ninguna|reglas|QR|móvil|complicaciones|gratis|negocio|barbería|peluquería|cafetería|cosmética|Sello|Fidelidad|vuelvan|olvidos|comercios|diez)$/i;
+function card(id,n,x,y,s){return `<div class="card" id="${id}" style="left:${x-320}px;top:${y-190}px"><div class="t">KEBAB RAFA</div><div class="s">10 COMPRAS = 1 DÖNER GRATIS</div><div class="g">${Array.from({length:10},(_,i)=>`<div class="c"><i style="opacity:${i<n?1:0}"></i></div>`).join('')}</div></div>`}
+const FI='<div class="chip">HISTORIA INVENTADA</div>',DE='<div class="chip">DEMOSTRACIÓN</div>';
+const imgs=a=>a.map(n=>`<img src="${n}.png">`).join('');
+// scène : [début, fin, couche, html]. Une scène verte recouvre la couche beige par un volet : jamais deux scènes mélangées.
+const V1=[19.72,23.32],V2=[36.72,45.5],V3=[49.72,99];
+const SCN={
+a0:[-1,3.2,'B',card('c0',0,730,740)],
+a1:[3.2,5.45,'B','<div class="h">Casi nadie<small>conseguía el premio.</small></div>'+card('c1',3,730,760)],
+a2:[5.45,8.02,'B','<div class="h">Cartón.</div>'+card('c2a',2,740,700)+card('c2b',4,720,730)+card('c2',3,730,780)],
+a3:[8.02,12.3,'B','<div class="h">A la lavadora.</div><div class="drum" id="drum" style="left:490px;top:480px;width:480px;height:480px"><div id="dc" style="position:absolute;left:125px;top:165px;width:230px;height:140px;border-radius:14px;background:#c9a06a;box-shadow:0 8px 20px rgba(0,0,0,.2);padding:16px;font:800 20px Fraunces;color:#3b2611">KEBAB RAFA</div><div id="bub" class="fx"></div></div>'],
+a4:[12.3,14.9,'B','<div class="h">Olvidada<small>en casa.</small></div><svg id="house" style="position:absolute;left:560px;top:560px" width="400" height="416" viewBox="0 0 500 520"><path d="M30 230 L250 40 L470 230 V500 H30 Z" fill="#fffaf0" stroke="#15130f" stroke-width="12" stroke-linejoin="round"/><rect x="200" y="330" width="100" height="170" fill="#e9dcc4" stroke="#15130f" stroke-width="12"/></svg>'+card('c4',2,880,960)],
+a5:[14.9,V1[0]+.6,'B','<div class="h"><span style="font-variation-settings:\'opsz\' 24">4</span> tarjetas.<small>Ninguna completa.</small></div>'+card('f1',3,600,680)+card('f2',5,890,650)+card('f3',2,630,890)+card('f4',4,900,870)],
+g1:[V1[0],V1[1]+.6,'G','<div class="h" style="color:#fff;top:300px;font-size:120px">Así que cambió las reglas.</div>'],
+b1:[V1[1]-.1,25.5,'B','<div class="counter" style="height:320px"></div><div class="qr" id="qrc"><img src="qr.png"><p>Escanea y guarda tu tarjeta</p><em>KEBAB RAFA</em><div id="ms" style="position:absolute;inset:0"><div class="cm" style="left:22px;top:22px;border-right:0;border-bottom:0"></div><div class="cm" style="right:22px;top:22px;border-left:0;border-bottom:0"></div><div class="cm" style="left:22px;top:368px;border-right:0;border-top:0"></div><div class="cm" style="right:22px;top:368px;border-left:0;border-top:0"></div><div id="ln2" style="position:absolute;left:34px;right:34px;height:7px;border-radius:4px;background:#e2a930;box-shadow:0 0 26px 6px rgba(226,169,48,.7)"></div></div></div>'],
+b2:[25.5,V2[0]+.6,'B','<div class="phone" id="ph" style="left:0"><div class="scr" id="ss">'+imgs(['s1','s2','s3','s4','s5','s6','s7','s8','s9'])+'<div class="ring" id="rg"></div></div></div>'+['Sin cartón','Sin olvidos','Sin complicaciones'].map((x,i)=>`<div class="ck" id="k${i}" style="top:${440+i*200}px"><b>✓</b><span style="padding-top:10px;font-size:37px">${x}</span></div>`).join('')+'<div id="gr" style="position:absolute;left:585px;top:560px;width:480px;text-align:center;font:800 116px/1 Fraunces;color:#17402f;opacity:0">¡Gratis!</div><div id="conf" class="fx"></div>'],
+g2:[V2[0],V2[1]+.6,'G','<div class="h" style="color:#fff;top:380px;font-size:112px">¿Tú también tienes un negocio?</div><div style="position:absolute;left:70px;right:70px;top:800px;text-align:center">'+['Barbería','Peluquería','Cafetería','Cosmética','Panadería','Restaurante','Kebab','Uñas'].map(x=>`<span class="tp">${x}</span>`).join('')+'</div>'],
+b3:[V2[1]-.1,V3[0]+.6,'B','<div class="phone" id="ph3" style="left:280px"><div class="scr" id="s3">'+imgs(['n_barberia','n_peluqueria','n_cafeteria','n_cosmetica'])+'</div></div><div style="position:absolute;left:0;right:0;top:1300px;text-align:center;font:800 40px Inter;color:#17402f">Con el nombre de tu negocio</div>'],
+g3:[V3[0],99,'G','<div id="end" style="position:absolute;left:0;right:0;top:300px;text-align:center"><div id="lg" style="position:relative;display:inline-block;overflow:hidden;padding:0 20px"><div style="font:800 170px Fraunces;color:#fff;letter-spacing:-4px;line-height:1">Sello</div><div style="font:600 70px Fraunces;color:#e2a930;margin-top:6px">Fidelidad</div><div id="sh" style="position:absolute;top:0;bottom:0;width:120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)"></div></div><div id="ln" style="width:0;height:4px;background:#e2a930;margin:40px auto 0;border-radius:2px"></div><div id="u" style="display:inline-block;margin-top:44px;padding:24px 42px;border-radius:60px;background:#fff;color:#17402f;font:800 38px Inter">sello-fidelidad.vercel.app</div><div id="pr" style="display:flex;gap:26px;justify-content:center;margin-top:50px"><div class="pc" style="width:410px;padding:30px 20px;border-radius:30px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 3px #e2a930"><div style="font:700 26px Inter;color:#cfe0d6;letter-spacing:3px">INSTALACIÓN</div><div style="font:800 80px Fraunces;color:#fff;line-height:1.15">29 €</div><div style="font:700 28px Inter;color:#e2a930">pago único</div></div><div class="pc" style="width:410px;padding:30px 20px;border-radius:30px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)"><div style="font:700 26px Inter;color:#cfe0d6;letter-spacing:3px">SEGUIMIENTO</div><div style="font:800 80px Fraunces;color:#fff;line-height:1.15;white-space:nowrap">9,90 €<span style="font-size:34px">/mes</span></div><div style="font:700 28px Inter;color:#e2a930">opcional · solo si lo pides</div></div></div></div>']};
+const CH={B1:[-1,V1[1]-.2,FI],B2:[V1[1]-.1,99,DE]};
+const el={};
+for(const [id,[a,b,ly,h]] of Object.entries(SCN)){const d=document.createElement('div');d.className='sc';d.innerHTML=h;$(ly).appendChild(d);el[id]=d}
+for(const [id,[a,b,h]] of Object.entries(CH)){const d=document.createElement('div');d.innerHTML=h;$('B').appendChild(d);el[id]=d}
+// sous-titres : un bloc par phrase, dans la bonne couche
+const GL=[6,13,14,15,17];
+const SB=LN.map((l,i)=>{const d=document.createElement('div');d.className='sub';d.innerHTML=l.map(w=>`<span class="${KEY.test(w[0].replace(/[^\wáéíóúñö]/gi,''))?'k':''}">${w[0]}</span>`).join(' ');$(GL.includes(i)?'G':'B').appendChild(d);return d});
+// Rafa : une image par pose et par couche
+const RF={};for(const ly of ['B','G'])for(let n=1;n<=6;n++){const im=document.createElement('img');im.className='raf';im.src='../perso/pose'+n+'.png';$(ly).insertBefore(im,$(ly).querySelector('.sub'));RF[ly+n]=im}
+const HF={1:1.05,2:1,3:1,4:1.04,5:1,6:1};
+// [début,fin,couche,pose,x centre,pieds y,hauteur,entrée]
+const RT=[[0,3.2,'B',1,205,1392,560,'g'],[3.2,5.45,'B',4,205,1392,560],[5.45,BEAT,'B',3,205,1392,560],[BEAT,12.3,'B',2,205,1392,560],[12.3,14.9,'B',3,205,1392,560],[14.9,V1[0]+.6,'B',4,205,1392,560],
+[V1[0],V1[1]+.6,'G',5,540,1392,700,'b'],[33.5,GRATIS,'B',5,890,1392,520,'d'],[GRATIS,V2[0]+.6,'B',6,890,1392,520]];
+const bub=[];for(let i=0;i<14;i++){const b=document.createElement('div');b.style.cssText=`position:absolute;width:${16+i%4*10}px;height:${16+i%4*10}px;border-radius:50%;border:3px solid rgba(255,255,255,.85);left:${30+i*31}px;top:0`;$('bub').appendChild(b);bub.push(b)}
+const cf=[];for(let i=0;i<46;i++){const c=document.createElement('div');c.style.cssText=`position:absolute;width:18px;height:28px;border-radius:4px;background:${['#e2a930','#17402f','#c9a06a','#8b2a1c'][i%4]};left:820px;top:620px;opacity:0`;$('conf').appendChild(c);cf.push(c)}
+const ST=[27.45,28.0,28.5,28.95,29.35,33.85,34.15,34.45,34.75]; // instants des 9 tampons
+const CHK=[29.95,31.4,32.32],TPT=[...[1,3,5,10].map(i=>warp(LN[14][i][1])),43.7,44.1,44.5,44.9];
+const cd=(id,x,y,r,s,o)=>{const e=$(id);e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;if(o!=null)e.style.opacity=o};
+window.EV={ST,CHK,TPT,V1,V2,V3,BEAT,GRATIS,SCN:Object.fromEntries(Object.entries(SCN).map(([k,v])=>[k,v[0]]))};
+window.render=function(vt){const t=warp(vt);
+ // volet vert : monte pour entrer, continue vers le haut pour sortir
+ let top=100,bot=0;for(const [a,b] of [V1,V2,V3])if(t>=a&&t<b+.5){top=(1-eio((t-a)/.5))*100;bot=eio((t-b)/.5)*100}
+ $('G').style.clipPath=`inset(${top}% 0 ${bot}% 0)`;$('G').style.visibility=top>=100||bot>=100?'hidden':'visible';
+ for(const [id,[a,b,ly]] of Object.entries(SCN)){const e=el[id];if(t<a||t>=b+.22){e.style.visibility='hidden';continue}
+  e.style.visibility='visible';const u=t-a,hard=ly=='G'||id=='b1'||id=='b3';
+  const cut=ly=='G'||id=='a5'||id=='b2'||id=='b3';           // recouverte par le volet : pas de fondu de sortie
+  const i=hard||id=='a0'?1:eo((u-.14)/.32),o=cut?0:cl((t-b)/.14);
+  e.style.opacity=i*(1-o);const z=1+u*(id=='g1'?.02:.006);
+  e.style.transformOrigin='540px 760px';e.style.transform=`translateY(${(1-i)*36-o*24}px) scale(${z})`}
+ for(const [id,[a,b]] of Object.entries(CH))el[id].style.visibility=t>=a&&t<b?'visible':'hidden';
+ const fl=(p,a)=>Math.sin(t*1.7+p)*a;                       // flottement continu
+ {const u=t;cd('c0',(1-eo(u/.6))*500,fl(0,6),-3+fl(1,.6),.74);$('c0').querySelectorAll('i').forEach((e,i)=>{const a=[.75,1.5,2.3][i];if(a==null)return;const q=(t-a)/.22;e.style.opacity=q>0?1:0;e.style.transform=`scale(${1+.7*(1-eo(q))}) rotate(${-14*(1-eo(q))}deg)`})}
+ {const u=t-3.2;cd('c1',(1-eo(u/.5))*90,fl(0,6)+eio((u-.5)/1.2)*26,-3-3*eio((u-.5)/1.2),.74);$('c1').style.filter=`saturate(${1-.75*cl((u-.5)/.9)})`}
+ {const u=t-5.45;['c2a','c2b','c2'].forEach((id,i)=>{const a=back((u-.12-i*.16)/.45);cd(id,(1-a)*260,fl(i,5),[7,-8,-2][i]*a,.72,cl((u-.12-i*.16)/.12))})}
+ {const u=t-8.02;$('dc').style.transform=`rotate(${u*150}deg)`;$('drum').style.transform=`translate(${Math.sin(t*38)*2.2}px,${Math.cos(t*31)*2.2}px)`;bub.forEach((b,i)=>{const y=((u*170+i*97)%560);b.style.transform=`translate(${Math.sin(t*3+i)*10}px,${500-y}px)`})}
+ {const u=t-12.3,a=eio((u-.75)/.7);$('house').style.transform=`scale(${.9+.1*back(u/.5)})`;$('house').style.transformOrigin='50% 100%';cd('c4',-a*0+fl(0,3),a*70,4+a*10,.36,1);$('c4').style.filter=`saturate(${1-.7*a})`}
+ {const u=t-14.9;['f1','f2','f3','f4'].forEach((id,i)=>{const s=[.25,.6,.95,1.3][i],a=back((u-s)/.4);cd(id,(1-a)*0,fl(i*1.4,8)+(1-a)*60,[-9,7,6,-6][i]+fl(i,1),.47*(.6+.4*a),cl((u-s)/.12))})}
+ {const u=t-V1[1];const a=back((u-.05)/.6);$('qrc').style.transform=`translateY(${(1-a)*260}px)`;const m=cl((t-24.05)/.2);$('ms').style.opacity=m;$('ms').style.transform=`scale(${1.12-.12*eo((t-24.05)/.3)})`;$('ms').style.transformOrigin='50% 36%';$('ln2').style.top=(50+350*(.5-.5*Math.cos((t-24.05)*Math.PI/.68)))+'px'}
+ // téléphone : UN SEUL objet, il se déplace, il ne saute pas
+ {const u=t-25.5,m=eio((t-29.35)/.55),pop=ST.reduce((s,a)=>s+bump(t,a,.2)*.012,0)+bump(t,GRATIS-.05,.35)*.03;
+  $('ph').style.transform=`translate(${280-220*m}px,${(1-eo(u/.6))*150+fl(0,4)}px) scale(${1+pop})`;
+  let n=1;ST.forEach((a,i)=>{if(t>=a)n=i+1});const im=$('ss').querySelectorAll('img');im.forEach((e,i)=>e.style.opacity=i==n-1?1:0);
+  if(t<ST[0]){im[0].style.opacity=1}
+  const r=$('rg'),a=ST[n-1],q=(t-a)/.38,c=n-1;r.style.left=[88,167,246,326,405][c%5]+'px';r.style.top=(c<5?428:504)+'px';r.style.opacity=t>=ST[0]&&q<1?1-q:0;r.style.transform=`scale(${1+.9*eo(q)})`;
+  CHK.forEach((a,i)=>{const q=(t-a+.08)/.35,o=cl((t-33.25)/.25);const e=$('k'+i);e.style.opacity=cl(q*2)*(1-o);e.style.transform=`translateX(${(1-eo(q))*50}px)`;e.querySelector('b').style.transform=`scale(${back((t-a)/.35)})`});
+  const g=(t-GRATIS)/.45;$('gr').style.opacity=cl(g*4);$('gr').style.transform=`scale(${.4+.6*back(g)}) rotate(${-6*eo(g)}deg)`;
+  cf.forEach((c,i)=>{const an=i/46*Math.PI*2,v=320+(i*53)%300,d=(t-GRATIS)/1.3,k=eo(d);c.style.opacity=d>0?1-cl((d-.55)/.45):0;c.style.transform=`translate(${Math.cos(an)*v*k}px,${Math.sin(an)*v*k+d*d*420}px) rotate(${i*50+t*300}deg)`})}
+ TPT.forEach((a,i)=>{const e=el.g2.querySelectorAll('.tp')[i],q=(t-a+.05)/.3;e.style.opacity=cl(q*3);e.style.transform=`scale(${.5+.5*back(q)})`});
+ {const u=t-V2[1],C=[46.95,47.85,48.75];$('ph3').style.transform=`translateY(${(1-eo(u/.6))*150+fl(0,4)}px)`;
+  // bandeau continu : l'écran suivant pousse le précédent
+  const pos=C.reduce((s,a)=>s+eio((t-a)/.4),0);$('s3').querySelectorAll('img').forEach((e,i)=>{e.style.opacity=Math.abs(i-pos)<1?1:0;e.style.transform=`translateX(${(i-pos)*100}%)`})}
+ {const u=t-V3[0]-.25;$('lg').style.transform=`scale(${.8+.2*back(u/.6)})`;$('sh').style.left=(-160+cl((u-.6)/.9)*760)+'px';$('ln').style.width=eo((u-.35)/.6)*360+'px';const a=eo((u-.6)/.5);$('u').style.opacity=a;$('u').style.transform=`translateY(${(1-a)*40}px) scale(${1+.03*bump(t,53,.5)})`;el.g3.querySelectorAll('.pc').forEach((e,i)=>{const s=1.05+i*.7,b=back((u-s)/.5);e.style.opacity=cl((u-s)/.15);e.style.transform=`translateY(${(1-b)*70}px)`})}
+ for(const k in RF)RF[k].style.opacity=0;
+ RT.forEach(([a,b,ly,n,x,f,h,inn])=>{if(t<a||t>=b)return;const im=RF[ly+n],u=t-a,H=h*HF[n];im.style.height=H+'px';im.style.left=x+'px';im.style.top=(f-H)+'px';
+  const s=inn?0:1-back(u/.35);let dx=0,dy=0,r=1.1*Math.sin(t*1.9),br=.009*Math.sin(t*3.6);
+  if(inn=='g')dx=-(1-eo(u/.6))*520;if(inn=='d')dx=(1-eo(u/.45))*420;
+  if(n==1)r+=2*Math.sin(t*3);if(n==2){dx+=Math.sin(u*50)*8*(1-cl(u/.7));dy=-50*Math.sin(Math.PI*cl(u/.32))}
+  if(n==3)r=2*Math.sin(t*2.6);if(n==4)r=2.2*Math.sin(t*2.4);
+  if(n==5&&ly=='G'){dy=-90*bump(t,21.1,.45);r=1.5*Math.sin(t*2.2)}if(n==6)dy=-80*Math.sin(Math.PI*cl(u/.42))-26*bump(t,36.15,.35);
+  im.style.opacity=1;im.style.transform=`translate(calc(-50% + ${dx}px),${dy}px) rotate(${r}deg) scale(${1+.07*s-br},${1-.09*s+br})`});
+ {const t=vt;LN.forEach((l,i)=>{const a=l[0][1]-.06,nx=LN[i+1],e=SB[i];let b=nx?nx[0][1]-.1:99;const g=GL.includes(i),ng=GL.includes(i+1);if(nx&&g!=ng)b+=.35;
+  if(t<a||t>=b){e.style.opacity=0;return}e.style.opacity=nx&&g==ng?1-cl((t-b+.09)/.09):1;
+  [...e.children].forEach((s,j)=>{const q=cl((t-l[j][1]+.06)/.12);s.style.opacity=q;s.style.transform=`translateY(${(1-q)*14}px)`;s.style.setProperty('--u',eo((t-l[j][1])/.25))})});}
+};
+render(0);
+</script></body></html>

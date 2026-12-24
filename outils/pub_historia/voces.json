@@ -1,0 +1,245 @@
+{
+ "l1": {
+  "qui": "L",
+  "txt": "¡Paco, ponme un bocata! ¡Hoy me sale gratis!",
+  "d": 3.057,
+  "bouts": [
+   [
+    0.0,
+    1.781
+   ],
+   [
+    1.829,
+    3.057
+   ]
+  ]
+ },
+ "l2": {
+  "qui": "L",
+  "txt": "Espera… ¿Y mi tarjeta? ¡No está!",
+  "d": 2.581,
+  "bouts": [
+   [
+    0.0,
+    0.676
+   ],
+   [
+    0.81,
+    1.676
+   ],
+   [
+    1.81,
+    2.581
+   ]
+  ]
+ },
+ "p1": {
+  "qui": "P",
+  "txt": "Lo siento, Lucía… Sin la tarjeta, no puedo.",
+  "d": 2.741,
+  "bouts": [
+   [
+    0.0,
+    1.111
+   ],
+   [
+    1.296,
+    2.741
+   ]
+  ]
+ },
+ "l3": {
+  "qui": "L",
+  "txt": "Jo… Pues nada.",
+  "d": 1.724,
+  "bouts": [
+   [
+    0.0,
+    0.438
+   ],
+   [
+    0.59,
+    1.724
+   ]
+  ]
+ },
+ "p2": {
+  "qui": "P",
+  "txt": "Madre mía… Me gasté dinero en estas tarjetas… ¡y se pierden!",
+  "d": 3.907,
+  "bouts": [
+   [
+    0.0,
+    0.861
+   ],
+   [
+    1.083,
+    2.963
+   ],
+   [
+    3.185,
+    3.907
+   ]
+  ]
+ },
+ "p3": {
+  "qui": "P",
+  "txt": "Sello… ¡necesito ayuda!",
+  "d": 1.741,
+  "bouts": [
+   [
+    0.0,
+    0.519
+   ],
+   [
+    0.722,
+    1.741
+   ]
+  ]
+ },
+ "s1": {
+  "qui": "S",
+  "txt": "¡Aquí estoy!",
+  "d": 0.833,
+  "bouts": [
+   [
+    0.0,
+    0.833
+   ]
+  ]
+ },
+ "s2": {
+  "qui": "S",
+  "txt": "Este cartel aquí… ¡y listo!",
+  "d": 2.259,
+  "bouts": [
+   [
+    0.0,
+    1.278
+   ],
+   [
+    1.5,
+    2.259
+   ]
+  ]
+ },
+ "s3": {
+  "qui": "S",
+  "txt": "Tus clientes lo escanean, y ya tienen la tarjeta en el móvil.",
+  "d": 3.018,
+  "bouts": [
+   [
+    0.0,
+    3.019
+   ]
+  ]
+ },
+ "s4": {
+  "qui": "S",
+  "txt": "Sin papel y sin app.",
+  "d": 1.593,
+  "bouts": [
+   [
+    0.0,
+    1.593
+   ]
+  ]
+ },
+ "p4": {
+  "qui": "P",
+  "txt": "¡Lucía, ven! Escanea esto.",
+  "d": 1.583,
+  "bouts": [
+   [
+    0.0,
+    0.657
+   ],
+   [
+    0.787,
+    1.583
+   ]
+  ]
+ },
+ "l4": {
+  "qui": "L",
+  "txt": "¿Y esto qué es?",
+  "d": 1.124,
+  "bouts": [
+   [
+    0.0,
+    1.124
+   ]
+  ]
+ },
+ "p5": {
+  "qui": "P",
+  "txt": "Tu tarjeta nueva. Ya no son diez sellos, son siete. Uno al día.",
+  "d": 3.815,
+  "bouts": [
+   [
+    0.0,
+    0.833
+   ],
+   [
+    1.019,
+    2.889
+   ],
+   [
+    3.074,
+    3.815
+   ]
+  ]
+ },
+ "p6": {
+  "qui": "P",
+  "txt": "Y te devuelvo los que tenías.",
+  "d": 1.38,
+  "bouts": [
+   [
+    0.0,
+    1.38
+   ]
+  ]
+ },
+ "l5": {
+  "qui": "L",
+  "txt": "¡Ahora sí me sale gratis!",
+  "d": 1.629,
+  "bouts": [
+   [
+    0.0,
+    1.629
+   ]
+  ]
+ },
+ "s5": {
+  "qui": "S",
+  "txt": "¿Y en tu negocio? Tú eliges cuántos sellos.",
+  "d": 2.407,
+  "bouts": [
+   [
+    0.0,
+    0.852
+   ],
+   [
+    1.019,
+    2.407
+   ]
+  ]
+ },
+ "s6": {
+  "qui": "S",
+  "txt": "Crea tu demo gratis. Enlace en el perfil.",
+  "d": 2.518,
+  "bouts": [
+   [
+    0.0,
+    1.185
+   ],
+   [
+    1.37,
+    2.519
+   ]
+  ]
+ }
+}

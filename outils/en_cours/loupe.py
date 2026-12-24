@@ -581,12 +581,12 @@ def langue_ecrite(t):
     m = re.findall(r"[a-zà-ÿñ']+", t.lower()); V = dict(fr="le la les des un une est et tu te ton pas que qui dans sur il on nous vous pour avec c'est t'as je mais ou où du".split(), es="el los las un una es y tu tus no que quien en con para por está sin cuando pero de del más se te lo al".split(), en="the a an is and you your not that who in on with for it we are but or of to this".split())
     return max(V, key=lambda k: sum(w in V[k] for w in m)+(k == "fr")*.5)
 
-def analyse_textes(f, d, Q, F, ass, genre, langue, ips):
+def analyse_textes(f, d, Q, F, ass, genre, langue, ips, N):
     L = []
     if ass:
         t = textes_visibles(F, ass, ips); t and L.append(A("image", "Texte caché", t, "un texte prévu n'est pas à l'écran à "+dits(t), True, [(60, 130, 1020, 390) if u < 0 else (60, 1290, 1020, 1580) for u, _ in t]))
         for u, mot, pr, msg, ligne in orthographe([(a, x) for a, _, x in lignes_ass(ass) if x], langue_ecrite(' '.join(x for *_, x in lignes_ass(ass)))): L.append(A("image", "Faute d'écriture", [(u, u+.5)], f"« {mot} » dans « {ligne} »"+(f" → {' / '.join(pr)}" if pr else "")+f" ({msg})", False))
-    N = textes_ecran(f, d); mal = {}
+    mal = {}
     for (w, _), v in N.items():
         for t, mot, x0, y0, x1, y1 in v:
             q = mal_places(x0, y0, x1, y1); k = re.search(INTERDITS, mot, re.I)
@@ -594,6 +594,21 @@ def analyse_textes(f, d, Q, F, ass, genre, langue, ips):
             if q and (len(v) > 1 or y1-y0 > 34): mal.setdefault(("Texte mal placé", mot, q), []).append((t, (x0, y0, x1, y1)))
     for (nom, mot, q), v in mal.items(): L.append(A("image", nom, [(v[0][0], v[-1][0]+.1)], f"« {mot} » {q} à {v[0][0]:.1f} s", nom == "Mot interdit" or (genre != "pub" and "légende" in q), [v[0][1]]))
     return L
+
+def importance(L, N, M):
+    """Un petit détail qui cligne dans le décor (des yeux, une étincelle) : à regarder. Un texte ou un gros morceau d'écran : défaut. Un « bip » sans film d'origine : peut être voulu."""
+    R = []
+    for al in L:
+        if al["nom"] == "Bip" and not M: al = dict(al, grave=False)
+        if al["nom"] == "Ça clignote" and isinstance(al["zone"], list):
+            def gros(t, z): return (z[2]-z[0])*(z[3]-z[1]) >= 8*180*160 or any(abs(u-(t[0]+t[1])/2) < 1.3 and min(x1, z[2]) > max(x0, z[0]) and min(y1, z[3]) > max(y0, z[1]) for v in N.values() for u, _, x0, y0, x1, y1 in v)
+            k = [gros(t, z) for t, z in zip(al["t"], al["zone"])]
+            for oui in (True, False):
+                q = [i for i, g in enumerate(k) if g == oui]
+                if q: R.append(dict(al, t=[al["t"][i] for i in q], zone=[al["zone"][i] for i in q], grave=oui, texte=("un texte ou un grand morceau d'écran disparaît" if oui else "un petit détail change")+" 1 à 3 images à "+dits([al["t"][i] for i in q])))
+            continue
+        R.append(al)
+    return R
 
 def tout(f, montage=None, ass=None, genre="pub", langue="fr", chrono=False):
     import time; T0 = time.time(); dit = lambda q: chrono and print(f"  loupe {time.time()-T0:5.1f} s {q}", file=sys.stderr, flush=True)
@@ -609,7 +624,7 @@ def tout(f, montage=None, ass=None, genre="pub", langue="fr", chrono=False):
             if t: L.append(A("son", "Son abîmé", t, "le son du fichier n'est plus celui du montage à "+dits(t), True))
             if abs(d) > 45 and not any(a["nom"] == "Son décalé" for a in L): L.append(A("son", "Son décalé", [(0, M.B[-1])], f"tout le son est décalé de {d:.0f} ms", True))
         dit("son comparé")
-    L += analyse_textes(f, len(F)/ips, Q, F, ass, genre, langue, ips); dit("textes")
+    N = textes_ecran(f, len(F)/ips); L = importance(L, N, M)+analyse_textes(f, len(F)/ips, Q, F, ass, genre, langue, ips, N); dit("textes")
     if genre != "pub":
         for a, b, p, z, g in sang(f): L.append(A("image", "Sang", [(a, b)], f"tache de sang à {a:.1f} s (sûr à {p*100:.0f} %)", g, [z]))
         dit("sang")
