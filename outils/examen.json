@@ -8,5 +8,7 @@
  {"clip": "sello_fidelidad_final_2.mp4", "commit": "80e4cf9", "type": "pub", "doit": [], "vu": "23/12 : version validée"},
  {"clip": "2212_2230_tricheurs.mp4", "commit": "9b68071", "type": "explication", "source": "culling", "doit": [], "vu": "22/12 : postée, aucune remarque"},
  {"clip": "2312_1930_laides.mp4", "commit": "7915a88", "source": "dmz", "type": "dialogue", "doit": ["Écran vide"], "vu": "23/12 : écran gris au début (vu par moi, raté par l'outil)"},
- {"clip": "2312_1800_cachent.mp4", "commit": "7915a88", "source": "dmz", "type": "dialogue", "doit": ["Place des textes"], "vu": "23/12 : sous-titres cachés sous la légende (vu par moi, raté par l'outil)"}
+ {"clip": "2312_1800_cachent.mp4", "commit": "7915a88", "source": "dmz", "type": "dialogue", "doit": ["Place des textes"], "vu": "23/12 : sous-titres cachés sous la légende (vu par moi, raté par l'outil)"},
+ {"clip": "examen_voz_robot.mp4", "commit": "6753210", "type": "pub", "plans": "2.0,4.45,6.75,7.7,10.55,13.72,16.0,18.65,22.2,24.6", "doit": ["Voix de robot"], "vu": "24/12 : « Jamais pas le son de la voix »"},
+ {"clip": "examen_crete.mp4", "commit": "6753210", "type": "explication", "doit": ["Son qui sature"], "vu": "24/12 : pic de +7 dB créé par l'encodeur (vu par moi avant l'envoi)"}
 ]
