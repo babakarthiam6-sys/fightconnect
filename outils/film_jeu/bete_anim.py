@@ -36,6 +36,9 @@ rep("np.linspace(.0105,.0006,len(q)),7","np.linspace(.0105*GB,.0006,len(q)),7")
 rep("q=cr(q*[sg,1,1],12);Q=hp","q=(q-q[0])*GM+q[0];q=cr(q*[sg,1,1],12);Q=hp")
 rep("tube('patte',Q,r,26,","r=r*(.3+.7*GM);tube('patte',Q,r,26,")
 rep("c=H+Sd*ex*sg+F*ey+Uh*(ez+.022)","er=er*(GE if er>.045 else 1. if GE==1 else .62);c=H+Sd*ex*sg+F*(ey+.010*(GE-1))+Uh*(ez+.022+.036*(GE-1)*(er>.045))")
+# BOUT : les petits bras de la bouche et les antennes étaient des tubes ouverts (petit trou noir au bout) : on les ferme en arrondi
+rep("(.034-.024*z)*(1+.18*np.abs(np.sin(z*3*np.pi)))","(.034-.024*z)*(1+.18*np.abs(np.sin(z*3*np.pi)))*np.sqrt(np.clip((1-z)/.12,1e-7,1))")
+rep("(.017-.0135*z)*(.72+.42*np.abs(np.sin(z*24*np.pi)))","(.017-.0135*z)*(.72+.42*np.abs(np.sin(z*24*np.pi)))*np.sqrt(np.clip((1-z)/.03,1e-7,1))")
 CODE=compile(SRC,'bete_anim','exec')
 def bete(par):
     ns={'PAR':par};exec(CODE,ns);return ns['B'],dict(H=ns['H'],F=ns['F'],Uh=ns['Uh'],Sd=ns['Sd'],L=ns['L'])
