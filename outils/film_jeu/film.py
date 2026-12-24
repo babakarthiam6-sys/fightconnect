@@ -29,7 +29,7 @@ def montrer_bete(par):
         V_=np.concatenate(b['v']).astype(np.float32)
         if n not in BO:
             Fq=np.concatenate(b['f']);K_=np.concatenate(b['k']);tri=Fq[:,2]==Fq[:,3];fl=[q[:3] if z else q for q,z in zip(Fq.tolist(),tri)]
-            me=bpy.data.meshes.new(n);me.from_pydata(V_.tolist(),[],fl);me.attributes.new('k','FLOAT','POINT').data.foreach_set('value',K_.astype(np.float32));bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free();me.polygons.foreach_set('use_smooth',[n!='poil']*len(me.polygons));o=bpy.data.objects.new('B_'+n,me);COL.objects.link(o);me.materials.append(MAT[n]);o.scale=(K,)*3;BO[n]=o
+            me=bpy.data.meshes.new(n);me.from_pydata(V_.tolist(),[],fl);me.attributes.new('k','FLOAT','POINT').data.foreach_set('value',K_.astype(np.float32));bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free();me.polygons.foreach_set('use_smooth',[n!='poil']*len(me.polygons));o=bpy.data.objects.new('B_'+n,me);COL.objects.link(o);me.materials.append(MAT[n]);o.scale=(K,)*3;BO[n]=o;CB.objects.link(o)
             if n in('plaque','ventre'):q=o.modifiers.new('s','SUBSURF');q.levels=q.render_levels=int(E('SUB',1))
         else:me=BO[n].data;me.vertices.foreach_set('co',V_.ravel());me.update()
         BO[n].hide_render=False
@@ -37,6 +37,8 @@ def montrer_bete(par):
 # yeux de la mère : même vert que l'œuf
 t_=MAT['oeil'].node_tree;pb_=next(n for n in t_.nodes if n.type=='BSDF_PRINCIPLED');c_=nd(t_,'TexCoord').outputs['Object'];lk(t_,mix_(t_,rng_(t_,noise_(t_,c_,30,4,.5,1),.3,.7,0,1),(.02,.42,.20),(.18,1.,.50)),pb_.inputs['Emission Color']);YEUX=nd(t_,'Value');lk(t_,YEUX.outputs[0],pb_.inputs['Emission Strength']);YEUX.outputs[0].default_value=0.
 LYEUX=lampe('POINT',(0,0,-50),None,0.,(.16,1.,.50),.12);LOEUF=lampe('POINT',(0,0,0),None,1.2,(.16,1.,.50),.10);BASSE=lampe('AREA',(.6,-1.4,.25),(0,2.0,3.6),0.,(1.,.58,.28),1.0);CONT=lampe('AREA',(2.9,4.6,4.8),(.4,2.6,3.2),0.,(.55,.80,1.),2.4)
+CB=bpy.data.collections.new('pour_la_bete')
+for l_ in(BASSE,CONT):l_.light_linking.receiver_collection=CB        # ces deux lampes n'éclairent que la bête, pas l'herbe
 for m in list(bpy.data.materials):
     if m.use_nodes and m.name not in('brume',) and not m.name.startswith('Dots'):embrumer(m,.35 if m.name=='oeil' else 1.)
 SOLH=lambda x,y,dz=0.:np.array([x,y,float(hsol(x,y))+dz])
@@ -108,8 +110,8 @@ def plan_E(t):
     inf=montrer_bete(dict(T=t,C=C,F=lerp(lerp((-.03,-1,-.45),(-.20,-1,-.62),p),(-.62,-1,-.42),s_),op=.22+.08*math.sin(t*2.2),ma=.01,ouvre=.35*(1-p)+.12,roulis=.34*s5(2.4,3.0,t),ant=.02));k_=s5(0,3.6,t);cam(lerp((.46,-2.30,.66),(.36,-2.18,.70),k_),lerp((.05,.6,1.02),(-.03,.6,1.02),k_),27,H_['tete'],3.0,0,t);return H_,inf
 def plan_P(t):
     """affiche : il sourit, elle est là"""
-    H_,inf=plan_C(.62);reglages(lune=3.6,remp=70,ciel=.10,dens=.066,deb=3.3,lx=.54,ly=.72,force=1.1,yeux=7,basse=40,cont=230,expo=1.05)
-    C=HAUT.copy();inf=montrer_bete(dict(T=.9,C=C,F=(-.05,-1,-.50),op=.75,ma=.09,ouvre=1.,ant=.05,roulis=.06));lanterne(SOLH(-.66,-.02,.02),0,1.7,.5);cam((.40,-2.45,.34),(.00,1.25,1.80),24.5,H_['tete'],4.5,0,.6);return H_,inf
+    H_,inf=plan_C(.62);reglages(lune=3.6,remp=70,ciel=.10,dens=.066,deb=3.3,lx=.54,ly=.72,force=1.1,yeux=5.5,basse=62,cont=260,expo=1.12)
+    C=HAUT.copy();inf=montrer_bete(dict(T=.9,C=C,F=(-.05,-1,-.50),op=.75,ma=.09,ouvre=1.,ant=.05,roulis=.06));lanterne(SOLH(-.58,-.10,.02),0,2.6,.5);cam((.40,-2.45,.34),(.00,1.25,1.80),24.5,H_['tete'],4.5,0,.6);return H_,inf
 PLANS=dict(P=plan_P,A=plan_A,B=plan_B,C=plan_C,D=plan_D,E=plan_E)
 def ecran(p):
     from bpy_extras.object_utils import world_to_camera_view as w;q=w(S_,CAM,Vector(np.asarray(p,float).tolist()));return [round(q.x,4),round(1-q.y,4),round(q.z,3)]
