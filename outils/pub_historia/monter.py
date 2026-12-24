@@ -17,6 +17,9 @@ for k,b in BL.items():
     for x,y in zip(CAP[n0:],CAP[n0+1:]):x[1]=y[0]
     CAP[-1][1]=REP[k]+VO[k]['d']+.12
 for x,y in zip(CAP,CAP[1:]):x[1]=min(x[1],y[0])
+for x in CAP:                                     # un sous-titre ne déborde jamais sur le plan suivant
+    for t_ in PJ['CUT']:
+        if x[0]<t_-.2 and t_<x[1]<t_+.3:x[1]=t_
 def txt(s,f,fill,st=0,sf=(20,18,16),ombre=True):
     d=ImageDraw.Draw(Image.new('L',(1,1)));b=d.textbbox((0,0),s,font=f,stroke_width=st);im=Image.new('RGBA',(b[2]-b[0]+60,b[3]-b[1]+60));p=(30-b[0],30-b[1])
     if ombre:o=Image.new('RGBA',im.size);ImageDraw.Draw(o).text((p[0],p[1]+7),s,font=f,fill=(0,0,0,150),stroke_width=st,stroke_fill=(0,0,0,150));im=o.filter(ImageFilter.GaussianBlur(8))
@@ -39,10 +42,10 @@ def rond(n,on):
 RD={(n,o):rond(n,o) for n in NB for o in(0,1)}
 def cadre(i,f):
     t=i/FPS;fr=Image.open(f).convert('RGB').resize((W,H),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,60,2))
-    met(fr,inv,250,215)
+    met(fr,inv,250,1509 if t<CE else 215)          # en bas : en haut elle coupait « Café con leche » et l'heure du téléphone
     for a,b,im in IM:
         if a<=t<b:met(fr,im,520,1425,.7+.3*pop(t-a) if t-a<.3 else 1)
-    if C['J']<=t<C['J']+.72:met(fr,dia,520,1430,.6+.4*pop(t-C['J']),min(1,(C['J']+.72-t)/.12))
+    if C['J']<=t<C['J']+1.45:met(fr,dia,530,395,.6+.4*pop(t-C['J']),min(1,(C['J']+1.45-t)/.12))     # en haut : il ne touche plus le sous-titre
     if t<2.5:
         for j,q in enumerate(tit):met(fr,q,530,345+j*98,1,min(1,(2.5-t)/.15))
     if A1-.05<=t<CE+.02:
@@ -50,7 +53,7 @@ def cadre(i,f):
         for j,n in enumerate(NB):
             q=pop(max(0,u-j*.045)) if u>j*.045 else 0;on=(j==v) if v<6 else n==7
             if q>.02:met(fr,RD[n,on],520+(j-2.5)*146,1265,q*(1.12 if on else .92))
-    if t>=CE:met(fr,card,510,1410+60*max(0,1-pop(t-CE)),.75+.25*pop(t-CE))
+    if t>=CE:met(fr,card,510,1372+30*max(0,1-pop(t-CE)),.75+.25*pop(t-CE))
     return fr
 if __name__=='__main__':
     if sys.argv[1]=='essai':
@@ -58,5 +61,5 @@ if __name__=='__main__':
             i=int(float(q)*FPS);f=f'img/{i:04d}.jpg';cadre(i,f if os.path.exists(f) else sys.argv[3]).save(f'm_{q}.jpg')
     else:
         p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','son.wav','-map','0:v','-map','1:a','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','-t',str(FIN),sys.argv[1]],stdin=subprocess.PIPE)
-        for i in range(int(round(FIN*FPS))):p.stdin.write(cadre(i,f'img/{i:04d}.jpg').tobytes())
+        for i in range(min(int(round(FIN*FPS)),len(os.listdir('img')))):p.stdin.write(cadre(i,f'img/{i:04d}.jpg').tobytes())
         p.stdin.close();p.wait()

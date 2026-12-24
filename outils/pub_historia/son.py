@@ -102,8 +102,9 @@ while t0+i*b/2<FIN-1.6:
 for m in(48,60,64,67,72):pose(mu,marim(n(m),1.8),FIN-1.5,.13)
 for k,t in REP.items():
     w=wave.open(f'voz/{k}.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768;i=int(t*SR);vo[i:i+len(x)]+=x[:N-i]
-e=np.convolve(np.abs(vo),np.ones(9600)/9600,'same');duck=1-.55*np.clip(e/.03,0,1)
+e=np.convolve(np.abs(vo),np.ones(9600)/9600,'same');duck=1-.72*np.clip(e/.03,0,1)
 a=np.cumsum(rg.standard_normal((N,2)),0);a-=np.stack([np.convolve(a[:,j],np.ones(2001)/2001,'same') for j in(0,1)],1);a=a/abs(a).max()*.012
-x=vo[:,None]*1.0+mu*duck[:,None]*.85+fx*(1-.3*np.clip(e/.03,0,1))[:,None]*.8+a
+x=vo[:,None]*1.0+mu*duck[:,None]*.85+fx*(1-.45*np.clip(e/.03,0,1))[:,None]*.8+a
 x=np.tanh(x*1.05);x[-int(.45*SR):]*=np.linspace(1,0,int(.45*SR))[:,None];x*=.85/abs(x).max()
+q=sosfilt(butter(2,[120,6000],'band',fs=SR,output='sos'),rg.standard_normal((N,2)),axis=0);x=x+q*10**(-62/20)/q.std()          # l'air de la pièce : jamais de silence numérique entre deux phrases
 w=wave.open('son.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes());print('son.wav',FIN)

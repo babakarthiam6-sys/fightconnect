@@ -21,18 +21,19 @@ L=[('l1','L','¡Paco, ponme un bocata! ¡Hoy me sale gratis!' if 'c' in LU else 
 ('s6','S','Crea tu demo gratis. Enlace en el perfil.',S,[(14.38,15.66),(16.18,17.42)],.20)]
 def lire(f):
     w=wave.open(f);x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype('f4')/32768;return x,w.getframerate()
-EQ={'P':'highpass=f=70,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=1.5','L':'highpass=f=130,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3600:t=q:w=1:g=1.5','S':'highpass=f=80,equalizer=f=280:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1:g=1.5'}
+EQ={'P':'highpass=f=70','L':'highpass=f=130,equalizer=f=320:t=q:w=1:g=-1.5,equalizer=f=3600:t=q:w=1:g=1.5','S':'highpass=f=80,equalizer=f=280:t=q:w=1:g=-1.5,equalizer=f=3400:t=q:w=1:g=1.5'}
 VT={'P':1.08,'L':1.05,'S':1.08}   # un peu plus vif, même hauteur de voix
 o={}
 for k,q,t,src,bt,pa in L:
     x,sr=lire(src);m=[];bornes=[];n=0
     for i,(a,b) in enumerate(bt):
         y=x[int(a*sr):int(b*sr)].copy();f=int(.012*sr);y[:f]*=np.linspace(0,1,f);y[-3*f:]*=np.linspace(1,0,3*f)
+        y=y*min(1.6,max(.62,.09/(np.sqrt(np.mean(np.sort(y**2)[len(y)//2:]))+1e-6)))     # même force d'un bout à l'autre, sans compresseur
         if i:m.append(np.zeros(int(pa*sr)));n+=int(pa*sr)
         bornes.append((round(n/sr,3),round((n+len(y))/sr,3)));m.append(y);n+=len(y)
     y=np.concatenate(m);w=wave.open('voz/b.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes());w.close()
-    f=EQ[q]+f',rubberband=tempo={VT[q]}:formant=preserved'+',acompressor=threshold=-20dB:ratio=2:attack=8:release=120'
+    f=EQ[q]+f',atempo={VT[q]}'
     r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i','voz/b.wav','-af',f+',apad=pad_dur=3,ebur128','-f','null','-'],capture_output=True,text=True).stderr;I=float([z for z in r.splitlines() if 'I:' in z][-1].split()[1])
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','voz/b.wav','-af',f+f',volume={-16-I:.2f}dB,alimiter=limit=.84:level=0','-ar','48000','-ac','1',f'voz/{k}.wav'],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','voz/b.wav','-af',f+f',volume={-16-I:.2f}dB,alimiter=limit=.86:attack=4:release=60:level=0','-ar','48000','-ac','1',f'voz/{k}.wav'],check=True)
     z,_=lire(f'voz/{k}.wav');o[k]=dict(qui=q,txt=t,d=round(len(z)/48000,3),bouts=[(round(a/VT[q],3),round(b/VT[q],3)) for a,b in bornes]);print(k,o[k]['d'],round(-16-I,1),t)
-json.dump(o,open('voces.json','w'),ensure_ascii=False,indent=1);print('total',round(sum(v['d'] for v in o.values()),1))
+json.dump(o,open('voces2.json','w'),ensure_ascii=False,indent=1);print('total',round(sum(v['d'] for v in o.values()),1))

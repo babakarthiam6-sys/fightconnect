@@ -187,7 +187,9 @@ class Perso:
             u=-1+2*i/(n-1);X=u*W;cur=sm*.034*(u*u-.45);a=(1-u*u)**.6 if abs(u)<1 else 0
             up.append((X,zc+cur+op*.026*a));lo.append((X,zc+cur-op*.082*a-.001))
         P3=lambda q,e:(q[0],surf(q[0],q[1],e),q[1])
-        vs=[P3(q,.004) for q in up]+[P3(q,.004) for q in lo];remesh(s.mo,vs,[(i,i+1,n+i+1,n+i) for i in range(n-1)])
+        m_=7;vs=[P3((up[i][0],up[i][1]+(lo[i][1]-up[i][1])*r/(m_-1)),.004) for r in range(m_) for i in range(n)]      # 7 rangées : le fond de la bouche suit l'arrondi du visage (avec 2, la peau passait à travers quand la bouche s'ouvre grand)
+        remesh(s.mo,vs,[(r*n+i,r*n+i+1,(r+1)*n+i+1,(r+1)*n+i) for r in range(m_-1) for i in range(n-1)])
+        s.creux=max((-surf(up[i][0],up[i][1]+(lo[i][1]-up[i][1])*q,0))-(-(surf(*up[i],.004)*(1-q)+surf(*lo[i],.004)*q)) for i in range(1,n-1) for q in(.3,.4,.5,.6,.7))      # > 0 : l'ancienne version montrait la peau
         def band(a,b,e,o):
             v=[];
             for i in range(n):
@@ -375,6 +377,14 @@ if a[0]=='essai':
 elif a[0]=='anim':
     k,n=int(a[1]),int(a[2])
     for i in range(k,int(FIN*4),n):jouer(i/4+.02);R.filepath=os.path.abspath(f'anim/{i:04d}.jpg');bpy.ops.render.render(write_still=True)
+elif a[0]=='bouches':      # quelles images déjà faites avaient la peau dans la bouche ?
+    import glob
+    D_=[]
+    for f_ in sorted(glob.glob('img/*.jpg')):
+        i=int(f_[4:8]);jouer(i/FPS)
+        for n_,g_ in(('SE',SE),('PA',PA),('LU',LU),('Q1',Q1),('Q2',Q2)):
+            if not g_.r.hide_render and g_.creux>-.0004:D_.append((i,n_,round(g_.creux,4)))
+    json.dump(D_,open('bouches.json','w'));print('BOUCHES',len({d[0] for d in D_}),'images sur',len(glob.glob('img/*.jpg')),sorted({d[1] for d in D_}),flush=True)
 else:   # video K N : images K, K+N, ...
     k,n=int(a[1]),int(a[2])
     for i in range(k,int(FIN*FPS),n):

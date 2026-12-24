@@ -23,7 +23,8 @@ else
   done
   # 2. enlever les paramètres de partage (sauf YouTube ?v=)
   case "$URL" in *youtube.com/watch*) ;; *) URL="${URL%%\?*}";; esac
-  ID=$(python3 -I -c "import re,sys;u=sys.argv[1];m=re.findall(r'[A-Za-z0-9_-]{6,}',u.rstrip('/').split('/')[-1] or 'x');print((m[-1] if m else 'x')[:40])" "$URL")
+  # numéro de la vidéo : /status/N, /video/N… sinon le dernier morceau de l'adresse, sinon une empreinte (jamais un nom partagé par deux vidéos)
+  ID=$(python3 -I -c "import re,sys,hashlib;u=sys.argv[1];n=re.findall(r'/(?:status|video|reel|p|shorts)/([A-Za-z0-9_-]{6,})',u);m=re.findall(r'[A-Za-z0-9_-]{6,}',u.rstrip('/').split('/')[-1] or 'x');print((n[-1] if n else m[-1] if m else 'x'+hashlib.md5(u.encode()).hexdigest()[:10])[:40])" "$URL")
   D="$OUT_BASE/video_$ID"; mkdir -p "$D"
   IMP=(); case "$URL" in *instagram.com*|*tiktok.com*|*facebook.com*|*threads.*|*x.com*|*twitter.com*|*snapchat.com*) IMP=(--impersonate chrome);; esac
   yt-dlp "${IMP[@]}" --no-playlist --skip-download --write-info-json -o "$D/video.%(ext)s" "$URL" >"$D/err.txt" 2>&1

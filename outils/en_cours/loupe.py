@@ -81,6 +81,15 @@ def repete(x, V):
         if m > .95: r.append((t, t+2*lag))
     return sorted(r)
 
+def chante(m, n=960):
+    """Part du son qui se répète exactement à chaque vibration : une voyelle ou un instrument (près de 1), pas un souffle ni un moteur (près de 0)."""
+    r = []
+    for i in range(0, len(m)-2*n, n):
+        a = m[i:i+n]-m[i:i+n].mean(); ea = np.sqrt((a*a).sum()); best = 0
+        for k in range(SR//700, SR//70, 2):
+            b = m[i+k:i+k+n]; b = b-b.mean(); best = max(best, float((a*b).sum()/(ea*np.sqrt((b*b).sum())+1e-9)))
+        r.append(best)
+    return float(np.median(r)) if r else 0.
 def etouffe_couvre(x, V):
     """Voix étouffée (plus d'aigus, comme derrière une porte) et voix couverte par un souffle qui arrive et repart d'un coup."""
     from scipy.ndimage import maximum_filter1d, uniform_filter1d
@@ -93,7 +102,9 @@ def etouffe_couvre(x, V):
     for i in hauts:
         for j in chutes[(chutes > i+28) & (chutes < i+350)][:3]:
             z = P[:, i+4:j-4]; plat = (z-uniform_filter1d(z, 25, axis=1)).std(1); pente = np.abs(z[:, -10:].mean(1)-z[:, :10].mean(1))
-            if plat[1:].max() < 1.9 and pente.max() < 5 and z[1].mean() > -45: co.append((i/100, j/100)); break
+            if plat[1:].max() < 1.9 and pente.max() < 5 and z[1].mean() > -45:
+                if chante(filtre(x[(i+4)*n:(j-4)*n], 150, 8000).mean(1)) < .8: co.append((i/100, j/100))      # 24/12 : la fin de « bocata » n'est pas un bruit
+                break
     return et, co
 
 def ecrase(x):
@@ -595,6 +606,27 @@ def analyse_textes(f, d, Q, F, ass, genre, langue, ips, N):
     for (nom, mot, q), v in mal.items(): L.append(A("image", nom, [(v[0][0], v[-1][0]+.1)], f"« {mot} » {q} à {v[0][0]:.1f} s", nom == "Mot interdit" or (genre != "pub" and "légende" in q), [v[0][1]]))
     return L
 
+def yeux(f, t, z):
+    """24/12 : un personnage de dessin animé qui cligne des yeux n'est pas un défaut. Avant : 1 à 3 grands yeux (blanc autour d'un iris sombre, à la même hauteur) ; pendant : la paupière cache le blanc."""
+    import cv2
+    d = lambda u: images(f, max(0, u), .2, w=540, h=960, n=1)
+    a, m = d(t[0]-.09), d((t[0]+t[1])/2)
+    if not len(a) or not len(m): return False
+    y0, y1, x0, x1 = [int(v) for v in (max(0, z[1]/2-30), z[3]/2+30, max(0, z[0]/2-30), z[2]/2+30)]
+    a, m = a[0][y0:y1, x0:x1].astype(int), m[0][y0:y1, x0:x1].astype(int); blanc = lambda i: ((i.min(2) > 135) & (i.max(2)-i.min(2) < 60)).astype(np.uint8)
+    B, C = blanc(a), blanc(m); n, g, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(B, np.ones((13, 13), np.uint8))); o = []
+    if (st[1:, 4] > 200).sum() > 5: return False                                                              # beaucoup de petites taches blanches : du texte
+    for k in range(1, n):
+        q = ((g == k) & (B > 0)).astype(np.uint8)
+        if q.sum() < 350: continue
+        p = np.argwhere(q)[:, ::-1].astype(np.int32); H = np.zeros_like(B); cv2.fillConvexPoly(H, cv2.convexHull(p), 1); H = H > 0; h, w = np.ptp(p[:, 1])+1, np.ptp(p[:, 0])+1
+        if H.sum() < 1400 or not .4 < w/h < 2.6: continue
+        noir = (a.max(2)[H] < 95).mean(); pris = q.sum()/H.sum()
+        if noir < .15 or not .12 < pris < .75: continue                                                       # un iris sombre au milieu du blanc
+        if C[q > 0].sum() > .72*q.sum(): continue                                                             # le blanc est resté : l'œil n'a pas bougé
+        o.append((p[:, 1].mean(), h, H.sum()))
+    return len(o) == 1 or any(abs(p[0]-q[0]) < .8*max(p[1], q[1]) and .3 < p[2]/q[2] < 3.3 for i, p in enumerate(o) for q in o[:i])
+
 def importance(L, N, M):
     """Un petit détail qui cligne dans le décor (des yeux, une étincelle) : à regarder. Un texte ou un gros morceau d'écran : défaut. Un « bip » sans film d'origine : peut être voulu."""
     R = []
@@ -624,6 +656,10 @@ def tout(f, montage=None, ass=None, genre="pub", langue="fr", chrono=False):
             if t: L.append(A("son", "Son abîmé", t, "le son du fichier n'est plus celui du montage à "+dits(t), True))
             if abs(d) > 45 and not any(a["nom"] == "Son décalé" for a in L): L.append(A("son", "Son décalé", [(0, M.B[-1])], f"tout le son est décalé de {d:.0f} ms", True))
         dit("son comparé")
+    for i, al in enumerate(L):                                                                                # un clin d'œil n'est pas un défaut
+        if al["nom"] == "Ça clignote" and isinstance(al["zone"], list):
+            q = [k for k, (t, z) in enumerate(zip(al["t"], al["zone"])) if not yeux(f, t, z)]; L[i] = dict(al, t=[al["t"][k] for k in q], zone=[al["zone"][k] for k in q])
+    L = [al for al in L if al["t"]]
     N = textes_ecran(f, len(F)/ips); L = importance(L, N, M)+analyse_textes(f, len(F)/ips, Q, F, ass, genre, langue, ips, N); dit("textes")
     if genre != "pub":
         for a, b, p, z, g in sang(f): L.append(A("image", "Sang", [(a, b)], f"tache de sang à {a:.1f} s (sûr à {p*100:.0f} %)", g, [z]))
