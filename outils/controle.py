@@ -194,10 +194,13 @@ def machine(o):
         src = extraire(o.source); g = morceaux(suivre(x, src))
         if not g: nsp("Parole coupée", "clip pas retrouvé dans la source (vitesse ou musique changée ?) : écouter la fin soi-même")
         else:
-            pts = g; nb = 0
+            pts = g; nb = nv = 0; sons = [float(z) for z in (o.sons or "").split(",") if z.strip()]
             for p, q in zip(g, g[1:]):
-                nb += 1; T = p["fin"]+p["ecart"]; s = parlait(src, T, lg)
+                nb += 1; pres = sorted(sons, key=lambda z: abs(z-p["fin"]))[:1]; exact = pres and abs(pres[0]-p["fin"]) < .9
+                T = (pres[0] if exact else p["fin"])+p["ecart"]; s = parlait(src, T, lg)   # p["fin"] n'est juste qu'à 0,5 s près : --sons donne la coupe exacte
+                if o.type == "explication" and not s and exact: nv += 1; continue   # astuce en étapes (23/12) : coupe annoncée et personne ne parlait
                 (bad if o.type in ("dialogue", "explication") or s else moy)("Saut dans le son", f"vers {temps(p['fin'])} : la source saute de {T:.1f} à {q['deb']+q['ecart']:.1f} s"+(f" et ça coupe « {s} »" if s else "")+". Un dialogue = un seul morceau")
+            if nv: ok("Montage en étapes", f"{nv} coupes voulues, aucune au milieu d'une phrase")
             if not nb: ok("Un seul morceau", f"continu, source {g[0]['deb']+g[0]['ecart']:.1f} → {d+g[-1]['ecart']:.1f} s")
             for nom, T in (("Fin", d+g[-1]["ecart"]), ("Début", g[0]["ecart"])):
                 if nom == "Début" and T > .4 and voix_proba(src[int((T-.35)*SR):int((T+.05)*SR)]).max() < .4: ok("Début du clip", "silence juste avant"); continue
@@ -224,7 +227,7 @@ def machine(o):
         nc = 9
         for l in open(o.ass):
             if l.startswith("Format:") and "Text" in l: nc = l.count(",")   # le nombre de champs change d'un fichier à l'autre
-            if l.startswith("Dialogue:"):
+            if l.startswith("Dialogue:") and "\\p1" not in l:   # \\p1 = un dessin (cercle, flèche), pas du texte
                 c = l[9:].strip().split(",", nc); li.append((S(c[1]), S(c[2]), re.sub(r"\{.*?\}", "", c[nc]).replace("\\N", " "), c[3]))
         titre = [z for z in li if z[1]-z[0] > .9*d]; li = [z for z in li if z not in titre]
         vite = [z for z in li if len(z[2]) > 12 and len(z[2])/max(z[1]-z[0], .1) > 24]
@@ -241,6 +244,8 @@ def machine(o):
     # --- 5. la vidéo qui bug (22/12)
     F = fv.result(); fps = len(F)/d; G = F[:, ::2, ::2].mean(3); D = np.r_[0, np.abs(np.diff(G, axis=0)).mean((1, 2))]
     sauts = [i for i in range(2, len(D)-2) if D[i] > 8 and D[i] > 4*max(np.median(D[max(0, i-4):i+5]), .3)]
+    prevus = [float(x) for x in (o.plans or "").split(",") if x.strip()]   # changements de plan voulus (film, 23/12) : on ne les compte pas, tout le reste oui
+    sauts = [i for i in sauts if not any(abs(i/fps-x) <= .13 for x in prevus)]
     if pub: (bad if len(sauts) > 3 else moy if sauts else ok)("Image qui saute", f"{len(sauts)} à-coups : "+", ".join(temps(i/fps) for i in sauts[:8]) if sauts else "tout glisse, aucun à-coup")
     ecl = [i for i in range(2, len(G)-6) if D[i] > 12 for k in (1, 2, 3) if np.abs(G[i+k]-G[i-1]).mean() < 2 and D[i+k] > 12]
     if ecl: moy("Image parasite", "flash de quelques images à "+", ".join(temps(i/fps) for i in sorted(set(ecl))[:5]))
@@ -338,7 +343,7 @@ def signer(o):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("clip")
-    for k in ("source", "ass", "texte", "legende", "langue", "signer", "excuse"): p.add_argument("--"+k)
+    for k in ("source", "ass", "texte", "legende", "langue", "signer", "excuse", "plans", "sons"): p.add_argument("--"+k)
     p.add_argument("--note", type=float); p.add_argument("--type", default="dialogue", choices=("dialogue", "explication", "combat", "pub")); p.add_argument("--chrono", action="store_true"); p.add_argument("--passe", action="store_true", help="dit seulement si la vidéo est signée")
     o = p.parse_args()
     if o.passe:

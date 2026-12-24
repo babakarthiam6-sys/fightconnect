@@ -1,0 +1,3 @@
+cd /root/travail/2312/astuce
+python3 monter.py medium > monter.log 2>&1 && timeout 290 python3 /root/outils/controle.py astuce_vision.mp4 --source /root/travail/untrusted/dmz/source.mp4 --type explication --ass astuce_vision.ass --langue en --plans "1.85,4.18,6.78,9.18,12.28" --sons "4.05,6.78,9.18,12.28" --legende "La vision nocturne gratuite cachée en DMZ 👀 Mission du centre commercial NuriGO : avant de descendre au parking, fouille le camp de soldats dehors. Les lunettes sont dans une tente. C'est la version faible, mais en bas elle change tout. Tu les avais trouvées ? #Ad @callofdutyfr #MW4 #CallofDuty #ModernWarfare4 #DMZ" > controle.log 2>&1
+echo FINI >> controle.log

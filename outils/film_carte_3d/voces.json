@@ -1,0 +1,52 @@
+{
+ "l1": {
+  "qui": "L",
+  "txt": "¡Mi tarjeta! ¡La he perdido!",
+  "d": 1.51
+ },
+ "l2": {
+  "qui": "L",
+  "txt": "¡Solo me faltaba un café para el gratis!",
+  "d": 2.13
+ },
+ "p1": {
+  "qui": "P",
+  "txt": "Uf… Pues empiezas de cero.",
+  "d": 1.96
+ },
+ "p2": {
+  "qui": "P",
+  "txt": "Así se me van los clientes.",
+  "d": 2.1
+ },
+ "p3": {
+  "qui": "P",
+  "txt": "¡Mira! Ahora la tarjeta va en el móvil. Sin descargar nada. Solo escaneas.",
+  "d": 4.3
+ },
+ "l3": {
+  "qui": "L",
+  "txt": "¿Sin descargar nada?",
+  "d": 1.22
+ },
+ "p4": {
+  "qui": "P",
+  "txt": "¡Nada!",
+  "d": 0.73
+ },
+ "p6": {
+  "qui": "P",
+  "txt": "Y te pongo los nueve que llevabas.",
+  "d": 2.24
+ },
+ "l4": {
+  "qui": "L",
+  "txt": "¡Este me sale gratis!",
+  "d": 1.39
+ },
+ "p5": {
+  "qui": "P",
+  "txt": "¿Tienes un negocio? Crea tu demo gratis. Sin app. Enlace en el perfil.",
+  "d": 4.54
+ }
+}

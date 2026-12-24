@@ -11,5 +11,6 @@ cd "$DEPOT"; git fetch -q origin medias-clips
 cd "$W"; git checkout -q -B medias-clips origin/medias-clips 2>/dev/null || git reset -q --hard origin/medias-clips
 mkdir -p clips; L=()
 for a in "$@"; do src="${a%%:*}"; nom="${a#*:}"; [ "$nom" = "$a" ] && nom=$(basename "$src"); src="$(realpath "$OLDPWD_ABS/$src" 2>/dev/null || realpath "$src")"; cp "$src" "clips/$nom"; git add "clips/$nom"; L+=("$nom"); done
-git commit -q -m "Ajoute ${L[*]}" && for i in 1 2 3 4; do git push -q origin medias-clips && break || sleep $((2**i)); done
+git commit -q -m "Ajoute ${L[*]}" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01PAvRycLfQTSgPnE3tpUDRo" && for i in 1 2 3 4; do git push -q origin medias-clips && break || sleep $((2**i)); done
 for n in "${L[@]}"; do echo "https://raw.githubusercontent.com/babakarthiam6-sys/fightconnect/medias-clips/clips/$n"; done
