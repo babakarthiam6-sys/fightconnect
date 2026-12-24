@@ -55,6 +55,12 @@ def suivre(x, s):
         if q[j] > .55: pts.append((i/8000, j/8000))
     return pts
 
+def voix_soufflee(x, vad):
+    """24/12, Mbaye : « Jamais pas le son de la voix ». Part de souffle dans les voyelles : voix refusées .23-.24, acceptée (Henry) .17, humaines < .19."""
+    import pyworld as pw
+    x = x[:SR*40].astype(np.float64); f0, t = pw.harvest(x, SR, f0_floor=70, f0_ceil=600, frame_period=10)
+    k = (f0 > 0) & (np.interp(t, (np.arange(len(vad))+.5)*512/SR, vad) > .6)
+    return float(pw.d4c(x, f0, t, SR)[k][:, 20:200].mean()) if k.sum() > 150 else None
 def morceaux(pts):
     g = []
     for t, u in pts:
@@ -216,6 +222,9 @@ def machine(o):
     # --- 2. la voix qui bug (22/12 « ça a coupé deux fois »)
     h = [t for t in voix_hachee(e) if t < d-.4]
     (bad if h else ok)("Voix qui bug", "coupée net à "+", ".join(map(temps, h[:6])) if h else "aucune coupure nette")
+    if pub:
+        s = voix_soufflee(x, vad)
+        if s is not None: (bad if s > .21 else ok)("Voix de robot", f"souffle {s:.2f} : comme les voix que Mbaye a refusées, en prendre une autre" if s > .21 else f"timbre propre ({s:.2f}) ; à moi d'écouter si elle joue bien")
     # --- 3. la dernière phrase manque (22/12)
     if o.texte:
         A = [nrm(m["mot"]) for m in mots]; B = [w for w in map(nrm, open(o.texte).read().split()) if w]; q = difflib.SequenceMatcher(None, B, A, autojunk=False)
@@ -297,7 +306,7 @@ def machine(o):
         cit = [c for c in re.findall(r"«\s*(.+?)\s*»", o.legende)]; tout = nrm(" ".join(m["mot"] for m in mots)+" "+(open(o.ass).read() if o.ass else "")); f = [c for c in cit if nrm(c) not in tout]
         if f: moy("Citation", f"« {f[0]} » : pas retrouvée mot pour mot dans la vidéo")
     z = lufs.result().stderr; I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", z)[-1]); K = float((re.findall(r"Peak:\s+(-?[\d.]+)", z) or [0])[-1])
-    (ok if -18 <= I <= -12.5 and K <= -.5 else moy)("Volume", f"{I:.0f} LUFS, crête {K:.1f} dB")
+    (bad if K > .5 else ok if -18 <= I <= -12.5 and K <= -.5 else moy)("Volume" if K <= .5 else "Son qui sature", f"{I:.0f} LUFS, crête {K:.1f} dB"+(" : ça craque (l'encodeur AAC peut inventer un pic, 24/12) → refaire le son" if K > .5 else ""))
     tr = [k for k in range(0, len(e)-400, 20) if (e[k:k+400] < -50).all()]
     if tr and tr[0]*.005 < d-3: moy("Silence", f"plus de 2 s sans aucun son vers {temps(tr[0]*.005)}")
     chrono("regles")
