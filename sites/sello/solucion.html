@@ -58,7 +58,7 @@
     </div>
   </section>
 </main>
-<footer><div class="w"><div style="max-width:34ch"><a class="marca" href="/" style="font-size:18px"><i style="width:22px;height:22px"></i>Sello<span class="fid">Fidelidad</span></a><p style="margin-top:8px">Tarjetas de fidelidad digitales para pequeños comercios. Proyecto independiente gestionado personalmente por su responsable. Zona de referencia: Alicante, España.</p><p style="margin-top:8px">✓ Atención por escrito · ✓ Demo gratis sin registro · ✓ Propuesta por escrito antes de pagar · ✓ Sin permanencia</p><p style="margin-top:8px">Sitio oficial: <b>sello-fidelidad.vercel.app</b><br>Email: <span class="mail">sellofidelidad@gmail.com</span></p></div><nav aria-label="Sello Fidelidad"><a href="/demo">Demo gratis</a><a href="/solucion">¿Qué te pasa?</a><a href="/nosotros">Sobre Sello Fidelidad</a><a href="/contacto">Contacto</a><a href="/#precio">Precio</a></nav><nav aria-label="Por negocio"><a href="/barberia">Barberías</a><a href="/bar">Bares</a><a href="/cafeteria">Cafeterías</a><a href="/panaderia">Panaderías</a><a href="/kebab">Kebabs</a><a href="/restaurante">Restaurantes</a></nav><nav aria-label="Legal"><a href="/aviso-legal"><b>Aviso legal</b></a><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/cookies">Cookies</a></nav></div></footer>
+<footer><div class="w"><div style="max-width:34ch"><a class="marca" href="/" style="font-size:18px"><i style="width:22px;height:22px"></i>Sello<span class="fid">Fidelidad</span></a><p style="margin-top:8px">Tarjetas de fidelidad digitales para pequeños comercios. Proyecto independiente gestionado personalmente por su responsable. Zona de referencia: Alicante, España.</p><p style="margin-top:8px">✓ Atención por escrito · ✓ Demo gratis sin registro · ✓ Propuesta por escrito antes de pagar · ✓ Sin permanencia</p><p style="margin-top:8px">Sitio oficial: <b>sello-fidelidad.vercel.app</b><br>Email: <span class="mail">sellofidelidad@gmail.com</span></p></div><nav aria-label="Sello Fidelidad"><a href="/demo">Demo gratis</a><a href="/tarjeta-de-fidelidad-para-imprimir">Tarjeta para imprimir</a><a href="/solucion">¿Qué te pasa?</a><a href="/nosotros">Sobre Sello Fidelidad</a><a href="/contacto">Contacto</a><a href="/#precio">Precio</a></nav><nav aria-label="Por negocio"><a href="/barberia">Barberías</a><a href="/peluqueria">Peluquerías</a><a href="/cafeteria">Cafeterías</a><a href="/bar">Bares</a><a href="/panaderia">Panaderías</a><a href="/kebab">Kebabs</a><a href="/restaurante">Restaurantes</a><a href="/heladeria">Heladerías</a><a href="/estetica">Uñas y estética</a><a href="/lavadero">Lavaderos</a><a href="/mascotas">Mascotas</a></nav><nav aria-label="Legal"><a href="/aviso-legal"><b>Aviso legal</b></a><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/cookies">Cookies</a></nav></div></footer>
 <script src="/solucion.js"></script>
 <script>
 (function(){
@@ -74,7 +74,8 @@
     if(r.temas.indexOf('flojo')>=0)c.appendChild(el('p','ojo','Con sinceridad: la tarjeta ayuda a que tus clientes vuelvan más, pero no llena una hora concreta por sí sola.'));
     if(r.temas.indexOf('competencia')>=0)c.appendChild(el('p','ojo','Con sinceridad: no podemos garantizarte resultados. Lo que hace es dar una razón para elegirte otra vez.'));
     c.appendChild(el('p','pre','29 € una sola vez. Primero pruebas la demo gratis.'));
-    var b=el('div','ctas'),n=s&&s.regalo?'?regalo='+encodeURIComponent(s.regalo):'';b.appendChild(enlace('Ver mi demo gratis','/demo'+n,'p'));b.appendChild(escribir('tarjeta',s));c.appendChild(b);return c}
+    var b=el('div','ctas'),n=s&&s.regalo?'?regalo='+encodeURIComponent(s.regalo):'';b.appendChild(enlace('Ver mi demo gratis','/demo'+n,'p'));b.appendChild(escribir('tarjeta',s));c.appendChild(b);
+    var g=el('p','ojo','¿Prefieres empezar sin gastar? ');var gl=el('a','','Crea gratis tu tarjeta de papel en PDF');gl.href='/tarjeta-de-fidelidad-para-imprimir';g.appendChild(gl);g.appendChild(document.createTextNode('.'));c.appendChild(g);return c}
   function asistente(r){var c=el('div','sol'),m={mensajes:'Un asistente que contesta cuando tú no puedes',citas:'Un asistente que ordena tus citas',preguntas:'Un asistente que responde lo de siempre',idiomas:'Un asistente que contesta en otros idiomas'},t=r.temas.filter(function(x){return m[x]})[0];
     c.appendChild(el('div','k','Asistente con IA'));c.appendChild(el('span','opt','En preparación'));c.appendChild(el('h3','',m[t]||'Un asistente que contesta por ti'));
     c.appendChild(lista(['Contestaría a tus clientes por escrito con tu horario, tus precios y tus normas.','Avisaría siempre de que es una IA y te pasaría lo que no sepa resolver.','Todavía no está a la venta. Cuéntanos tu caso y te respondemos por escrito qué se puede hacer y cuánto costaría, sin compromiso.']));
@@ -100,8 +101,6 @@
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script>(function(){var b=document.getElementById("bar");addEventListener("scroll",function(){b.classList.toggle("on",scrollY>8)},{passive:true})})()</script>
-<script>(function(){var b=document.getElementById("bar");addEventListener("scroll",function(){b.classList.toggle("on",scrollY>8)},{passive:true})})()</script>
 <script>(function(){var b=document.getElementById("bar");addEventListener("scroll",function(){b.classList.toggle("on",scrollY>8)},{passive:true})})()</script>
 </body>
 </html>

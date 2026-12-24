@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sello-fidelidad.vercel.app/</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/tarjeta-de-fidelidad-para-imprimir</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/demo</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/solucion</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/barberia</loc></url>
-  <url><loc>https://sello-fidelidad.vercel.app/bar</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/peluqueria</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/cafeteria</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/bar</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/panaderia</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/kebab</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/restaurante</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/heladeria</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/estetica</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/lavadero</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/mascotas</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/contacto</loc></url>
+  <url><loc>https://sello-fidelidad.vercel.app/nosotros</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/aviso-legal</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/privacidad</loc></url>
   <url><loc>https://sello-fidelidad.vercel.app/condiciones</loc></url>

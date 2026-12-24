@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarjeta de fidelidad para imprimir gratis (PDF) · Sello Fidelidad</title>
+<meta name="description" content="Crea gratis tu tarjeta de sellos: pon el nombre de tu negocio y el regalo, y descarga el PDF con 10 tarjetas por hoja A4. Sin registro.">
+<link rel="canonical" href="https://sello-fidelidad.vercel.app/tarjeta-de-fidelidad-para-imprimir">
+<meta name="theme-color" content="#fbf8f3">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Sello Fidelidad">
+<meta property="og:title" content="Crea tu tarjeta de fidelidad para imprimir, gratis"><meta property="og:description" content="Crea gratis tu tarjeta de sellos: pon el nombre de tu negocio y el regalo, y descarga el PDF con 10 tarjetas por hoja A4. Sin registro.">
+<meta property="og:url" content="https://sello-fidelidad.vercel.app/tarjeta-de-fidelidad-para-imprimir">
+<meta property="og:image" content="https://raw.githubusercontent.com/babakarthiam6-sys/fightconnect/medias-clips/sites/sello/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231f3d33'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d99a2b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=fraunces:600,800|inter:400,500,600,700&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+<style>
+.gen{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:start}
+.gen>*{min-width:0}
+.gen .vista{position:sticky;top:88px;display:grid;gap:14px;order:2}
+.gen form{order:1}
+.vista .lab{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+.vista canvas{display:block;width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:0 1px 0 rgba(26,20,17,.06),0 26px 50px -30px rgba(26,20,17,.5);border:1px solid var(--line)}
+#cDelante,#cSellos{aspect-ratio:85/55}#cCartel{aspect-ratio:210/297;border-radius:6px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+legend{padding:0;font-size:14px;font-weight:600;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{font:500 14px/1.2 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.ops button .ico{width:18px;height:18px;color:var(--brand2)}
+.ops button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.ops button[aria-pressed=true] .ico{color:var(--gold)}
+#ns button{min-width:52px;justify-content:center;font-weight:600}
+#colores button{width:44px;padding:0;border:0;box-shadow:inset 0 0 0 1px rgba(26,20,17,.12)}
+#colores button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+#colores label{width:44px;height:44px;border-radius:10px;overflow:hidden;position:relative;display:block;background:conic-gradient(#c8432f,#d99a2b,#2f7a5b,#155a7a,#5b3a78,#a83a63,#c8432f)}
+#colores input{position:absolute;inset:-8px;width:60px;height:60px;min-height:0;opacity:0;cursor:pointer}
+.ops button:focus-visible,#colores label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.mas{background:var(--bg);border-radius:12px}.mas summary{padding:14px 16px;font-size:15px}.mas .in{padding:2px 16px 18px;display:grid;gap:18px}
+.gratis{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}.gratis .ico{color:var(--ok);width:18px;height:18px}
+.baj{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.baj h3{font-size:16px}.baj p{font-size:14px;color:var(--soft);margin:4px 0 12px}
+#dl{display:grid;gap:10px}#dl .btn{width:100%}
+.pasos4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pasos4 .step{grid-template-columns:1fr;gap:10px}
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.cmp th,.cmp td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}.cmp thead th{font-size:13px;color:var(--mute);font-weight:600}.cmp tbody th{font-weight:600}.cmp td{color:var(--soft)}
+@media (max-width:680px){.cmp{border:0;background:none;overflow:visible}.cmp table,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;min-width:0;width:auto}.cmp thead{display:none}.cmp tr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}.cmp tr>*{border:0!important;padding:0}.cmp tbody th{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;margin-bottom:8px}.cmp td{padding:5px 0!important}.cmp td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--mute)}.cmp td.n{font-size:17px;color:var(--ink)}}
+@media (max-width:900px){.gen{grid-template-columns:1fr;gap:22px}.gen .vista{position:static;order:0}.gen form{order:1}.pasos4{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.pasos4{grid-template-columns:1fr}.pasos4 .step{grid-template-columns:44px 1fr}.pasos4 .step>div{min-width:0}.baj{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Creador de tarjetas de fidelidad para imprimir","url":"https://sello-fidelidad.vercel.app/tarjeta-de-fidelidad-para-imprimir","applicationCategory":"BusinessApplication","operatingSystem":"Cualquiera (navegador)","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es gratis de verdad?","acceptedAnswer":{"@type":"Answer","text":"Sí. Creas la tarjeta, descargas el PDF y lo imprimes las veces que quieras. No hay registro ni pago. La línea pequeña «Hecha gratis con Sello Fidelidad» se puede quitar."}},{"@type":"Question","name":"¿Qué tamaño tienen las tarjetas?","acceptedAnswer":{"@type":"Answer","text":"85 × 55 mm, como una tarjeta de visita: caben en cualquier cartera. En cada hoja A4 salen 10."}},{"@type":"Question","name":"¿Qué papel uso?","acceptedAnswer":{"@type":"Answer","text":"Cartulina de 200 a 300 g para que aguanten en la cartera. Si tu impresora de casa no la admite, lleva el PDF a una copistería."}},{"@type":"Question","name":"¿Puedo poner mi logo?","acceptedAnswer":{"@type":"Answer","text":"Sí, en «Más opciones». La imagen se queda en tu dispositivo: no se sube a ningún sitio."}},{"@type":"Question","name":"¿Cómo evito que me falsifiquen los sellos?","acceptedAnswer":{"@type":"Answer","text":"Usa un sello de tinta poco común o una perforadora con forma, y firma la tarjeta cuando esté completa. Si te preocupa mucho, en la versión para el móvil cada sello lo das tú desde tu teléfono."}},{"@type":"Question","name":"¿Puedo imprimirlas desde el móvil?","acceptedAnswer":{"@type":"Answer","text":"Sí, si tu impresora está conectada al móvil. Si no, pulsa «Compartir» y envía el PDF a la copistería o a tu ordenador."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sello Fidelidad","item":"https://sello-fidelidad.vercel.app/"},{"@type":"ListItem","position":2,"name":"Tarjeta de fidelidad para imprimir","item":"https://sello-fidelidad.vercel.app/tarjeta-de-fidelidad-para-imprimir"}]}]}</script>
+</head>
+<body>
+<header class="bar" id="bar"><div class="w"><a class="marca" href="/" aria-label="Sello Fidelidad, inicio"><i></i>Sello<span class="fid">Fidelidad</span></a><nav class="nav" aria-label="Principal"><a class="lk" href="/#como-funciona">Cómo funciona</a><a class="lk" href="/demo">Demo gratis</a><a class="lk" href="/solucion">¿Qué te pasa?</a><a class="lk" href="/#precio">Precio</a><a class="lk" href="/nosotros">Sobre nosotros</a><a class="lk" href="/contacto">Contacto</a><a class="btn p s" href="/contacto#solicitar">Solicitar mi tarjeta</a></nav></div><div class="w sub"><nav class="nav2" aria-label="Secciones"><a class="" href="/#como-funciona">Cómo funciona</a><a class="" href="/demo">Demo gratis</a><a class="" href="/solucion">¿Qué te pasa?</a><a class="" href="/#precio">Precio</a><a class="" href="/nosotros">Sobre nosotros</a><a class="" href="/contacto">Contacto</a></nav></div></header>
+<main>
+  <section class="pagehead"><div class="w">
+    <div class="eyebrow">Herramienta gratis</div>
+    <h1>Tarjeta de fidelidad para imprimir</h1>
+    <p class="lede">Escribe el nombre de tu negocio, elige el regalo y descarga el PDF: 10 tarjetas por hoja A4, listas para recortar.</p>
+  </div></section>
+  <section id="crear" style="padding-top:28px"><div class="w gen">
+    <div class="vista">
+      <div class="lab" id="lDelante" hidden><span>Cara delantera</span><span>85 × 55 mm</span></div>
+      <canvas id="cDelante" role="img" aria-label="Vista previa de la cara delantera" hidden></canvas>
+      <div class="lab"><span>Así queda tu tarjeta</span><span>85 × 55 mm</span></div>
+      <canvas id="cSellos" role="img" aria-label="Vista previa de la tarjeta"></canvas>
+    </div>
+    <form id="fi" autocomplete="off" novalidate>
+      <label>Nombre de tu negocio<input id="nombre" type="text" maxlength="40" placeholder="Ej.: Café del Puerto"></label>
+      <label>Qué se lleva al completarla<input id="regalo" type="text" maxlength="44" placeholder="Ej.: un café gratis"></label>
+      <fieldset><legend>Tipo de negocio</legend><div class="ops" id="tipos"></div></fieldset>
+      <fieldset><legend>Número de sellos</legend><div class="ops" id="ns"></div></fieldset>
+      <fieldset><legend>Estilo</legend><div class="ops" id="estilos"><button type="button" data-v="clasica">Clásica</button><button type="button" data-v="color">A todo color</button><button type="button" data-v="tinta">Poca tinta</button></div></fieldset>
+      <fieldset><legend>Color</legend><div class="ops" id="colores"></div></fieldset>
+      <details class="mas"><summary>Más opciones: logo, doble cara, letra pequeña</summary><div class="in">
+        <label>Tu logo <span class="o">Se queda en tu dispositivo, no se sube</span><input id="logo" type="file" accept="image/*"></label>
+        <button class="btn g s" id="quitar" type="button" hidden>Quitar el logo</button>
+        <fieldset><legend>Caras</legend><div class="ops" id="caras"><button type="button" data-v="1">Una cara</button><button type="button" data-v="2">Doble cara</button></div></fieldset>
+        <label>Letra pequeña <span class="o">Opcional</span><input id="extra" type="text" maxlength="60" placeholder="Ej.: 1 sello por compra · Calle Mayor, 5"></label>
+        <label class="chk"><input id="firma" type="checkbox" checked><span>Poner la línea «Hecha gratis con Sello Fidelidad». Nos ayuda a que nos conozcan; puedes quitarla.</span></label>
+      </div></details>
+      <div id="dl">
+        <button class="btn p" id="pdf" type="button">Descargar mis tarjetas (PDF)</button>
+        <p class="form-note" id="resumen" style="text-align:center"></p>
+        <button class="btn g" id="compartir" type="button" hidden>Compartir el último PDF</button>
+        <div class="estado" id="aviso" role="status"></div>
+      </div>
+      <div class="baj"><canvas id="cCartel" role="img" aria-label="Vista previa del cartel" style="width:100%;border:1px solid var(--line)"></canvas><div><h3>Cartel para tu mostrador</h3><p>Hoja A4 con el mismo color y el mismo regalo. Sin cartel, muchos clientes no saben que tienes tarjeta.</p><button class="btn g s" id="pdfCartel" type="button">Descargar el cartel</button></div></div>
+      <p class="gratis"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin registro y sin pagar. Lo que escribes no sale de tu dispositivo.</p>
+    </form>
+  </div></section>
+
+  <section class="alt"><div class="w">
+    <div class="head"><h2>Cómo imprimirlas bien</h2></div>
+    <div class="pasos4">
+      <div class="step"><div class="n">1</div><div><h3>Descarga el PDF</h3><p>Desde el móvil o el ordenador.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Imprime al 100 %</h3><p>Elige «tamaño real», no «ajustar a la página». Así miden justo 85 × 55 mm.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Usa cartulina</h3><p>De 200 a 300 g. Si tu impresora no puede, llévalo a una copistería.</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>Recorta por las marcas</h3><p>Los círculos miden 1 cm o algo más: cabe un sello de tinta, una firma o una perforadora con forma.</p></div></div>
+    </div>
+  </div></section>
+
+  <section><div class="w">
+    <div class="head"><h2>¿Cuántos sellos pongo?</h2><p class="lede">El regalo tiene que verse cerca. Cuanto menos viene tu cliente, menos sellos.</p></div>
+    <div class="cmp"><table><thead><tr><th>Negocio</th><th>Sellos</th><th>Por qué</th><th>Regalo de ejemplo</th></tr></thead><tbody><tr><th scope="row">Cafetería o panadería</th><td class="n" data-l="Sellos"><b>8 a 10</b></td><td data-l="Por qué">Se compra casi cada día: el regalo llega en pocas semanas.</td><td data-l="Regalo de ejemplo">Un café o una barra</td></tr><tr><th scope="row">Bar</th><td class="n" data-l="Sellos"><b>8</b></td><td data-l="Por qué">Los clientes vuelven a menudo.</td><td data-l="Regalo de ejemplo">Una tapa</td></tr><tr><th scope="row">Kebab o comida para llevar</th><td class="n" data-l="Sellos"><b>6 a 8</b></td><td data-l="Por qué">Se pide una o dos veces por semana.</td><td data-l="Regalo de ejemplo">Un menú o una bebida</td></tr><tr><th scope="row">Restaurante</th><td class="n" data-l="Sellos"><b>5 o 6</b></td><td data-l="Por qué">Se viene menos: el regalo tiene que verse cerca.</td><td data-l="Regalo de ejemplo">Un postre</td></tr><tr><th scope="row">Barbería o peluquería</th><td class="n" data-l="Sellos"><b>5 o 6</b></td><td data-l="Por qué">Con 10 cortes, tu cliente esperaría casi un año.</td><td data-l="Regalo de ejemplo">Un corte o un arreglo</td></tr><tr><th scope="row">Tienda</th><td class="n" data-l="Sellos"><b>8 a 10</b></td><td data-l="Por qué">Mejor un descuento fijo que un porcentaje: se entiende a la primera.</td><td data-l="Regalo de ejemplo">5 € de descuento</td></tr></tbody></table></div>
+    <p class="note">Es nuestra recomendación, no una regla. Tú conoces a tus clientes mejor que nadie.</p>
+  </div></section>
+
+  <section class="alt"><div class="w">
+    <div class="head"><h2>¿Papel o móvil?</h2><p class="lede">El papel es perfecto para empezar hoy. Si ves que la gente la pierde o se la deja en casa, pásala al móvil.</p></div>
+    <div class="cmp"><table><thead><tr><th></th><th>Tarjeta de papel</th><th>Tarjeta en el móvil</th></tr></thead><tbody>
+      <tr><th scope="row">Precio</th><td data-l="Papel">Gratis aquí. Pagas el papel y la tinta cada vez que imprimes.</td><td data-l="Móvil">29 € una sola vez, sin cuota obligatoria.</td></tr>
+      <tr><th scope="row">Si el cliente se la olvida</th><td data-l="Papel">Pierde el sello, o pide otra tarjeta.</td><td data-l="Móvil">La lleva en el móvil, sin instalar ninguna app.</td></tr>
+      <tr><th scope="row">Saber cuántos clientes tienes</th><td data-l="Papel">No se puede.</td><td data-l="Móvil">Lo ves en tu panel.</td></tr>
+      <tr><th scope="row">Clientes sin móvil</th><td data-l="Papel">Funciona con todo el mundo.</td><td data-l="Móvil">No les sirve: guarda unas de papel para ellos.</td></tr>
+    </tbody></table></div>
+    <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn p" href="/demo">Probar la del móvil gratis</a><a class="btn g" href="/#precio">Ver qué incluyen los 29 €</a></p>
+  </div></section>
+
+  <section><div class="w"><div class="head c"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq"><details><summary>¿Es gratis de verdad?</summary><p>Sí. Creas la tarjeta, descargas el PDF y lo imprimes las veces que quieras. No hay registro ni pago. La línea pequeña «Hecha gratis con Sello Fidelidad» se puede quitar.</p></details><details><summary>¿Qué tamaño tienen las tarjetas?</summary><p>85 × 55 mm, como una tarjeta de visita: caben en cualquier cartera. En cada hoja A4 salen 10.</p></details><details><summary>¿Qué papel uso?</summary><p>Cartulina de 200 a 300 g para que aguanten en la cartera. Si tu impresora de casa no la admite, lleva el PDF a una copistería.</p></details><details><summary>¿Puedo poner mi logo?</summary><p>Sí, en «Más opciones». La imagen se queda en tu dispositivo: no se sube a ningún sitio.</p></details><details><summary>¿Cómo evito que me falsifiquen los sellos?</summary><p>Usa un sello de tinta poco común o una perforadora con forma, y firma la tarjeta cuando esté completa. Si te preocupa mucho, en la versión para el móvil cada sello lo das tú desde tu teléfono.</p></details><details><summary>¿Puedo imprimirlas desde el móvil?</summary><p>Sí, si tu impresora está conectada al móvil. Si no, pulsa «Compartir» y envía el PDF a la copistería o a tu ordenador.</p></details></div>
+  </div></section>
+</main>
+<footer><div class="w"><div style="max-width:34ch"><a class="marca" href="/" style="font-size:18px"><i style="width:22px;height:22px"></i>Sello<span class="fid">Fidelidad</span></a><p style="margin-top:8px">Tarjetas de fidelidad digitales para pequeños comercios. Proyecto independiente gestionado personalmente por su responsable. Zona de referencia: Alicante, España.</p><p style="margin-top:8px">✓ Atención por escrito · ✓ Demo gratis sin registro · ✓ Propuesta por escrito antes de pagar · ✓ Sin permanencia</p><p style="margin-top:8px">Sitio oficial: <b>sello-fidelidad.vercel.app</b><br>Email: <span class="mail">sellofidelidad@gmail.com</span></p></div><nav aria-label="Sello Fidelidad"><a href="/demo">Demo gratis</a><a href="/tarjeta-de-fidelidad-para-imprimir">Tarjeta para imprimir</a><a href="/solucion">¿Qué te pasa?</a><a href="/nosotros">Sobre Sello Fidelidad</a><a href="/contacto">Contacto</a><a href="/#precio">Precio</a></nav><nav aria-label="Por negocio"><a href="/barberia">Barberías</a><a href="/peluqueria">Peluquerías</a><a href="/cafeteria">Cafeterías</a><a href="/bar">Bares</a><a href="/panaderia">Panaderías</a><a href="/kebab">Kebabs</a><a href="/restaurante">Restaurantes</a><a href="/heladeria">Heladerías</a><a href="/estetica">Uñas y estética</a><a href="/lavadero">Lavaderos</a><a href="/mascotas">Mascotas</a></nav><nav aria-label="Legal"><a href="/aviso-legal"><b>Aviso legal</b></a><a href="/privacidad">Privacidad</a><a href="/condiciones">Condiciones</a><a href="/cookies">Cookies</a></nav></div></footer>
+<script src="/imprimir.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>(function(){var b=document.getElementById("bar");addEventListener("scroll",function(){b.classList.toggle("on",scrollY>8)},{passive:true})})()</script>
+</body>
+</html>
