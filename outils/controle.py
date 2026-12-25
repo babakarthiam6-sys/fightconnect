@@ -236,7 +236,18 @@ def machine(o):
     (bad if h else ok)("Voix qui bug", "coupée net à "+", ".join(map(temps, h[:6])) if h else "aucune coupure nette")
     if pub:
         s = voix_soufflee(x, vad)
-        if s is not None: (bad if s > .21 else ok)("Voix de robot", f"souffle {s:.2f} : comme les voix que Mbaye a refusées, en prendre une autre" if s > .21 else f"timbre propre ({s:.2f}) ; à moi d'écouter si elle joue bien")
+        if s is not None: (bad if s > .28 else moy if s > .24 else ok)("Voix de robot", f"souffle {s:.2f} : plus que de vraies personnes (0,15 à 0,24, mesuré le 24/12), en prendre une autre" if s > .24 else f"souffle {s:.2f}, comme de vraies personnes (0,15 à 0,24)")
+    # --- 2 bis. l'accent (24/12 22h57 « On dirait qu'ils parlent espagnol et anglais en même temps ») : chaque phrase doit être reconnue dans sa langue
+    import accent; L = o.langue or lg; xa, ou_ = x, ""
+    if o.voix:                                                                  # la musique et les bruitages trompent le test : on juge la voix seule, après avoir vérifié que c'est bien celle du film exporté
+        xv = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", o.voix, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32); k = min(len(x), len(xv)); m_ = np.abs(xv[:k]) > .02; dec = range(-640, 641, 8); a_ = x[:k]
+        co = max(float(np.corrcoef(np.roll(xv[:k], d)[m_], a_[m_])[0, 1]) for d in dec)
+        if co > .80: xa, ou_ = np.concatenate([xv, np.zeros(max(0, len(x)-len(xv)), np.float32)]), f" (jugé sur la voix seule, la même que dans le film : {co*100:.0f} % pareil)"
+        else: bad("Voix seule", f"ce fichier n'est pas la voix du film ({co*100:.0f} % pareil)")
+    A = accent.juger(xa, mots, L); F, D = accent.verdict(A, L, xa)
+    if A: ((bad if pub else moy) if F else ok)("Accent", f"{len(F)} phrase(s) sur {len(A)} ne sonnent pas « {L} » : "+" ; ".join(f"{temps(r['a'])} « {r['texte'][:40]} » → {r['autre']}" for r in F[:4])+" → refaire ces voix" if F else f"{len(A)-len(D)} phrases sur {len(A)} reconnues « {L} »{ou_}")
+    if D: moy("Accent, pas jugeable seul", " ; ".join(f"{temps(r['a'])} « {r['texte'][:40]} » : {r['p']:.2f}, et {r['etalon']:.2f} dit par 4 voix espagnoles de référence" for r in D)+" → ces mots n'ont presque aucun son typique : même les voix de référence n'y arrivent pas, donc jugée avec la phrase d'à côté ("+", ".join(f"{(r.get('avec') or 0):.2f}" for r in D)+")")
+    chrono("accent")
     # --- 3. la dernière phrase manque (22/12)
     if o.texte:
         A = [nrm(m["mot"]) for m in mots]; B = [w for w in map(nrm, open(o.texte).read().split()) if w]; q = difflib.SequenceMatcher(None, B, A, autojunk=False)
@@ -366,13 +377,15 @@ def signer(o):
     r = json.load(open(f))
     if r["empreinte"] != empreinte(o.clip): sys.exit("La vidéo a changé depuis le contrôle : recontrôler")
     if o.note is None or len(o.signer) < 20: sys.exit("Il faut une note et une vraie phrase sur ce que j'ai vu")
+    voix = [g for g in r["graves"] if g[1] in ("Voix de robot", "Accent", "Voix qui bug")]
+    if voix: sys.exit("Voix refusée ("+", ".join(g[1] for g in voix)+") : AUCUNE excuse possible (24/12 22h57 : j'avais excusé, Mbaye a dit « les voix sont horribles »). Refaire la voix")
     if r["graves"] and not o.excuse: sys.exit("Il reste des ❌ : "+" ; ".join(g[1] for g in r["graves"])+" → refaire, ou --excuse avec la raison")
     if o.note < 7: sys.exit(f"{o.note}/10 : on ne montre pas ça à Mbaye, on refait")
     r["signe"] = {"vu": o.signer, "note": o.note, "excuse": o.excuse}; json.dump(r, open(f, "w"), ensure_ascii=False, indent=1); print(f"✅ signé {o.note}/10")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("clip")
-    for k in ("source", "ass", "texte", "legende", "langue", "signer", "excuse", "plans", "sons", "montage"): p.add_argument("--"+k)
+    for k in ("source", "ass", "texte", "legende", "langue", "signer", "excuse", "plans", "sons", "montage", "voix"): p.add_argument("--"+k)
     p.add_argument("--note", type=float); p.add_argument("--type", default="dialogue", choices=("dialogue", "explication", "combat", "pub")); p.add_argument("--chrono", action="store_true"); p.add_argument("--passe", action="store_true", help="dit seulement si la vidéo est signée")
     o = p.parse_args()
     if o.passe:

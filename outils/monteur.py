@@ -22,6 +22,10 @@ R=W/HI
 def doux(u):return u*u*(3-2*u)
 def cam(p,t):
     c=p['cle']
+    if p.get('lisse') and len(c)>2:   # beaucoup de clés (suivi d'un visage) : trajet continu, sans à-coups entre les clés
+        from scipy.interpolate import PchipInterpolator as I_
+        if '_i' not in p:p['_i']=I_([q[0] for q in c],[q[1:] for q in c])
+        return [float(q) for q in p['_i'](min(max(t,c[0][0]),c[-1][0]))]
     if t<=c[0][0]:return c[0][1:]
     for u,v in zip(c,c[1:]):
         if t<=v[0]:
@@ -30,7 +34,21 @@ def cam(p,t):
 def taille(f):
     q=json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','json',f],capture_output=True,text=True).stdout)['streams'][0];return q['width'],q['height']
 T={k:taille(v) for k,v in S.items()}
+def cadence(f):
+    n,d=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=r_frame_rate','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(',').split('/'));return n/d
+def images_flux(p,k):   # vrai ralenti fluide ("flux":true) : on calcule le mouvement entre deux images de la source, rien n'est inventé par une IA
+    w,h=T[p['s']];fs=cadence(S[p['s']]);v=p.get('v',1);m=int(k/FPS*v*fs)+3
+    r=subprocess.run(['ffmpeg','-v','error','-ss',f"{p['a']:.4f}",'-i',S[p['s']],'-frames:v',str(m),'-f','rawvideo','-pix_fmt','bgr24','-'],capture_output=True).stdout
+    I=np.frombuffer(r,np.uint8);I=I[:len(I)//(w*h*3)*(w*h*3)].reshape(-1,h,w,3);dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);fin=int(round((p['b']-p['a'])*fs))-1
+    g=lambda q:cv2.resize(cv2.cvtColor(q,cv2.COLOR_BGR2GRAY),(w//2,h//2),interpolation=cv2.INTER_AREA);X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32));c={}
+    for j in range(k):
+        x=min(j/FPS*v*fs,fin,len(I)-1);i=int(x);a=x-i
+        if a<.03 or i+1>min(fin,len(I)-1):yield I[i];continue
+        if i not in c:c={i:cv2.resize(cv2.GaussianBlur(dis.calc(g(I[i]),g(I[i+1]),None),(0,0),1.2),(w,h))*2}
+        u=c[i];A=cv2.remap(I[i],X-a*u[...,0],Y-a*u[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);B_=cv2.remap(I[i+1],X+(1-a)*u[...,0],Y+(1-a)*u[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+        yield cv2.addWeighted(A,1-a,B_,a,0)
 def images(p,k):
+    if p.get('flux'):yield from images_flux(p,k);return
     w,h=T[p['s']]
     q=subprocess.Popen(['ffmpeg','-v','error','-ss',f"{p['a']:.4f}",'-i',S[p['s']],'-vf',f"setpts=(PTS-STARTPTS)/{p.get('v',1)},fps={FPS}",'-frames:v',str(k),'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE,bufsize=w*h*3)
     d=None
@@ -45,6 +63,31 @@ def sans_rouge(im,z):
         c=im[y0:y1,x0:x1];b,g,r=[c[...,i].astype(np.float32) for i in range(3)];m=np.clip((r-np.maximum(g,b)*1.18-6)/16,0,1);m=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9))),(0,0),5)[...,None]
         y=np.minimum(g,b)*1.03;im[y0:y1,x0:x1]=(c*(1-m)+np.dstack([y,y,y])*m).clip(0,255).astype(np.uint8)
     return im
+def neutre(im,z):
+    """"neutre":[[x0,y0,x1,y1]] sur un plan = zone passée en gris à bords fondus (gouttes floues sur la visière, trace rose sur un sol déjà gris) (24/12)"""
+    m=np.zeros(im.shape[:2],np.float32)
+    for x0,y0,x1,y1 in z:m[y0:y1,x0:x1]=1
+    m=cv2.GaussianBlur(m,(0,0),22)[...,None];y=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype(np.float32)[...,None]
+    return (im*(1-m)+y*m).clip(0,255).astype(np.uint8)
+def efface(im,z):
+    """"efface":[[x0,y0,x1,y1]] sur un plan = taches de sang (même violettes ou presque noires) effacées : elles prennent la couleur du sol d'à côté (24/12, vu par la loupe, raté par mes yeux)"""
+    im=im.copy();gl=lambda q,k:cv2.GaussianBlur(q,(0,0),k)
+    for x0,y0,x1,y1 in z:
+        c=im[y0:y1,x0:x1];h,w=c.shape[:2];L=cv2.cvtColor(c,cv2.COLOR_BGR2LAB).astype(np.float32);f=lambda q,k:cv2.resize(cv2.medianBlur(cv2.resize(q,(w//4,h//4),interpolation=cv2.INTER_AREA).astype(np.uint8),k),(w,h),interpolation=cv2.INTER_LINEAR).astype(np.float32)
+        G=f(L,41);n,e,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx((L[...,0]<np.minimum(62,G[...,0]-14)).astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5))));gros=np.isin(e,[q for q in range(1,n) if st[q][4]>2600]);gros=gl(cv2.dilate(gros.astype(np.uint8),np.ones((5,5))).astype(np.float32),1.5)      # l'arme, le soldat : on n'y touche pas ; ni à l'orange (affiche, bois)
+        rouge=np.clip((gl(L[...,1]-G[...,1],1.6)-1.8)/2.2,0,1)*(1-gros)*np.clip((17-gl(L[...,2]-G[...,2],3))/6,0,1);pres=gl((rouge>.4).astype(np.float32),13)>.07;point=np.clip((cv2.morphologyEx(L[...,0],cv2.MORPH_CLOSE,np.ones((23,23)))-L[...,0]-17)/8,0,1)*pres*(1-gros)
+        m=np.maximum(rouge,point);m=gl(cv2.dilate(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9))),np.ones((9,9))),3)*(1-gros);bord=np.zeros((h,w),np.float32);q=26;bord[q:h-q,q:w-q]=1;m=(m*gl(bord,12))[...,None]
+        sombre=(np.clip((gl(L[...,1],1.2)-129.5)/2.5,0,1)*gl(cv2.dilate((pres|(rouge>.3)).astype(np.uint8),np.ones((61,61))).astype(np.float32),8)*gros)[...,None];gris=L.copy();gris[...,1:]=128;gris[...,0]*=.82;im[y0:y1,x0:x1]=c=(c*(1-sombre)+cv2.cvtColor(gris.clip(0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)*sombre).clip(0,255).astype(np.uint8)      # rouge collé à l'arme ou au soldat : on ne garde que le gris
+        N=G.copy();N[...,0]=L[...,0]+(G[...,0]-L[...,0])*.72*(L[...,0]<G[...,0]+4);im[y0:y1,x0:x1]=(c*(1-m)+cv2.cvtColor(N.clip(0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)*m).clip(0,255).astype(np.uint8)      # on garde le grain du sol, on enlève la couleur et presque toute l'ombre de la tache
+    return im
+def sang(im):
+    """"sang":true sur un plan = taches de sang (rouge foncé) changées en poussière grise dans TOUTE l'image ; bois, peau et lumière chaude ne bougent pas (24/12, scène de l'immeuble DMZ)"""
+    b,g,r=[im[...,i].astype(np.float32) for i in range(3)]
+    m=np.clip((r-np.maximum(g*1.45,b*1.35)-6)/12,0,1)*np.clip((190-r)/30,0,1)
+    if m.max()<.05:return im
+    m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((7,7)));m=cv2.GaussianBlur(cv2.dilate(m,np.ones((7,7))),(0,0),3.5)[...,None]
+    y=np.maximum(np.minimum(g,b),cv2.GaussianBlur(r,(0,0),25)*.55)
+    return (im*(1-m)+np.dstack([y*.98,y,y*1.02])*m).clip(0,255).astype(np.uint8)
 # ---------- textes ----------
 def tc(e):
     if 'p' in e:
@@ -122,6 +165,11 @@ if '--son' in sys.argv:   # refaire SEULEMENT le son : monteur.py clip.json --so
     v=sys.argv[sys.argv.index('--son')+1];poser_son(v,O+'.mp4');print('durée',round(DUR,2),'| bornes son',bs[1:]);sys.exit()
 # ---------- image ----------
 sc=.5 if BR else 1
+for i,p in enumerate(P):
+    w_,h_i=T[p['s']]
+    for t in np.linspace(p['a'],p['b'],25):
+        cx,cy,lw=cam(p,t);lh=lw*HI/W
+        if cy-lh/2<-2 or cy+lh/2>h_i+2 or cx-lw/2<-2 or cx+lw/2>w_+2:print(f"⚠️ plan {i} à {t:.2f} : le cadre sort de l'image (cx={cx:.0f}, cy={cy:.0f}, largeur={lw:.0f} ; haut={cy-lh/2:.0f}, bas={cy+lh/2:.0f} sur {h_i}, gauche={cx-lw/2:.0f}, droite={cx+lw/2:.0f} sur {w_})");break
 enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-filter_complex',
    f"[0:v]ass={O}.ass"+(',scale=540:960' if BR else '')+",format=yuv420p[v]",'-map','[v]','-c:v','libx264','-crf','24' if BR else '18','-preset','veryfast' if BR else 'medium','-t',f'{DUR:.3f}',O+'_image.mp4'],stdin=subprocess.PIPE)
 for i,p in enumerate(P):
@@ -130,6 +178,9 @@ for i,p in enumerate(P):
         if im is None:raise SystemExit(f'plan {i} : pas d\'image à {p["a"]}')
         cx,cy,lw=cam(p,p['a']+j/FPS*V(p));z=W/lw
         if p.get('gris'):im=sans_rouge(im,p['gris'])
+        if p.get('sang'):im=sang(im)
+        if p.get('efface'):im=efface(im,p['efface'])
+        if p.get('neutre'):im=neutre(im,p['neutre'])
         M=np.float32([[z,0,W/2-cx*z],[0,z,HI/2-cy*z]]);v=cv2.warpAffine(im,M,(W,HI),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
         if lut is not None:v=cv2.LUT(v,lut)
         fl=cv2.GaussianBlur(v,(0,0),1.6);v=cv2.addWeighted(v,1.45,fl,-.45,0)
