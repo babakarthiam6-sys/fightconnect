@@ -281,6 +281,9 @@ def machine(o):
     if pub: (bad if len(sauts) > 3 else moy if sauts else ok)("Image qui saute", f"{len(sauts)} à-coups : "+", ".join(temps(i/fps) for i in sauts[:8]) if sauts else "tout glisse, aucun à-coup")
     ecl = [i for i in range(2, len(G)-6) if D[i] > 12 for k in (1, 2, 3) if np.abs(G[i+k]-G[i-1]).mean() < 2 and D[i+k] > 12]
     if ecl: moy("Image parasite", "flash de quelques images à "+", ".join(temps(i/fps) for i in sorted(set(ecl))[:5]))
+    # 26/12 : un bout d'un AUTRE plan collé à la toute fin (3 clips du jour, vus par mes yeux, ratés par la machine) : le clip finit sur 1 à 9 images sans rapport
+    q = [i for i in range(max(2, len(D)-18), len(D)) if D[i] > 14 and D[i] > 4*max(np.median(D[max(0, i-8):i]), .5)]
+    if q and not any(abs(q[-1]/fps-x) <= .13 for x in prevus): bad("Image d'un autre plan à la fin", f"les {len(D)-q[-1]} dernières images n'ont rien à voir avec le plan d'avant : couper à {temps(q[-1]/fps)}")
     fig = []; i = 1
     while i < len(D):
         j = i
